@@ -1,0 +1,16 @@
+import React, { useEffect, useState } from 'react';
+import { View, Text, TextInput, Pressable, Modal, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { useOtpStore } from '../store/useOtpStore';
+import { cloudRequest } from '../api/cloud';
+import { colors } from '../theme';
+import { GradientButton } from './GradientButton';
+export function EmailOtpModal() {
+ const {challengeId,email,complete,cancel}=useOtpStore();
+ const [code,setCode]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[remaining,setRemaining]=useState(60);
+ useEffect(()=>{setCode('');setError('');setBusy(false);setRemaining(60);},[challengeId]);
+ useEffect(()=>{if(!challengeId)return;const timer=setInterval(()=>setRemaining(v=>Math.max(0,v-1)),1000);return()=>clearInterval(timer);},[challengeId]);
+ async function verify(){if(busy)return;setBusy(true);setError('');try{const result=await cloudRequest('/auth/otp/verify',{challengeId,otp:code});complete(result);}catch(e){setError(e instanceof Error?e.message:'Could not verify code.');}finally{setBusy(false);}}
+ async function resend(){if(busy||remaining>0)return;setBusy(true);setError('');try{await cloudRequest('/auth/otp/resend',{challengeId});setRemaining(60);}catch(e){setError(e instanceof Error?e.message:'Could not resend code.');}finally{setBusy(false);}}
+ return <Modal visible={!!challengeId} transparent animationType="fade" onRequestClose={()=>{if(!busy)cancel();}}><KeyboardAvoidingView style={s.overlay} behavior={Platform.OS==='ios'?'padding':undefined}><View style={s.card}><Text style={s.title}>Verify your email</Text><Text style={s.note}>Enter the six-digit code sent to</Text><Text style={s.email}>{email}</Text><Text style={s.note}>Check your inbox and spam folder.</Text><TextInput accessibilityLabel="Six-digit email verification code" value={code} onChangeText={text=>setCode(text.replace(/\D/g,'').slice(0,6))} keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code" maxLength={6} style={s.input} editable={!busy} />{error!==''&&<Text accessibilityRole="alert" style={s.error}>{error}</Text>}<GradientButton title="Verify and continue" loading={busy} onPress={verify}/><Pressable accessibilityRole="button" disabled={busy||remaining>0} onPress={resend} style={s.action}><Text style={s.link}>{remaining>0?`Resend code in ${remaining}s`:'Resend code'}</Text></Pressable><Pressable accessibilityRole="button" disabled={busy} onPress={cancel} style={s.action}><Text style={s.note}>Back to account details</Text></Pressable></View></KeyboardAvoidingView></Modal>;
+}
+const s=StyleSheet.create({overlay:{flex:1,justifyContent:'center',padding:24,backgroundColor:'#00000066'},card:{backgroundColor:'white',borderRadius:20,padding:24,gap:10},title:{fontSize:23,fontWeight:'800',color:colors.navy,textAlign:'center'},note:{fontSize:13,color:colors.muted,textAlign:'center'},email:{fontSize:15,fontWeight:'700',color:colors.navy,textAlign:'center'},input:{borderWidth:1,borderColor:colors.border,borderRadius:12,fontSize:28,letterSpacing:8,padding:14,textAlign:'center',color:colors.navy},error:{color:'#c72b56',fontSize:13,textAlign:'center'},action:{minHeight:40,justifyContent:'center'},link:{color:colors.pink,fontWeight:'600',textAlign:'center'}});

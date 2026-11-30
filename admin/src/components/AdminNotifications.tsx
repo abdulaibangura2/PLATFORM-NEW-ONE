@@ -1,0 +1,29 @@
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Bell } from 'lucide-react';
+import { api } from '../api';
+import { Modal } from './Modal';
+
+type Notice = { id: string; title: string; created_at: string; read_at: string | null; target?: { actor_role?: string } };
+export function AdminNotifications() {
+  const client = useQueryClient();
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState<Notice | null>(null);
+  const query = useQuery({ queryKey: ['admin-notifications'], queryFn: () => api<Notice[]>('/admin/notifications'), refetchInterval: 2000, refetchIntervalInBackground: true });
+  const unreadCount = query.data?.filter(notice => !notice.read_at).length ?? 0;
+  async function openNotice(notice: Notice) {
+    setSelected(notice);
+    if (notice.read_at) return;
+    const readAt = new Date().toISOString();
+    client.setQueryData<Notice[]>(['admin-notifications'], current => current?.map(item => item.id === notice.id ? { ...item, read_at: readAt } : item));
+    try {
+      await api(`/me/notifications/${notice.id}/read`, { method: 'POST', body: '{}' });
+      await query.refetch();
+    } catch {
+      client.setQueryData<Notice[]>(['admin-notifications'], current => current?.map(item => item.id === notice.id ? { ...item, read_at: null } : item));
+    }
+  }
+  return <><button type="button" className="secondary-button notifications-button" aria-label={`Notifications (${unreadCount} unread)`} onClick={() => setOpen(true)}><Bell size={22} strokeWidth={1.8} aria-hidden="true" />{unreadCount > 0 && <span className="notification-count" aria-hidden="true">{unreadCount > 99 ? '99+' : unreadCount}</span>}</button>
+  {open && <Modal title="Notifications" onClose={() => { setOpen(false); setSelected(null); }}>{query.isError ? <p role="alert">Could not load notifications.</p> : query.isPending ? <p>Loading...</p> : query.data?.length === 0 ? <p>No stored activity yet.</p> : query.data?.map(notice => <button type="button" className={`notification-item notification-item-button ${notice.read_at ? 'is-read' : 'is-unread'}`} key={notice.id} onClick={() => void openNotice(notice)}><strong>{notice.title}</strong>{notice.target?.actor_role && <p>{notice.target.actor_role === 'seller' ? 'Seller/vendor activity' : 'Customer/buyer activity'}</p>}<time dateTime={notice.created_at}>{new Date(notice.created_at).toLocaleString()}</time><span className="notification-read-state">{notice.read_at ? 'Read' : 'Unread'}</span></button>)}</Modal>}
+  {selected && <Modal title="Notification details" onClose={() => setSelected(null)}><div className="notification-detail"><h3>{selected.title}</h3>{selected.target?.actor_role && <p>Activity from: {selected.target.actor_role === 'seller' ? 'Seller/vendor' : 'Customer/buyer'}</p>}<p>Date and time: {new Date(selected.created_at).toLocaleString()}</p><p>Status: {selected.read_at ? 'Read' : 'Unread'}</p><button type="button" className="secondary-button" onClick={() => setSelected(null)}>Back to notifications</button></div></Modal>}</>;
+}

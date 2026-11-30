@@ -1,0 +1,533 @@
+INFO:     Started server process [23580]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Auth trace: GET /me status=200 duration_ms=1471
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=2043
+INFO:     Auth trace: GET /me status=200 duration_ms=1384
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=1864
+INFO:     Auth trace: GET /me status=200 duration_ms=1315
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=2056
+INFO:     Auth trace: GET /me status=200 duration_ms=1446
+INFO:     Auth trace: POST /auth/login status=401 duration_ms=3955
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=3018
+INFO:     Auth trace: GET /me status=200 duration_ms=1657
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=4190
+INFO:     Auth trace: GET /me status=200 duration_ms=5211
+INFO:     Auth trace: OPTIONS /me status=200 duration_ms=0
+INFO:     Auth trace: GET /me status=200 duration_ms=1398
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=1920
+INFO:     Auth trace: GET /me status=200 duration_ms=1370
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+reconnection attempt in pool 'pool-1' failed after 300.0 sec
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed
+error connecting in 'pool-1': failed to resolve host 'ep-proud-violet-b56sseqz-pooler.c-7.us-east-2.aws.neon.tech': [Errno 11001] getaddrinfo failed

@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+.npm-cache/
+
+.env
+.env.*
+!.env.example
+!server/.env.example
+!fastapi-backend/.env.example
+!admin/.env.example
+fastapi-backend/.venv/
+__pycache__/
+.pytest_cache/
+server/node_modules/

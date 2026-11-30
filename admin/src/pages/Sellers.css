@@ -1,0 +1,68 @@
+.sellers-page { color:#17201d; }
+.sellers-page .page-heading { margin:18px 0 14px; align-items:center; }
+.sellers-page .page-heading h1 { font-size:28px; line-height:1.15; letter-spacing:-.7px; margin:0 0 3px; }
+.sellers-page .page-heading p { color:#6b7280; font-size:13px; margin:0; }
+.sellers-page .page-heading .secondary-button { border-radius:5px; padding:10px 17px; background:#fff; }
+.sellers-page .seller-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+.sellers-page .seller-summary-card { position:relative; display:flex; align-items:center; gap:15px; min-height:90px; padding:14px; border:1px solid #f0f2f3; border-radius:5px; background:white; text-align:left; }
+.sellers-page .seller-summary-card:disabled { opacity:1; cursor:default; }
+.sellers-page .seller-summary-icon { position:static; display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:50%; }
+.sellers-page .seller-summary-icon svg { width:25px; height:25px; }
+.sellers-page .seller-summary-icon.total,.sellers-page .seller-summary-icon.approved { background:#e5f7ee; color:#00834f; }
+.sellers-page .seller-summary-icon.pending { background:#fffae8; color:#e5ae13; }
+.sellers-page .seller-summary-icon.suspended { background:#fee9ed; color:#d63751; }
+.sellers-page .seller-summary-copy { display:block; min-width:0; }
+.sellers-page .seller-summary-label { font-size:11px; font-weight:400; color:#555d66; margin:0 0 5px; }
+.sellers-page .seller-summary-copy b { font-size:25px; line-height:1; margin:0 0 5px; display:block; }
+.sellers-page .seller-summary-copy b.seller-count-unavailable { font-size:14px; line-height:25px; color:#69716e; }
+.sellers-page .seller-summary-copy small { font-size:10px; color:#737982; }
+.sellers-page .records-panel { border:1px solid #f0f2f3; border-radius:5px; padding:0 13px; box-shadow:none; overflow:hidden; }
+.sellers-page .seller-panel-title { font-size:17px; margin:14px 0 7px; font-weight:650; }
+.sellers-page .seller-tabs { display:flex; gap:8px; border-bottom:1px solid #e9edeb; overflow:auto; }
+.sellers-page .seller-tabs button { padding:12px 10px 10px; white-space:nowrap; border-bottom:2px solid transparent; font-size:11px; color:#6a7079; }
+.sellers-page .seller-tabs button.active { color:#087748; border-color:#087748; font-weight:650; }
+.sellers-page .seller-tabs button:disabled { cursor:default; opacity:.6; }
+.sellers-page .records-toolbar { padding:11px 0; gap:10px; }
+.sellers-page .search-field { max-width:340px; height:33px; border-radius:5px; border-color:#edf0ee; }
+.sellers-page .search-field input { font-size:11px; }
+.sellers-page .records-toolbar select { font-size:11px; min-width:110px; padding:8px 10px; border:1px solid #edf0ee; border-radius:5px; }
+.sellers-page .records-toolbar select { margin-left:0; }
+.sellers-page .records-toolbar select:first-of-type { margin-left:auto; }
+/* Match the admin login fields' focus highlight. */
+.sellers-page .search-field:focus-within,
+.sellers-page .records-toolbar select:focus {
+  outline:none;
+  outline-offset:0;
+  border-color:#dce4ef;
+  box-shadow:0 0 0 2px #dce4ef;
+}
+.sellers-page .search-field input:focus { outline:none; box-shadow:none; }
+
+.sellers-page .records-table { min-width:720px; width:100%; }
+.sellers-page .records-table th { padding:9px 10px; font-size:10px; font-weight:500; color:#697079; background:#f7f8f9; text-transform:none; letter-spacing:0; }
+.sellers-page .records-table td { padding:8px 10px; font-size:11px; border-bottom:1px solid #f0f2f3; color:#505761; }
+.sellers-page .seller-identity { display:flex; align-items:center; gap:12px; }
+.sellers-page .seller-initials { display:grid; place-items:center; width:33px; height:33px; border-radius:50%; background:#dff7eb; color:#087748; font-size:12px; font-weight:650; flex-shrink:0; }
+.sellers-page .seller-identity strong { display:block; font-size:11px; font-weight:500; color:#17201d; }
+.sellers-page .seller-identity small { display:block; font-size:10px; color:#858b93; margin-top:3px; }
+.sellers-page .status-pill { font-size:10px; padding:4px 13px; text-transform:capitalize; border-radius:20px; }
+.sellers-page .status-pill.positive { background:#e2f7ee; color:#087748; }
+.sellers-page .status-pill.warning { background:#fff8e4; color:#9a690a; }
+.sellers-page .status-pill.negative { background:#ffeaed; color:#c12d46; }
+.sellers-page .seller-row-action { width:80px; padding:6px 12px; border:1px solid #5a9f83; border-radius:4px; color:#087748; font-size:10px; font-weight:600; }
+.sellers-page .seller-row-action.review { color:#fff; background:#00834f; border-color:#00834f; }
+.sellers-page .records-footer { padding:10px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:11px; color:#737982; }
+.sellers-page .seller-pagination { display:flex; gap:5px; align-items:center; }
+.sellers-page .seller-pagination button { border:1px solid #edf0ee; border-radius:3px; padding:5px 8px; font-size:10px; }
+.sellers-page .seller-pagination button[aria-current] { border-color:#32996e; background:#e8f8f0; color:#087748; }
+.sellers-page .seller-pagination button:disabled { opacity:.4; }
+.sellers-page .seller-page-gap { padding:0 7px; }
+.sellers-page .seller-approval-note { display:flex; align-items:center; gap:16px; padding:12px 15px; margin-top:12px; border:1px solid #d8f2e6; border-radius:5px; background:#e8f8f1; }
+.sellers-page .seller-approval-note svg { color:#00834f; flex-shrink:0; }
+.sellers-page .seller-approval-note strong { font-size:12px; font-weight:600; }
+.sellers-page .seller-approval-note p { font-size:11px; color:#65716c; margin:3px 0 0; }
+@media(max-width:1100px) { .sellers-page .seller-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .sellers-page .seller-summary-card { gap:9px; min-height:146px; padding:14px 12px; } .sellers-page .seller-summary-icon { position:static; width:32px; height:32px; flex-basis:32px; margin-bottom:8px; } .sellers-page .records-toolbar { flex-wrap:wrap; } .sellers-page .search-field { flex-basis:100%; max-width:none; } .sellers-page .records-toolbar select:first-of-type { margin-left:0; } .sellers-page .records-footer { flex-wrap:wrap; } }
+
+/* Use the Reports card layout; keep unavailable counts within the same value row. */
+.seller-metrics .report-metric-card .seller-count-unavailable { font-size:14px; line-height:28.35px; }

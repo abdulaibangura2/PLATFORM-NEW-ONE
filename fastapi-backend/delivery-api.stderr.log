@@ -1,0 +1,12 @@
+INFO:     Started server process [22680]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=2224
+INFO:     Auth trace: GET /me status=200 duration_ms=1462
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=2102
+INFO:     Auth trace: GET /me status=200 duration_ms=1472
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=1855
+INFO:     Auth trace: GET /me status=200 duration_ms=1363
+INFO:     Auth trace: OPTIONS /me status=200 duration_ms=0
+INFO:     Auth trace: GET /me status=200 duration_ms=1534

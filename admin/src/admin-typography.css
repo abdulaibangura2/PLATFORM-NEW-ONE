@@ -1,0 +1,763 @@
+/* Shared text treatment; retain the existing font, layout and reference headings. */
+.app .main-content { line-height:1.5; }
+.app .main-content :is(button,input,select,textarea),.modal :is(button,input,select,textarea) { font-family:inherit; }
+.app .main-content :is(h1,h2,h3),.modal :is(h1,h2,h3) { text-wrap:balance; }
+.app .main-content :is(.page-heading p,.muted-note,.empty-state p,.loading-text),.modal .muted-note { line-height:1.6; color:#606b66; }
+.app .main-content :is(.records-table,.activity-table) th { font-weight:600; line-height:1.5; }
+.app .main-content :is(.records-table,.activity-table) td { line-height:1.5; }
+.app .main-content :is(.records-table,.activity-table) :is(td,th) { overflow-wrap:anywhere; }
+.app .main-content :is(.search-field input,.records-toolbar select) { font-size:12px; }
+.app .main-content :is(.buyer-identity,.seller-identity) small { color:#69736e; line-height:1.5; }
+.app .main-content :is(.buyer-summary-label,.seller-summary-label) { line-height:1.4; }
+.app .main-content :is(.buyer-summary-copy,.seller-summary-copy) small { color:#69736e; line-height:1.4; }
+.app .main-content :is(.metric-value,.buyer-summary-copy b,.seller-summary-copy b,.amount) { font-variant-numeric:tabular-nums; }
+.app .main-content :is(.status-pill,.records-footer,.buyer-pagination,.seller-pagination) { line-height:1.5; }
+.modal .details-list :is(dt,dd) { line-height:1.6; overflow-wrap:anywhere; }
+.modal .details-list dt { flex-shrink:0; font-weight:500; }
+.modal p { line-height:1.6; }
+.buyers-page .buyer-summary-card { font:inherit; color:inherit; cursor:pointer; transition:border-color .15s,background .15s,box-shadow .15s; }
+.buyers-page .buyer-summary-card:not(:disabled):hover { border-color:#89bda4; background:#f8fcfa; }
+.buyers-page .buyer-summary-card.is-selected { border-color:#16824e; background:#f2fbf6; box-shadow:0 0 0 1px #16824e15; }
+.buyers-page .buyer-summary-card:focus-visible { outline:3px solid #16824e; outline-offset:3px; }
+.buyers-page .buyer-summary-card:disabled { cursor:not-allowed; opacity:.65; }
+@media(prefers-reduced-motion:reduce) { .buyers-page .buyer-summary-card { transition:none; } }
+/* Match the Commissions description typography shown in the reference. */
+.app .sidebar :is(.nav-link > span,.brand-copy,.brand-copy strong,.workspace-label,.admin-logout-button > span,.admin-profile-copy strong,.admin-profile-copy > span) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:normal;
+  color:#34415f;
+  text-transform:none;
+}
+.app .sidebar .nav-link > span {
+  font-family:"Segoe UI",Inter,Arial,sans-serif;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:0;
+  color:#3f4542;
+}
+.app .sidebar .nav-link.active > span { color:#16824e; font-weight:700; }
+.app .sidebar .nav-link > span { min-width:0; overflow-wrap:anywhere; }
+.app .sidebar .admin-profile-copy { min-width:0; }
+@media(max-width:760px) {
+  .app .sidebar :is(.nav-link > span,.brand-copy,.brand-copy strong,.workspace-label,.admin-logout-button > span,.admin-profile-copy strong,.admin-profile-copy > span) { font-size:13px; }
+  .app .sidebar .nav-link > span { font-size:15px; }
+}
+/* Users page: regular blue text matching the sign-in description reference. */
+.app .main-content .users-page,
+.app .main-content .users-page :is(h1,h2,h3,p,span,strong,small,label,input,select,option,button,th,td,dt,dd):not(.users-metrics *) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:#46558b;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1.5;
+  text-transform:none;
+}
+.app .main-content .users-page :is(p,small,label,input,select,option,button,th,td,.users-name,.users-avatar,.status-pill,.records-footer,.records-footer span,.users-summary div > span,.page-heading .eyebrow):not(.users-metrics *) { font-size:14px; }
+.app .main-content .users-page .search-field input::placeholder { color:#46558b; opacity:1; font-weight:400; }
+.app .main-content .users-page .records-table .record-id { font-family:Inter,"Segoe UI",Arial,sans-serif; font-size:14px; }
+.app .main-content .users-page .records-table th { text-transform:none; letter-spacing:normal; }
+.app .main-content .users-page .users-summary p { font-size:12px; }
+.app .main-content .users-page .users-summary div > span { font-size:10px; }
+.app .main-content .users-page .users-summary strong { font-size:27px; font-weight:400; }
+.app .main-content .users-page .page-heading h1 { font-size:28px; font-weight:400; }
+.app .main-content .users-page .search-field { height:44px; }
+.app .main-content .users-page .records-toolbar select { min-width:140px; }
+/* Sellers page: match the Users page and sign-in description typography. */
+.app .main-content .sellers-page,
+.app .main-content .sellers-page :is(h1,h2,h3,p,span,strong,small,label,input,select,option,button,th,td,dt,dd,textarea):not(.seller-metrics *) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:#46558b;
+  font-weight:400;
+  letter-spacing:normal;
+  line-height:1.5;
+  text-transform:none;
+}
+.app .main-content .sellers-page :is(p,small,label,input,select,option,button,th,td,.seller-summary-label,.seller-identity strong,.seller-identity small,.seller-initials,.status-pill,.records-footer,.records-footer span,.seller-approval-note strong):not(.seller-metrics *) { font-size:14px; }
+.app .main-content .sellers-page .search-field input::placeholder { color:#46558b; opacity:1; font-weight:400; }
+.app .main-content .sellers-page .seller-summary-copy b { color:#46558b; font-size:24px; font-weight:400; line-height:1.5; }
+.app .main-content .sellers-page .seller-summary-copy b.seller-count-unavailable { font-size:14px; }
+.app .main-content .sellers-page .page-heading h1 { font-size:28px; font-weight:400; }
+.app .main-content .sellers-page .seller-panel-title { font-size:17px; font-weight:400; }
+.app .main-content .sellers-page .records-table th { text-transform:none; letter-spacing:normal; }
+.app .main-content .sellers-page .status-pill { text-transform:capitalize; }
+.app .main-content .sellers-page .search-field { height:44px; }
+.app .main-content .sellers-page .records-toolbar select { min-width:140px; }
+/* Keep the filled review action readable without changing its behavior. */
+.app .main-content .sellers-page .seller-row-action.review { color:#fff; }
+/* Buyers: matching blue regular typography without changing card metrics. */
+.app .main-content .buyers-page,
+.app .main-content .buyers-page :is(h1,h2,h3,p,strong,small,label,input,select,option,button,th,td,dt,dd,textarea):not(.buyer-metrics *),
+.app .main-content .buyers-page :is(.buyer-summary-copy,.buyer-summary-copy b,.buyer-identity,.buyer-identity span,.buyer-initials,.records-footer,.records-footer span,.buyer-approval-note) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:#46558b;
+  font-weight:400;
+  letter-spacing:normal;
+  text-transform:none;
+}
+.app .main-content .buyers-page :is(.page-heading p,.records-toolbar input,.records-toolbar select,.records-table th,.records-table td,.buyer-identity strong,.buyer-identity small,.buyer-row-action,.records-footer,.records-footer span,.buyer-pagination button,.buyer-approval-note strong,.buyer-approval-note p) { font-size:14px; line-height:1.5; }
+.app .main-content .buyers-page .search-field input::placeholder { color:#46558b; opacity:1; font-weight:400; }
+.app .main-content .buyers-page .records-table th { text-transform:none; letter-spacing:normal; }
+/* Card font sizes, line heights, padding, grid and dimensions stay as defined in Buyers.css. */
+/* Products: reference blue, regular-weight text; preserve summary-card metrics. */
+.app .main-content .products-page,
+.app .main-content .products-page :is(h1,h2,h3,p,strong,small,label,input,select,option,button,th,td,dt,dd,textarea):not(.auction-metrics *),
+.app .main-content .products-page :is(.product-summary-copy,.product-summary-copy b,.product-name-cell,.product-name-cell div,.records-table td div,.status-pill,.records-footer,.dashboard-greeting > span,.dashboard-account > span:not(.avatar)) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:#46558b;
+  font-weight:400;
+  letter-spacing:normal;
+}
+.app .main-content .products-page :is(.page-heading p,.records-toolbar input,.records-toolbar select,.records-toolbar > button,.records-table th,.records-table td,.table-link,.records-table button,.records-footer,.records-footer button,.loading-text,.empty-state p) { font-size:14px; line-height:1.5; }
+.app .main-content .products-page .search-field input::placeholder { color:#46558b; opacity:1; font-weight:400; }
+.app .main-content .products-page .records-table th { text-transform:none; letter-spacing:normal; }
+/* The product detail dialog is rendered outside the page through a portal. */
+body:has(.products-page) .modal,
+body:has(.products-page) .modal :is(h2,p,dt,dd,button) { font-family:Inter,"Segoe UI",Arial,sans-serif; color:#46558b; font-weight:400; letter-spacing:normal; }
+/* Card font sizes, line heights, padding, spacing and grid remain unchanged. */
+/* Auctions typography follows the same admin system as Orders and Commissions. */
+/* Interactive order/commission summaries retain their original card layout. */
+.orders-page button.orders-summary-card { width:100%; text-align:left; background:#fff; color:inherit; font:inherit; cursor:pointer; }
+.orders-page button.orders-summary-card:hover { border-color:#89bda4; }
+.orders-page button.orders-summary-card[aria-pressed="true"] { border-color:#16824e; box-shadow:0 0 0 1px #16824e15; }
+.orders-page button.orders-summary-card:focus-visible { outline:3px solid #16824e; outline-offset:3px; }
+
+/* Keep the login title full-width after removing its logo. */
+.admin-login .admin-login-brand { grid-template-columns:minmax(0,1fr); gap:0; }
+/* Full-width admin dividers and persistent titles while content scrolls. */
+.app .main-content { --admin-gutter:32px; max-width:none; }
+.app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) {
+  position:sticky;
+  top:0;
+  z-index:25;
+  background:#fff;
+  margin-left:calc(-1 * var(--admin-gutter));
+  margin-right:calc(-1 * var(--admin-gutter));
+  padding-left:var(--admin-gutter);
+  padding-right:var(--admin-gutter);
+  border-bottom:1px solid #d4dce8;
+}
+.app .main-content .dashboard-topbar { padding-top:18px; }
+.app .sidebar .brand-row { position:sticky; top:-26px; z-index:2; background:#fff; padding-top:26px; margin-top:-26px; flex-shrink:0; }
+.app .sidebar nav,.app .sidebar .sidebar-bottom { flex-shrink:0; }
+@media(min-width:1550px) { .app .main-content { --admin-gutter:40px; } }
+@media(max-width:1200px) { .app .main-content { --admin-gutter:24px; } }
+@media(max-width:760px) {
+  .app .main-content { --admin-gutter:20px; }
+  .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) { top:63px; margin-top:0; }
+  .app .sidebar .brand-row { top:-25px; padding-top:25px; margin-top:-25px; }
+}
+/* Separate the pinned sidebar title from the navigation labels. */
+.app .sidebar .brand-row { border-bottom:1px solid #d4dce8; margin-bottom:16px; padding-bottom:18px; }
+/* Extend only the sidebar divider through the sidebar's horizontal padding. */
+.app .sidebar { --sidebar-divider-inset:15px; }
+.app .sidebar .brand-row { border-bottom:0; }
+.app .sidebar .brand-row::after {
+  content:"";
+  position:absolute;
+  left:calc(-1 * var(--sidebar-divider-inset));
+  right:calc(-1 * var(--sidebar-divider-inset));
+  bottom:0;
+  height:1px;
+  background:#d4dce8;
+  pointer-events:none;
+}
+@media(max-width:1200px) { .app .sidebar { --sidebar-divider-inset:12px; } }
+@media(max-width:760px) { .app .sidebar { --sidebar-divider-inset:16px; } }
+/* Join the horizontal divider directly to the sidebar's vertical border. */
+.app .sidebar .brand-row::after { right:calc(-1 * var(--sidebar-divider-inset) - 1px); }
+/* Pin each page header to the viewport; measured height reserves content space. */
+.app .main-content { --admin-sidebar-width:228px; padding-top:calc(var(--fixed-header-height, 0px) + 24px); }
+.app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) {
+  position:fixed;
+  top:0;
+  left:var(--admin-sidebar-width);
+  right:0;
+  width:auto;
+  margin:0;
+  z-index:35;
+  background:#fff;
+}
+/* The sidebar brand stays stationary; only links and account controls scroll. */
+.app .sidebar { overflow:hidden; }
+.app .sidebar .brand-row { position:relative; top:auto; }
+.app .sidebar nav { flex:1 1 auto; min-height:0; overflow-y:auto; }
+.app .sidebar .sidebar-bottom { flex-shrink:0; padding-top:16px; }
+@media(max-width:1200px) { .app .main-content { --admin-sidebar-width:205px; } }
+@media(max-width:760px) {
+  .app .main-content { --admin-sidebar-width:0px; padding-top:calc(63px + var(--fixed-header-height, 0px) + 22px); }
+  .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) { top:63px; }
+  .app .sidebar .brand-row { top:auto; }
+}
+/* Keep viewport and navigation widths stable while scrolling. */
+html { scrollbar-gutter:stable; overflow-x:clip; }
+body { overflow-x:clip; }
+.app .sidebar nav { scrollbar-gutter:stable; overflow-x:hidden; overscroll-behavior:contain; }
+.app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) { transition:none; }
+/* Keep the greeting beside the toggle, matching the compact reference header. */
+.app .main-content .dashboard-content > .dashboard-topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:10px; padding-bottom:10px; }
+.dashboard-content > .dashboard-topbar .dashboard-greeting { display:flex; align-items:center; align-self:stretch; gap:18px; }
+.dashboard-content > .dashboard-topbar .greeting-copy { align-self:center; margin:0; min-width:0; text-align:left; }
+.app .main-content .dashboard-content .greeting-copy strong { display:block; color:#17243b; font-size:16px; font-weight:600; line-height:1; letter-spacing:normal; }
+.dashboard-content > .dashboard-topbar .dashboard-topbar-actions { flex-wrap:nowrap; }
+@media(max-width:760px) {
+  .app .main-content .dashboard-content .greeting-copy strong { font-size:14px; }
+}
+/* Wide data tables scroll locally instead of shifting the whole page. */
+.app .main-content .table-scroll { max-width:100%; overscroll-behavior-x:contain; }
+/* Compact sidebar; lower account controls follow the navigation in normal scroll flow. */
+.app .sidebar { width:190px; padding-left:10px; padding-right:10px; --sidebar-divider-inset:10px; overflow-y:auto; overflow-x:hidden; scrollbar-gutter:stable; }
+.app .sidebar .brand-row { position:sticky; top:-26px; z-index:2; }
+.app .sidebar nav { flex:0 0 auto; overflow:visible; scrollbar-gutter:auto; gap:2px; }
+.app .sidebar .nav-link { min-height:36px; margin-bottom:2px; padding:8px 10px; gap:10px; }
+.app .sidebar .sidebar-bottom { margin-top:20px; padding-top:12px; }
+.app .main-content { margin-left:190px; --admin-sidebar-width:190px; }
+@media(min-width:761px) {
+  .app { --admin-header-height:88px; }
+  .app .sidebar { padding-top:0; scrollbar-gutter:auto; }
+  .app .sidebar .brand-row { top:0; height:var(--admin-header-height); min-height:var(--admin-header-height); margin-top:0; padding-top:0; padding-bottom:0; display:flex; align-items:center; }
+  .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) { height:var(--admin-header-height); min-height:var(--admin-header-height); padding-top:10px; padding-bottom:10px; flex-wrap:nowrap; }
+  .app.sidebar-unlocked .sidebar { width:72px; padding-left:12px; padding-right:12px; }
+  .app.sidebar-unlocked .sidebar { --sidebar-divider-inset:12px; }
+  .app.sidebar-unlocked .main-content { margin-left:72px; --admin-sidebar-width:72px; }
+  .app.sidebar-unlocked .sidebar .nav-link { justify-content:center; padding-left:0; padding-right:0; }
+  .app.sidebar-unlocked .sidebar .nav-link > svg { flex-shrink:0; }
+  .app .sidebar-lock-toggle { left:172px; z-index:40; }
+  .app.sidebar-unlocked .sidebar-lock-toggle { left:54px; }
+}
+@media(max-width:760px) {
+  .app .sidebar { width:210px; }
+  .app .sidebar .brand-row { top:-25px; }
+  .app .main-content { margin-left:0; --admin-sidebar-width:0px; }
+}
+/* Keep footer controls below the initial sidebar view, reachable by scrolling. */
+.app .sidebar nav { min-height:calc(100dvh - 110px); }
+
+/* Fill existing avatar circles with each account's own available profile photo. */
+.app .profile-photo { position:relative; overflow:hidden; flex-shrink:0; }
+.app .profile-photo > img { display:block; width:100%; height:100%; max-width:none; object-fit:cover; border-radius:inherit; }
+.app .profile-photo > svg { display:block; margin:auto; }
+.app .profile-photo > img + svg { position:absolute; inset:0; }
+
+/* Reserve the number area until the first server value arrives. */
+.app .metric-value-placeholder { display:inline-block; width:2.5ch; height:.8em; vertical-align:baseline; border-radius:5px; background:#e4f0e8; }
+
+/* Unified admin typography inspired by the supplied reference. */
+#root .app,
+#root .modal,
+#root .admin-login {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:normal;
+}
+#root .app *,
+#root .modal *,
+#root .admin-login * {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  letter-spacing:normal;
+}
+#root .app :is(h1,h2,h3,h4),
+#root .modal :is(h1,h2,h3,h4),
+#root .admin-login :is(h1,h2,h3,h4) {
+  line-height:1.25;
+  text-wrap:balance;
+}
+#root .app :is(h1),
+#root .modal :is(h1),
+#root .admin-login :is(h1) { font-size:26px; font-weight:700; }
+#root .app :is(h2),
+#root .modal :is(h2),
+#root .admin-login :is(h2) { font-size:18px; font-weight:650; }
+#root .app :is(h3,h4),
+#root .modal :is(h3,h4),
+#root .admin-login :is(h3,h4) { font-size:15px; font-weight:600; }
+#root .app .sidebar .nav-link > span { font-size:14px; font-weight:500; }
+#root .app .sidebar .nav-link.active > span { font-weight:600; }
+/* Keep every navigation icon visible and identical in size in all sidebar states. */
+#root .app .sidebar .nav-link > svg {
+  display:block;
+  flex:0 0 18px;
+  width:18px;
+  height:18px;
+  min-width:18px;
+  min-height:18px;
+  stroke-width:1.8;
+}
+#root .app .main-content :is(.page-heading p,.eyebrow,.muted-note,.empty-state p,.loading-text) { font-size:14px; line-height:1.5; }
+#root .app .main-content :is(.records-table,.activity-table) th { font-size:12px; font-weight:600; line-height:1.4; }
+#root .app .main-content :is(.records-table,.activity-table) td { font-size:14px; font-weight:400; line-height:1.45; }
+#root .app :is(button,input,select,textarea),
+#root .modal :is(button,input,select,textarea),
+#root .admin-login :is(button,input,select,textarea) { font-size:14px; }
+#root .app .main-content :is(.metric-label,.buyer-summary-label,.seller-summary-label) {
+  font-size:13px;
+  font-weight:600;
+  line-height:1.35;
+}
+#root .app .main-content .metric-value {
+  font-size:27px;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.35px;
+}
+#root .app .main-content .metric-value:is(.buyer-count-unavailable,.seller-count-unavailable) {
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:normal;
+}
+#root .app .main-content .metric-change {
+  font-size:12px;
+  font-weight:500;
+  line-height:1.4;
+}
+#root .app .main-content :is(.buyer-summary-copy b,.seller-summary-copy b,.product-summary-card b,.auction-summary-card strong,.orders-summary-card strong) {
+  font-size:24px;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.3px;
+}
+#root .app .main-content :is(.buyer-summary-copy b.buyer-count-unavailable,.seller-summary-copy b.seller-count-unavailable) {
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:normal;
+}
+#root .app .main-content :is(.buyer-summary-copy small,.seller-summary-copy small,.product-summary-card small) {
+  font-size:11px;
+  font-weight:500;
+  line-height:1.35;
+}
+#root .app .main-content :is(.product-summary-card strong,.seller-summary-card h2,.auction-summary-card h2,.orders-summary-card h2) {
+  font-size:13px;
+  font-weight:600;
+  line-height:1.35;
+}
+#root .app .main-content .seller-summary-card p {
+  font-size:12px;
+  font-weight:500;
+  line-height:1.4;
+}
+
+/* Reports typography follows the Orders and Commissions page. */
+#root .app .main-content .reports-content .report-heading h1 {
+  color:#101a38;
+  font-size:28px;
+  font-weight:650;
+  letter-spacing:-.5px;
+}
+#root .app .main-content .reports-content .report-heading p:not(.eyebrow) {
+  color:#34415f;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.5;
+}
+#root .app .main-content .reports-content .report-heading .eyebrow {
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+#root .app .main-content .reports-content .greeting-copy strong {
+  color:#101a38;
+  font-size:16px;
+  font-weight:600;
+}
+#root .app .main-content .reports-content .greeting-copy small {
+  color:#53617e;
+  font-size:13px;
+  font-weight:400;
+}
+#root .app .main-content .reports-content .report-metric-card .metric-label {
+  color:#283757;
+  font-size:15px;
+  font-weight:500;
+}
+#root .app .main-content .reports-content .report-metric-card .metric-value {
+  color:#101a38;
+  font-size:19px;
+  font-weight:500;
+  line-height:1.25;
+  letter-spacing:normal;
+}
+#root .app .main-content .reports-content .report-metric-card .metric-change {
+  color:#53617e;
+  font-size:13px;
+  font-weight:400;
+}
+/* Match Auction Management heading and summary text to the Orders page. */
+#root .app .main-content .auctions-page > .page-heading h1 { color:#101a38; font-size:28px; font-weight:650; letter-spacing:-.5px; }
+#root .app .main-content .auctions-page > .page-heading p { color:#34415f; font-size:15px; font-weight:400; line-height:1.5; }
+#root .app .main-content .auctions-page .auction-metrics .metric-label { color:#283757; font-size:11px; font-weight:500; line-height:1.35; }
+#root .app .main-content .auctions-page .auction-metrics .metric-value { color:#101a38; font-size:21px; font-weight:500; line-height:1.25; letter-spacing:normal; }
+#root .app .main-content .auctions-page .auction-metrics .metric-change { color:#53617e; font-size:13px; font-weight:400; line-height:1.4; }
+/* Match the Auctions list, filters, table and pagination to Orders. */
+#root .app .main-content .auctions-page .records-toolbar h2 { color:#101a38; font-size:22px; font-weight:600; letter-spacing:-.3px; }
+#root .app .main-content .auctions-page .records-toolbar input,
+#root .app .main-content .auctions-page .records-toolbar select { color:#182446; font-size:14px; font-weight:400; }
+#root .app .main-content .auctions-page .records-toolbar input::placeholder { color:#53617e; opacity:1; }
+#root .app .main-content .auctions-page .records-table th { color:#253552; font-size:12px; font-weight:650; line-height:1.4; }
+#root .app .main-content .auctions-page .records-table td { color:#33415f; font-size:13px; font-weight:400; line-height:1.45; }
+#root .app .main-content .auctions-page .product-name-cell strong { color:#192544; font-size:13px; font-weight:600; line-height:1.45; }
+#root .app .main-content .auctions-page .records-table time,
+#root .app .main-content .auctions-page .auction-details-button { color:#53617e; font-size:13px; font-weight:400; line-height:1.5; }
+#root .app .main-content .auctions-page .auction-seller { display:block; margin-top:4px; color:#53617e; font-size:13px; font-weight:400; line-height:1.5; }
+#root .app .main-content .auctions-page .auction-pagination { color:#53617e; font-size:12px; font-weight:400; line-height:1.5; }
+#root .app .main-content .auctions-page .auction-pagination button { font-size:14px; font-weight:400; }
+#root .app .main-content .reports-content .panel-header h2 {
+  color:#101a38;
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:-.3px;
+}
+#root .app .main-content .reports-content .activity-heading p {
+  color:#53617e;
+  font-size:13px;
+  font-weight:400;
+}
+#root .app .main-content .reports-content .activity-table thead th {
+  color:#253552;
+  font-size:12px;
+  font-weight:650;
+}
+#root .app .main-content .reports-content .activity-table tbody td,
+#root .app .main-content .reports-content .activity-table .table-link {
+  color:#33415f;
+  font-size:13px;
+  font-weight:400;
+}
+#root .app .main-content .reports-content .activity-table .time-cell {
+  color:#53617e;
+  font-size:12px;
+}
+
+/* Sellers follows Reports typography, with bold reserved for card counts.
+   Scoped priority overrides the older page, metric and control treatments. */
+.sellers-page :is(h1,h2,h3,h4,p,span:not(.dashboard-metric-icon):not(.seller-summary-icon),strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time),
+.seller-review-dialog,
+.seller-review-dialog :is(h1,h2,h3,h4,p,span,strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time) {
+  font-family:Inter,"Segoe UI",Arial,sans-serif !important;
+  font-weight:400 !important;
+  color:#33415f !important;
+  letter-spacing:normal !important;
+}
+.sellers-page input::placeholder,
+.seller-review-dialog textarea::placeholder {
+  color:#53617e !important;
+  font-weight:400 !important;
+  opacity:1;
+}
+/* Filled actions retain contrast; icons keep their existing status colors. */
+.sellers-page .seller-row-action.review,
+.seller-review-dialog .primary-button { color:#fff !important; }
+.seller-review-dialog { font-size:14px; line-height:1.5; }
+.seller-review-dialog :is(button,input,textarea) { font-size:14px; }
+
+/* Match the Reports hierarchy while retaining regular weight outside counts. */
+#root .app .main-content .sellers-page .page-heading h1 {
+  color:#101a38 !important;
+  font-weight:700 !important;
+  font-size:28px;
+  line-height:1.25;
+  letter-spacing:-.5px !important;
+}
+#root .app .main-content .sellers-page .page-heading p {
+  color:#34415f !important;
+  font-size:15px;
+  line-height:1.5;
+}
+#root .app .main-content .sellers-page .seller-panel-title,
+.seller-review-dialog .modal-header h2 {
+  color:#101a38 !important;
+  font-size:22px;
+  line-height:1.25;
+  letter-spacing:-.3px !important;
+}
+#root .app .main-content.dashboard-main .dashboard-overview-card .metric-label,
+#root .app .main-content .delivery-fees-page .delivery-fees-copy > span,
+#root .app .main-content .payments-summary-card .payments-summary-label,
+#root .app .main-content .orders-page .orders-summary-card h2,
+#root .app .main-content .auctions-page .report-metric-card .metric-label,
+#root .app .main-content .reports-analytics-card .reports-analytics-label,
+#root .app .main-content .sellers-page .report-metric-card .metric-label {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-weight:400;
+  letter-spacing:normal;
+  color:#283757 !important;
+  font-size:15px;
+  line-height:1.35;
+}
+#root .app .main-content.dashboard-main .dashboard-overview-card .metric-value:not(.dashboard-unavailable-value) {
+  font-size:19px;
+}
+#root .app .main-content .orders-page .orders-summary-card strong,
+#root .app .main-content .delivery-fees-page .delivery-fees-copy strong {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:#101a38;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:normal;
+}
+#root .app .main-content .sellers-page .report-metric-card .metric-value {
+  color:#101a38 !important;
+  font-size:19px;
+  line-height:1.25;
+}
+.sellers-page .report-metric-card .metric-value:not(.seller-count-unavailable):not(:has(.metric-value-placeholder)) {
+  font-weight:700 !important;
+}
+#root .app .main-content .sellers-page .report-metric-card .metric-change {
+  color:#53617e !important;
+  font-size:13px;
+  line-height:1.4;
+}
+#root .app .main-content .sellers-page .records-table th {
+  color:#253552 !important;
+  font-size:12px;
+  line-height:1.4;
+}
+#root .app .main-content .sellers-page .records-table th,
+#root .app .main-content .sellers-page .records-table th strong {
+  font-weight:700 !important;
+}
+#root .app .main-content .sellers-page :is(.records-table td,.seller-identity strong,.seller-row-action,.status-pill,.seller-tabs button,.seller-approval-note strong),
+.seller-review-dialog :is(p,dt,dd,label) {
+  font-size:13px;
+  line-height:1.5;
+}
+#root .app .main-content .sellers-page :is(.seller-identity small,.records-footer,.records-footer span,.seller-pagination button,.seller-approval-note p),
+.seller-review-dialog .review-reason-help {
+  color:#53617e !important;
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* Buyers: Reports text colors only; preserve all type sizes and weights. */
+#root .app .main-content .buyers-page,
+#root .app .main-content .buyers-page :is(p,strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time),
+#root .app .main-content .buyers-page :is(.buyer-identity,.buyer-identity span,.buyer-initials,.records-footer span,.dashboard-account > span),
+.modal.buyer-details-dialog,
+.modal.buyer-details-dialog :is(p,li,dt,dd,label,input,select,textarea,button) {
+  color:#33415f;
+}
+#root .app .main-content .buyers-page :is(h1,h2,h3,h4),
+#root .app .main-content .buyers-page .report-metric-card .metric-value,
+.modal.buyer-details-dialog :is(h1,h2,h3,h4) {
+  color:#101a38;
+}
+#root .app .main-content .buyers-page .page-heading p { color:#34415f; }
+#root .app .main-content .buyers-page .report-metric-card .metric-label { color:#283757; font-weight:400; }
+#root .app .main-content .buyers-page .records-table th { color:#253552; font-weight:700 !important; }
+#root .app .main-content .buyers-page .report-metric-card .metric-change,
+#root .app .main-content .buyers-page :is(.buyer-identity small,.records-footer,.records-footer span,.buyer-pagination button,.buyer-page-gap,.buyer-approval-note p,.loading-text,.empty-state),
+.modal.buyer-details-dialog .muted-note {
+  color:#53617e;
+}
+#root .app .main-content .buyers-page input::placeholder { color:#53617e; }
+/* White text maintains the Reports filled-button treatment. */
+.modal.buyer-details-dialog .primary-button { color:#fff; }
+
+/* Products: Reports text colors only; preserve type, layout and behavior. */
+#root .app .main-content .products-page,
+#root .app .main-content .products-page :is(p,strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time),
+#root .app .main-content .products-page :is(.product-summary-copy,.product-name-cell,.product-name-cell div,.records-table td div,.status-pill,.records-footer,.dashboard-account > span:not(.avatar)),
+body .modal.product-details-dialog,
+body .modal.product-details-dialog :is(p,li,dt,dd,label,input,select,textarea,button) {
+  color:#33415f;
+}
+#root .app .main-content .products-page :is(h1,h2,h3,h4),
+#root .app .main-content .products-page .dashboard-greeting > span,
+#root .app .main-content .products-page .product-summary-copy b,
+body .modal.product-details-dialog :is(h1,h2,h3,h4) {
+  color:#101a38;
+}
+#root .app .main-content .products-page .page-heading p { color:#34415f; }
+#root .app .main-content .products-page .product-summary-copy strong { color:#283757; font-weight:400; }
+#root .app .main-content .products-page .records-table th { color:#253552; font-weight:700 !important; }
+#root .app .main-content .products-page :is(.product-summary-copy small,.product-name-cell > div > div,.records-table td > div:not(.product-name-cell),.dashboard-account small,.records-footer,.records-footer button,.loading-text,.empty-state,.empty-state p),
+body .modal.product-details-dialog .muted-note {
+  color:#53617e;
+}
+#root .app .main-content .products-page input::placeholder { color:#53617e; }
+
+/* Auctions: Reports text colors only; keep typography and behavior intact. */
+#root .app .main-content .auctions-page,
+#root .app .main-content .auctions-page :is(p,strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time),
+#root .app .main-content .auctions-page :is(.records-table td,.records-table td div,.product-name-cell strong,.status-pill,.records-toolbar input,.records-toolbar select,.dashboard-account > span:not(.avatar)),
+body .modal.auction-details-dialog,
+body .modal.auction-details-dialog :is(p,li,dt,dd,label,input,select,textarea,button) {
+  color:#33415f;
+}
+#root .app .main-content .auctions-page :is(h1,h2,h3,h4),
+#root .app .main-content .auctions-page :is(.page-heading h1,.records-toolbar h2,.dashboard-greeting > span),
+#root .app .main-content .auctions-page .report-metric-card .metric-value,
+body .modal.auction-details-dialog :is(h1,h2,h3,h4) {
+  color:#101a38;
+}
+#root .app .main-content .auctions-page .page-heading p { color:#34415f; }
+#root .app .main-content .auctions-page .report-metric-card .metric-label { color:#283757; }
+#root .app .main-content .auctions-page .report-metric-card .metric-value {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:normal;
+}
+#root .app .main-content .auctions-page .report-metric-card .metric-change {
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.4;
+  letter-spacing:normal;
+}
+#root .app .main-content .auctions-page .records-table th { color:#253552; }
+#root .app .main-content .auctions-page .report-metric-card .metric-change,
+#root .app .main-content .auctions-page :is(.auction-seller,.records-table time,.auction-details-button,.auction-pagination,.auction-pagination span,.auction-pagination button,.dashboard-account small,.loading-text,.empty-state,.empty-state p),
+body .modal.auction-details-dialog .muted-note {
+  color:#53617e;
+}
+#root .app .main-content .auctions-page .records-toolbar input::placeholder { color:#53617e; }
+
+/* Delivery: Reports text colors only; retain sizing, weights and interactions. */
+#root .app .main-content .delivery-fees-page,
+#root .app .main-content .delivery-fees-page :is(p,strong,b,small,label,input,select,option,textarea,button,th,td,dt,dd,a,time),
+#root .app .main-content .delivery-fees-page :is(.delivery-fees-copy,.delivery-zone-status) {
+  color:#33415f;
+}
+#root .app .main-content .delivery-fees-page :is(h1,h2,h3,h4),
+#root .app .main-content .delivery-fees-page .delivery-fees-copy strong {
+  color:#101a38;
+}
+#root .app .main-content .delivery-fees-page .page-heading p:not(.eyebrow) { color:#34415f; }
+#root .app .main-content .delivery-fees-page .page-heading .eyebrow { color:#11a366; }
+#root .app .main-content .delivery-fees-page .delivery-fees-copy > span { color:#283757; }
+#root .app .main-content .delivery-fees-page .delivery-fees-table th { color:#253552; }
+#root .app .main-content .delivery-fees-page :is(.delivery-zone-header p,.delivery-fees-copy small,.delivery-fees-empty,.loading-text,.empty-state,.empty-state p),
+#root .app .main-content .delivery-fees-page .delivery-fees-table td:last-child {
+  color:#53617e;
+}
+#root .app .main-content .delivery-fees-page :is(input,textarea)::placeholder { color:#53617e; }
+
+/* Sidebar reference palette: text colors only. */
+#root .app .sidebar :is(.nav-link > span,.admin-logout-button > span,.admin-profile-copy strong) {
+  color:#28334d;
+}
+#root .app .sidebar :is(.workspace-label,.admin-profile-copy > span) {
+  color:#53617e;
+}
+#root .app .sidebar .nav-link.active > span { color:#00963f; }
+#root .app .sidebar :is(.brand-copy,.brand-copy strong) { color:#003d22; }
+
+/* Consistent icon backgrounds and neutral summary-card interaction states. */
+#root .app .main-content :is(.dashboard-metric-icon,.product-summary-icon,.orders-summary-icon,.payments-summary-icon,.delivery-fees-icon,.seller-summary-icon,.buyer-summary-icon,.users-summary-icon,.auction-summary-icon) {
+  border-radius:50%;
+  background-color:color-mix(in srgb, currentColor 12%, white);
+}
+#root .app .main-content .sellers-page .seller-metrics .report-metric-card .dashboard-metric-icon.metric-tone-0,
+#root .app .main-content .sellers-page .seller-metrics .report-metric-card .dashboard-metric-icon.metric-tone-2 {
+  color:#087a46 !important;
+  background-color:#e5f7ee !important;
+}
+#root .app .main-content .sellers-page .seller-metrics .report-metric-card .dashboard-metric-icon.metric-tone-1 {
+  color:#a66700 !important;
+  background-color:#fff4dc !important;
+}
+#root .app .main-content .sellers-page .seller-metrics .report-metric-card .dashboard-metric-icon.metric-tone-3 {
+  color:#c12d46 !important;
+  background-color:#fee9ed !important;
+}
+#root .app .main-content :is(.metric-card,.product-summary-card,.orders-summary-card,.payments-summary-card,.delivery-fees-card,.seller-summary-card,.buyer-summary-card):is(:hover,:active,.is-selected,[aria-pressed="true"]) {
+  background:#fff;
+  border-color:#dfe5ec;
+  box-shadow:0 4px 12px #18253a0a;
+  outline:none;
+}
+#root .app .main-content :is(.metric-card,.product-summary-card,.orders-summary-card,.payments-summary-card,.delivery-fees-card,.seller-summary-card,.buyer-summary-card):focus-visible {
+  outline:2px solid #64748b;
+  outline-offset:3px;
+  border-color:#dfe5ec;
+  box-shadow:0 4px 12px #18253a0a;
+}
+
+/* Compact dashboard header controls and account text. */
+.app .main-content .dashboard-content > .dashboard-topbar .dashboard-sidebar-toggle,
+.app .main-content .dashboard-content > .dashboard-topbar .notifications-button {
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border-radius:12px;
+}
+.app .main-content .dashboard-content > .dashboard-topbar button svg { width:18px; height:18px; }
+.app .main-content .dashboard-content > .dashboard-topbar .notification-count {
+  min-width:20px;
+  height:20px;
+  padding:0 4px;
+  font-size:10px;
+}
+.app .main-content .dashboard-content > .dashboard-topbar .dashboard-account { font-size:12px; gap:8px; }
+.app .main-content .dashboard-content > .dashboard-topbar .avatar { width:30px; height:30px; font-size:12px; }
+.app .main-content .dashboard-content > .dashboard-topbar .greeting-copy strong { color:#17243b; font-family:Arial,"Segoe UI",sans-serif; font-size:15px; font-weight:600; line-height:1.25; letter-spacing:normal; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.app .main-content .dashboard-content > .dashboard-topbar .dashboard-greeting { gap:14px; min-width:0; }
+.app .main-content .dashboard-content > .dashboard-topbar .dashboard-topbar-actions { gap:10px; flex-shrink:0; }
+@media(max-width:760px) {
+  .app .main-content .dashboard-content > .dashboard-topbar .greeting-copy strong { font-size:15px; }
+  .app:has(.dashboard-main) > .mobile-header .icon-button svg { width:18px; height:18px; }
+  .app:has(.dashboard-main) > .mobile-header > span { font-size:12px; }
+}
+
+/* Match the shared desktop header and sidebar divider height. */
+.app .main-content .dashboard-content > .dashboard-topbar {
+  height:var(--admin-header-height, 68px);
+  min-height:var(--admin-header-height, 68px);
+  padding-top:10px;
+  padding-bottom:10px;
+  flex-wrap:nowrap;
+}
+/* Compact notification and admin icons consistently across admin headers. */
+#root .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) .notifications-button {
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  padding:0;
+  border-radius:12px;
+}
+#root .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) .notifications-button > svg { width:16px; height:16px; }
+#root .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) .dashboard-account .avatar { width:26px; height:26px; flex:0 0 26px; font-size:11px; }
+#root .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) .dashboard-account .avatar > svg { width:16px; height:16px; }
+#root .app .dashboard-topbar .dashboard-logout-button {
+  min-height:40px;
+  padding:8px 10px;
+  gap:6px;
+  font-size:12px;
+  border-radius:12px;
+  white-space:nowrap;
+}
+/* One persistent desktop menu toggle, independent of the selected section. */
+.app > .admin-sidebar-toggle { display:none; }
+@media(min-width:761px) {
+  .app > .admin-sidebar-toggle {
+    position:fixed;
+    z-index:40;
+    top:calc((var(--admin-header-height) - 44px) / 2);
+    left:222px;
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:1px solid #dce5f2;
+    border-radius:12px;
+    background:#fff;
+    color:#405675;
+  }
+  .app > .admin-sidebar-toggle:hover { border-color:#cbd8e9; background:#f9fbfe; }
+  .app.sidebar-unlocked > .admin-sidebar-toggle { left:104px; }
+  .app .main-content :is(.dashboard-topbar,.orders-topbar,.products-topbar) { padding-left:90px; }
+}
