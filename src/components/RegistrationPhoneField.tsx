@@ -43,10 +43,10 @@ export function RegistrationPhoneField({ value, onChange, onBlur, error, seller 
 }
 
 const s = StyleSheet.create({
-  label: { fontSize: 14, fontWeight: '400', color: '#171827', marginBottom: 9 },
-  field: { flexDirection: 'row', borderWidth: 1, borderColor: '#cdd8e5', borderRadius: 16, backgroundColor: '#fff', overflow: 'hidden', minHeight: 58 },
+  label: { fontSize: 14, fontWeight: '600', color: '#171827', marginBottom: 8 },
+  field: { flexDirection: 'row', borderWidth: 1, borderColor: '#cdd8e5', borderRadius: 12, backgroundColor: '#FAFCFB', overflow: 'hidden', minHeight: 54 },
   invalid: { borderColor: '#c72b56' },
-  prefix: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, borderRightWidth: 1, borderRightColor: '#cdd8e5' },
+  prefix: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, borderRightWidth: 1, borderRightColor: '#cdd8e5' },
   code: { fontSize: 17, fontWeight: '400', color: '#26344e' },
   input: { flex: 1, minWidth: 0, padding: 14, fontSize: 16, color: '#26344e' },
   error: { color: '#c72b56', fontSize: 14, marginTop: 5 },

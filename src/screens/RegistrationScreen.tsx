@@ -6,7 +6,6 @@ import { View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Pla
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Controller, useForm } from 'react-hook-form';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Brand } from '../components/Brand';
 import { GradientButton } from '../components/GradientButton';
 import { useAppStore } from '../store/useAppStore';
 import { colors } from '../theme';
@@ -102,15 +101,15 @@ export function RegistrationScreen({
     placeholder: '+232 76 123 456',
     icon: 'call-outline'
   }, {
-    key: 'password', label: 'Password', placeholder: '', icon: 'lock-closed-outline'
+    key: 'password', label: 'Password', placeholder: 'At least 8 characters', icon: 'lock-closed-outline'
   }, {
-    key: 'confirm', label: 'Confirm password', placeholder: '', icon: 'lock-closed-outline'
+    key: 'confirm', label: 'Confirm password', placeholder: 'Re-enter your password', icon: 'lock-closed-outline'
   }];
   return <SafeAreaView style={s.root}><KeyboardAvoidingView style={{
       flex: 1
-    }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled"><Pressable accessibilityLabel="Go back" accessibilityRole="button" style={s.back} onPress={() => navigate(seller ? 'auth' : 'auth')}><Ionicons name="chevron-back" size={26} color={colors.navy} /></Pressable><Brand compact showIcon={false} /><Text style={s.heading}>{seller ? 'Create seller account' : 'Create Buyer account'}</Text><Text style={s.subtitle}>{seller ? 'Start selling and managing your auctions.' : 'Sign up to buy, bid and win.'}</Text><View style={s.roleChoices}><Pressable accessibilityRole="button" accessibilityState={{ selected: !seller }} onPress={() => !seller || navigate('buyer')} style={[s.roleChoice, !seller && s.roleChoiceSelected]}><Text style={[s.roleText, !seller && s.roleTextSelected]}>Buyer</Text></Pressable><Pressable accessibilityRole="button" accessibilityState={{ selected: seller }} onPress={() => seller ? setTermsOpen(true) : navigate('seller')} style={[s.roleChoice, seller && s.roleChoiceSelected]}><Text style={[s.roleText, seller && s.roleTextSelected]}>Seller/Vendor</Text></Pressable></View>
+    }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled"><Pressable accessibilityLabel="Go back" accessibilityRole="button" style={s.back} onPress={() => navigate(seller ? 'auth' : 'auth')}><Ionicons name="chevron-back" size={26} color={colors.navy} /></Pressable><Text style={s.brand}>ONLINE AUCTION</Text><View style={s.heroIcon}><Ionicons name={seller ? 'storefront-outline' : 'bag-handle-outline'} size={30} color={colors.pink} /></View><Text accessibilityRole="header" style={s.heading}>{seller ? 'Create seller account' : 'Create buyer account'}</Text><Text style={s.subtitle}>{seller ? 'Build your shop and reach more buyers.' : 'Discover great finds. Bid, buy and make them yours.'}</Text><View style={s.roleChoices}><Pressable accessibilityRole="button" accessibilityState={{ selected: !seller }} onPress={() => !seller || navigate('buyer')} style={[s.roleChoice, !seller && s.roleChoiceSelected]}><Text style={[s.roleText, !seller && s.roleTextSelected]}>Buyer</Text></Pressable><Pressable accessibilityRole="button" accessibilityState={{ selected: seller }} onPress={() => seller ? setTermsOpen(true) : navigate('seller')} style={[s.roleChoice, seller && s.roleChoiceSelected]}><Text style={[s.roleText, seller && s.roleTextSelected]}>Seller/Vendor</Text></Pressable></View>
 
- <View style={s.fields}>{fields.map(field => <Controller<Values, Exclude<keyof Values, 'terms'>> key={field.key} control={control} name={field.key} rules={{
+ <View style={s.formCard}><Text style={s.sectionHeading}>Your details</Text><Text style={s.sectionHint}>{seller ? 'Tell us about you and your business.' : 'A few details to get you started.'}</Text><View style={s.fields}>{fields.map(field => <Controller<Values, Exclude<keyof Values, 'terms'>> key={field.key} control={control} name={field.key} rules={{
             required: `${field.label} is required`,
             ...(field.key === 'email' ? {
               pattern: {
@@ -139,13 +138,13 @@ export function RegistrationScreen({
             fieldState: {
               error
             }
-          }) => field.key === 'phone' ? <RegistrationPhoneField value={String(value)} onChange={onChange} onBlur={onBlur} error={error?.message} seller={seller} /> : <View><Text style={s.label}>{field.label}</Text><View style={[s.inputWrap, error && s.invalid]}><Ionicons name={field.icon} size={23} color="#000000" /><TextInput accessibilityLabel={field.label} style={s.input} placeholder={field.placeholder} placeholderTextColor={colors.muted} value={String(value)} onChangeText={onChange} onBlur={onBlur} autoCapitalize={field.key === 'name' || field.key === 'business' ? 'words' : 'none'} autoCorrect={false} keyboardType={field.key === 'email' ? 'email-address' : 'default'} secureTextEntry={(field.key === 'password' || field.key === 'confirm') && !visible[field.key]} />{(field.key === 'password' || field.key === 'confirm') && <Pressable accessibilityRole="button" accessibilityLabel={visible[field.key] ? 'Hide password' : 'Show password'} hitSlop={10} onPress={() => setVisible(v => ({
+          }) => field.key === 'phone' ? <RegistrationPhoneField value={String(value)} onChange={onChange} onBlur={onBlur} error={error?.message} seller={seller} /> : <View><Text style={s.label}>{field.label}</Text><View style={[s.inputWrap, error && s.invalid]}><Ionicons name={field.icon} size={20} color={colors.pink} /><TextInput accessibilityLabel={field.label} style={s.input} placeholder={field.placeholder} placeholderTextColor={colors.muted} value={String(value)} onChangeText={onChange} onBlur={onBlur} autoCapitalize={field.key === 'name' || field.key === 'business' ? 'words' : 'none'} autoCorrect={false} keyboardType={field.key === 'email' ? 'email-address' : 'default'} secureTextEntry={(field.key === 'password' || field.key === 'confirm') && !visible[field.key]} />{(field.key === 'password' || field.key === 'confirm') && <Pressable accessibilityRole="button" accessibilityLabel={visible[field.key] ? 'Hide password' : 'Show password'} hitSlop={10} onPress={() => setVisible(v => ({
                 ...v,
                 [field.key]: !v[field.key]
               }))}><Ionicons name={visible[field.key] ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.muted} /></Pressable>}</View>{error && <Text style={s.error}>{error.message}</Text>}</View>} />)}</View>
- <View style={s.photoSection}><View style={s.photoHeading}><Text style={s.label}>Profile photo</Text><Text style={s.photoOptional}>Optional</Text></View><View style={s.photoRow}><Pressable accessibilityRole="button" accessibilityLabel={photo ? 'Change profile photo' : 'Upload profile photo'} disabled={photoBusy} onPress={choosePhoto} style={s.photoButton}>{photo ? <Image source={{ uri: photo }} style={s.photo} /> : <Ionicons name="camera-outline" size={28} color="#000000" />}</Pressable><View style={s.photoActions}><Pressable accessibilityRole="button" disabled={photoBusy} onPress={choosePhoto} style={s.photoUploadButton}><Ionicons name="cloud-upload-outline" size={18} color="#000000" /><Text style={s.photoLink}>{photoBusy ? 'Saving photo...' : photo ? 'Change photo' : 'Upload photo'}</Text></Pressable>{photo !== '' && <Pressable accessibilityRole="button" accessibilityLabel="Remove profile photo" disabled={photoBusy} onPress={() => setPhoto('')} style={s.photoRemove}><Text style={s.photoOptional}>Remove photo</Text></Pressable>}</View></View>{photoError !== '' && <Text accessibilityRole="alert" style={s.error}>{photoError}</Text>}</View>
+ <View style={s.photoSection}><View style={s.photoHeading}><Text style={s.label}>Profile photo</Text><Text style={s.photoOptional}>Optional</Text></View><View style={s.photoRow}><Pressable accessibilityRole="button" accessibilityLabel={photo ? 'Change profile photo' : 'Upload profile photo'} disabled={photoBusy} onPress={choosePhoto} style={s.photoButton}>{photo ? <Image source={{ uri: photo }} style={s.photo} /> : <Ionicons name="camera-outline" size={28} color={colors.pink} />}</Pressable><View style={s.photoActions}><Pressable accessibilityRole="button" disabled={photoBusy} onPress={choosePhoto} style={s.photoUploadButton}><Ionicons name="cloud-upload-outline" size={18} color={colors.pink} /><Text style={s.photoLink}>{photoBusy ? 'Saving photo...' : photo ? 'Change photo' : 'Upload photo'}</Text></Pressable>{photo !== '' && <Pressable accessibilityRole="button" accessibilityLabel="Remove profile photo" disabled={photoBusy} onPress={() => setPhoto('')} style={s.photoRemove}><Text style={s.photoOptional}>Remove photo</Text></Pressable>}</View></View>{photoError !== '' && <Text accessibilityRole="alert" style={s.error}>{photoError}</Text>}</View>
  {submitError !== '' && <Text accessibilityRole="alert" style={s.error}>{submitError}</Text>}
- <View style={seller ? s.createButtonGapSeller : s.createButtonGap} /><GradientButton short title="Create Account" disabled={seller && !acceptedTerms} loading={isSubmitting} onPress={handleSubmit(async values => {
+ {seller && <Pressable accessibilityRole="button" onPress={() => setTermsOpen(true)} style={s.termsReview}><Ionicons name={acceptedTerms ? 'checkmark-circle' : 'document-text-outline'} size={20} color={colors.pink} /><Text style={s.termsReviewText}>{acceptedTerms ? 'Seller terms accepted ? Review terms' : 'Review and accept seller terms'}</Text></Pressable>}<View style={seller ? s.createButtonGapSeller : s.createButtonGap} /><GradientButton square title={seller ? "Create seller account" : "Create buyer account"} disabled={seller && !acceptedTerms} loading={isSubmitting} onPress={handleSubmit(async values => {
           setSubmitError('');
           if (seller && !values.terms) {
             setSubmitError('You must agree to the seller terms and conditions and privacy policy before creating an account.');
@@ -168,9 +167,16 @@ export function RegistrationScreen({
             complete(account?.name || values.name, account?.email || values.email, account?.profilePhoto || photo);
           }
           } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not create account.'); }
-        })} /><Text style={s.footer}>Already have an account? <Text style={s.link} onPress={() => navigate('login')}>Sign in</Text></Text></ScrollView></KeyboardAvoidingView><Modal visible={termsOpen} transparent animationType="fade" onRequestClose={() => setTermsOpen(false)}><View style={s.overlay}><View style={s.modal}><ScrollView contentContainerStyle={s.policyContent}><Text style={s.policyHeading}>Seller/Vendor Terms & Conditions</Text>{sellerConditions.map((condition, index) => <Text key={condition} style={s.policyText}>{index + 1}. {condition}</Text>)}<Text style={s.policyHeading}>Privacy Policy</Text><Text style={s.policyText}>{sellerPrivacyNotice}</Text></ScrollView><GradientButton title="Agree and Continue" onPress={() => { setValue('terms', true, { shouldValidate: true, shouldDirty: true }); setSubmitError(''); setTermsOpen(false); }} /><Pressable accessibilityRole="button" onPress={() => { setValue('terms', false, { shouldValidate: true, shouldDirty: true }); setTermsOpen(false); }} style={{ padding: 12 }}><Text style={[s.link, { textAlign: 'center' }]}>Not now</Text></Pressable></View></View></Modal></SafeAreaView>;
+        })} /></View><Text style={s.footer}>Already have an account? <Text style={s.link} onPress={() => navigate('login')}>Sign in</Text></Text></ScrollView></KeyboardAvoidingView><Modal visible={termsOpen} transparent animationType="fade" onRequestClose={() => setTermsOpen(false)}><View style={s.overlay}><View style={s.modal}><ScrollView contentContainerStyle={s.policyContent}><Text style={s.policyHeading}>Seller/Vendor Terms & Conditions</Text>{sellerConditions.map((condition, index) => <Text key={condition} style={s.policyText}>{index + 1}. {condition}</Text>)}<Text style={s.policyHeading}>Privacy Policy</Text><Text style={s.policyText}>{sellerPrivacyNotice}</Text></ScrollView><GradientButton title="Agree and Continue" onPress={() => { setValue('terms', true, { shouldValidate: true, shouldDirty: true }); setSubmitError(''); setTermsOpen(false); }} /><Pressable accessibilityRole="button" onPress={() => { setValue('terms', false, { shouldValidate: true, shouldDirty: true }); setTermsOpen(false); }} style={{ padding: 12 }}><Text style={[s.link, { textAlign: 'center' }]}>Not now</Text></Pressable></View></View></Modal></SafeAreaView>;
 }
 const s = StyleSheet.create({
+  brand: { textAlign: 'center', fontSize: 12, letterSpacing: 2, fontWeight: '700', color: '#254B38', marginTop: 10, marginBottom: 26 },
+  heroIcon: { width: 68, height: 68, borderRadius: 22, backgroundColor: '#E3F0E8', alignSelf: 'center', justifyContent: 'center', alignItems: 'center' },
+  formCard: { padding: 20, borderRadius: 22, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2EAE5' },
+  sectionHeading: { fontSize: 19, fontWeight: '700', color: colors.navy },
+  sectionHint: { fontSize: 13, lineHeight: 20, color: '#66766D', marginTop: 5, marginBottom: 22 },
+  termsReview: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, marginTop: 14 },
+  termsReviewText: { flex: 1, color: colors.pink, fontSize: 13, lineHeight: 20, fontWeight: '600' },
   policyContent: { gap: 12 },
   policyHeading: { fontSize: 16, fontWeight: '700', color: colors.navy },
   policyText: { fontSize: 14, lineHeight: 21, color: colors.navy },
@@ -186,48 +192,57 @@ const s = StyleSheet.create({
   photoRemove: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 4 },
   root: {
     flex: 1,
-    backgroundColor: colors.background
+    backgroundColor: '#F4F8F6'
   },
   content: {
-    padding: 22,
-    paddingTop: 19,
-    paddingBottom: 28,
+    padding: 20,
+    paddingTop: 24,
+    paddingBottom: 36,
     flexGrow: 1,
-    justifyContent: 'center'
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center'
   },
   back: {
     position: 'absolute',
     top: 18,
     left: 12,
     zIndex: 1,
-    padding: 6
+    padding: 9,
+    borderRadius: 24,
+    backgroundColor: '#FFFFFF'
   },
   heading: {
-    fontSize: 25,
-    fontWeight: '400',
+    fontSize: 28,
+    fontWeight: '700',
     color: colors.navy,
     textAlign: 'center',
-    marginTop: 24
+    marginTop: 16
   },
   subtitle: {
-    fontSize: 12,
-    color: colors.muted,
+    fontSize: 14,
+    color: '#66766D',
     textAlign: 'center',
     marginTop: 6,
     lineHeight: 19
   },
   roleChoices: {
     flexDirection: 'row',
-    alignSelf: 'center',
-    gap: 8,
-    marginTop: 15,
-    marginBottom: 18
+    alignSelf: 'stretch',
+    padding: 5,
+    borderRadius: 14,
+    backgroundColor: '#E5EDE8',
+    gap: 6,
+    marginTop: 24,
+    marginBottom: 20
   },
   roleChoice: {
-    minWidth: 112,
+    flex: 1,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 9,
-    borderRadius: 22,
+    borderRadius: 10,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: '#ffffff',
@@ -238,7 +253,7 @@ const s = StyleSheet.create({
     borderColor: '#16824e'
   },
   roleText: {
-    fontSize: 12,
+    fontSize: 14,
     color: colors.navy,
     fontWeight: '600'
   },
@@ -255,24 +270,24 @@ const s = StyleSheet.create({
     gap: 12,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    minHeight: 58,
-    backgroundColor: '#ffffff'
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    minHeight: 54,
+    backgroundColor: '#FAFCFB'
   },
   label: {
     fontSize: 14,
     color: colors.navy,
-    fontWeight: '400',
-    marginBottom: 9
+    fontWeight: '600',
+    marginBottom: 8
   },
   input: {
     flex: 1,
     minWidth: 0,
-    fontSize: 17,
+    fontSize: 16,
     color: colors.navy,
     paddingVertical: 14,
-    minHeight: 56
+    minHeight: 52
   },
   invalid: {
     borderColor: '#c72b56'
@@ -285,7 +300,7 @@ const s = StyleSheet.create({
   createButtonGap: { height: 18 },
   createButtonGapSeller: { height: 18 },
   footer: {
-    fontSize: 11,
+    fontSize: 14,
     color: colors.muted,
     textAlign: 'center',
     marginTop: 18
@@ -302,6 +317,9 @@ const s = StyleSheet.create({
   },
   modal: {
     maxHeight: '85%',
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
     backgroundColor: 'white',
     borderRadius: 20,
     padding: 24,

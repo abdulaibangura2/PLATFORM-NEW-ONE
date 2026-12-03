@@ -400,7 +400,7 @@ def simulate_payment(order_id:UUID,user=Depends(principal),conn=Depends(connecti
     if order['payment_status']=='paid':
         return order_view(conn,order,'customer')
     if order['status']!='pending_payment' or order['payment_status']!='unpaid':
-        raise HTTPException(409,'This order is not available for demo payment.')
+        raise HTTPException(409,'This order is not available for payment.')
     if money(order['total'])<=ZERO:
         raise HTTPException(409,'Order total is not payable.')
     order=conn.execute("""UPDATE marketplace.orders SET payment_status='paid',status='processing',paid_at=COALESCE(paid_at,now()),updated_at=now()

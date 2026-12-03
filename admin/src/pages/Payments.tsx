@@ -63,7 +63,7 @@ export function Payments() {
   const failed = orders.filter(order => order.payment_status === 'failed').length;
   const commissions = orders.reduce((sum, order) => sum + amount(order, 'pending_commission'), 0);
   const cards = [
-    { label: 'Successful Payment', value: query.isError ? 'Unavailable' : paid.toLocaleString('en-US'), icon: CreditCard, tone: 'green', filter: 'paid', note: 'Includes simulated demo payments' },
+    { label: 'Successful Payment', value: query.isError ? 'Unavailable' : paid.toLocaleString('en-US'), icon: CreditCard, tone: 'green', filter: 'paid', note: 'Includes simulated payments' },
     { label: 'Pending Payments', value: query.isError ? 'Unavailable' : unpaid.toLocaleString('en-US'), icon: CalendarClock, tone: 'amber', filter: 'awaiting', note: 'Unpaid and pending payments' },
     { label: 'Failed Payments', value: query.isError ? 'Unavailable' : failed.toLocaleString('en-US'), icon: CircleX, tone: 'red', filter: 'failed', note: 'Payments recorded as failed' },
     { label: 'Platform Commission', value: query.isError ? 'Unavailable' : money(commissions), icon: CheckCircle2, tone: 'purple', filter: 'commission', note: '5% calculation on paid orders; no withdrawal' }

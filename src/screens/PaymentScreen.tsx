@@ -1,10 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, Image, TextInput, KeyboardAvoidingView, Platform, Modal } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet, Image, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQueryClient } from '@tanstack/react-query';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { GradientButton } from '../components/GradientButton';
 import { cloudRequest } from '../api/cloud';
 import { decimalMoney } from '../api/money';
 import { useAppStore } from '../store/useAppStore';
@@ -23,7 +22,6 @@ export function PaymentScreen() {
   const [phone, setPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [phoneFocused, setPhoneFocused] = useState(false);
-  const [confirmDemo, setConfirmDemo] = useState(false);
   const providerName = provider === 'orange' ? 'OrangeMoney' : 'Afrimoney';
   const submitting = useRef(false);
 
@@ -34,7 +32,7 @@ export function PaymentScreen() {
       return;
     }
     setPhoneError('');
-    setConfirmDemo(true);
+    void recordDemoPayment();
   }
 
   async function recordDemoPayment(existingOrder = order) {
@@ -58,7 +56,7 @@ export function PaymentScreen() {
       setPaid(true);
       await Promise.allSettled(['cart', 'products', 'orders'].map(key => cache.invalidateQueries({ queryKey: [key] })));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not record the demo payment. Please retry.');
+      setError(e instanceof Error ? e.message : 'Could not record the payment. Please retry.');
     } finally {
       submitting.current = false;
       setBusy(false);
@@ -67,31 +65,40 @@ export function PaymentScreen() {
 
 
   return <SafeAreaView style={s.root}>
-    <View style={s.header}><Pressable style={s.backButton} accessibilityRole="button" accessibilityLabel={paid ? "Back to home" : "Back to checkout"} disabled={busy} onPress={() => navigate(paid ? 'home' : 'checkout')}><Ionicons name="arrow-back" size={23} color={paid ? "#11934D" : "#10162F"} /></Pressable><Text style={s.title}>{paid ? 'Order Created' : order ? 'Complete Order' : 'Payment'}</Text></View>
+    <View style={s.header}><Pressable style={s.backButton} accessibilityRole="button" accessibilityLabel={paid ? "Back to home" : "Back to checkout"} disabled={busy} onPress={() => navigate(paid ? 'home' : 'checkout')}><Ionicons name="arrow-back" size={23} color={paid ? colors.pink : colors.navy} /></Pressable><Text style={s.title}>{paid ? 'Order confirmation' : order ? 'Complete Order' : 'Payment'}</Text></View>
     <KeyboardAvoidingView style={s.keyboard} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, paid && s.successContent]}>
       {paid ? <View style={s.success}>
-        <LinearGradient colors={['#0AA34D', '#004C32']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.successIcon}>
-          <Ionicons name="checkmark" size={82} color="white" />
-        </LinearGradient>
-        <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={s.successTitle}>Payment Successful!</Text>
-        <Text style={s.successCopy}>Your order has been{'\n'}paid successfully.</Text>
-        <Text selectable style={s.orderReference}>Order #{order.id}</Text>
-        <Text style={s.simulationNote}>Demo payment recorded. No money was transferred.</Text>
-        <View style={s.successActions}>
-          {[
-            { title: 'Continue', action: () => navigate('home') },
-            { title: 'View My Orders', action: () => { useAppStore.getState().setProfileSection('My Orders'); navigate('profile'); } }
-          ].map(button => <Pressable key={button.title} accessibilityRole="button" accessibilityLabel={button.title} onPress={button.action} style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
-            <LinearGradient colors={['#0AA34D', '#004C32']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.successAction}><Text style={s.successActionText}>{button.title}</Text></LinearGradient>
-          </Pressable>)}
+        <View style={s.successHalo}>
+          <LinearGradient colors={[colors.pink, '#08442e']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.successIcon}>
+            <Ionicons name="checkmark" size={48} color="white" />
+          </LinearGradient>
         </View>
-      </View> : order ? <View style={s.pending}>
-        <Ionicons name="time-outline" size={52} color={colors.pink} />
-        <Text accessibilityRole="header" style={s.successTitle}>Order not paid yet</Text>
-        <Text style={s.notice}>Your order is saved, but no payment was recorded yet. You can retry the demo payment.</Text>
-        <Text selectable style={s.orderReference}>Order #{order.id}</Text>
-        <View style={s.successButtons}><GradientButton title="Retry demo payment" loading={busy} onPress={() => void recordDemoPayment(order)} /></View>
+        <Text style={s.successEyebrow}>ORDER CONFIRMED</Text>
+        <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={s.successTitle}>Payment successful</Text>
+        <Text style={s.successCopy}>Thank you for your order. You can follow its progress in My Orders.</Text>
+        <View style={s.confirmationCard}>
+          <View style={s.confirmationAmount}>
+            <Text style={s.summaryLabel}>Recorded payment</Text>
+            <Text selectable style={s.paidAmount}>NLE {decimalMoney(order.active_total ?? order.total)}</Text>
+            <View style={s.paidBadge}><Ionicons name="checkmark-circle" size={15} color={colors.pink} /><Text style={s.paidBadgeText}>Payment recorded</Text></View>
+          </View>
+          <View style={s.summaryRow}><Text style={s.summaryLabel}>Payment type</Text><Text style={s.summaryValue}>Payment</Text></View>
+          <View style={s.referenceRow}><Text style={s.summaryLabel}>Order reference</Text><Text selectable style={s.referenceValue}>{order.id}</Text></View>
+        </View>
+        <View style={s.demoNotice}><Ionicons name="information-circle-outline" size={20} color={colors.pink} /><Text style={s.demoNoticeText}>No money was transferred.</Text></View>
+        <View style={s.successActions}>
+          <Pressable accessibilityRole="button" accessibilityLabel="View My Orders" onPress={() => { useAppStore.getState().setProfileSection('My Orders'); navigate('profile'); }} style={({ pressed }) => [s.primarySuccessButton, pressed && s.successPressed]}>
+            <Text style={s.successActionText}>View My Orders</Text><Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Continue shopping" onPress={() => navigate('home')} style={({ pressed }) => [s.secondarySuccessButton, pressed && s.successPressed]}>
+            <Text style={s.secondarySuccessText}>Continue shopping</Text>
+          </Pressable>
+        </View>
+      </View> : busy ? <View style={s.processing} accessibilityLiveRegion="polite">
+        <ActivityIndicator size="large" color={colors.pink} />
+        <Text accessibilityRole="header" style={s.processingTitle}>Processing payment</Text>
+        <Text style={s.successCopy}>Please wait while we confirm your payment.</Text>
       </View> : <>
         <View style={s.mobilePanel}>
           <Text style={s.eyebrow}>MOBILE MONEY</Text>
@@ -109,43 +116,55 @@ export function PaymentScreen() {
           <Text style={s.inputHint}>Use the number registered with {providerName}.</Text>
           {!!phoneError && <Text accessibilityRole="alert" style={s.error}>{phoneError}</Text>}
         </View>
-        <View style={s.amountRow}><View><Text style={s.amountLabel}>Total to pay</Text><Text style={s.totalHint}>Including delivery</Text></View><Text style={s.amount}>{quote ? `NLE ${decimalMoney(quote.total)}` : 'Not confirmed'}</Text></View>
-        {!quote && <Pressable accessibilityRole="button" onPress={() => navigate('checkout')} style={s.returnLink}><Text style={s.linkText}>Return to checkout to confirm your delivery cost.</Text></Pressable>}
+        <View style={s.amountRow}><View><Text style={s.amountLabel}>Total to pay</Text><Text style={s.totalHint}>Including delivery</Text></View><Text style={s.amount}>{order || quote ? `NLE ${decimalMoney(order?.active_total ?? order?.total ?? quote.total)}` : 'Not confirmed'}</Text></View>
+        {!quote && !order && <Pressable accessibilityRole="button" onPress={() => navigate('checkout')} style={s.returnLink}><Text style={s.linkText}>Return to checkout to confirm your delivery cost.</Text></Pressable>}
       </>}
       {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
     </ScrollView>
-        {!paid && !order && <View style={s.paySection}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Pay Now" accessibilityState={{ disabled: !quote || busy }} disabled={!quote || busy} onPress={requestPayment} style={({ pressed }) => ({ opacity: !quote || busy ? 0.5 : pressed ? 0.85 : 1 })}>
-            <LinearGradient colors={['#00A443', '#00723C', '#004B30']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.payButton}><Text style={s.payButtonText}>Pay Now</Text></LinearGradient>
+        {!paid && !busy && <View style={s.paySection}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Pay Now" accessibilityState={{ disabled: (!quote && !order) || busy }} disabled={(!quote && !order) || busy} onPress={requestPayment} style={({ pressed }) => ({ opacity: (!quote && !order) || busy ? 0.5 : pressed ? 0.85 : 1 })}>
+            <LinearGradient colors={['#00A443', '#00723C', '#004B30']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.payButton}><Text style={s.payButtonText}>{order ? 'Retry payment' : 'Pay Now'}</Text></LinearGradient>
           </Pressable>
+          <Text style={s.simulationNote}>No money will be transferred.</Text>
         </View>}
     </KeyboardAvoidingView>
-    <Modal visible={confirmDemo} transparent animationType="fade" onRequestClose={() => setConfirmDemo(false)}>
-      <View style={s.modalBackdrop}><View style={s.modalCard} accessibilityViewIsModal>
-        <Text accessibilityRole="header" style={s.modalTitle}>Try a demo payment</Text>
-        <Text style={s.modalCopy}>Mobile money payments are not connected yet. Continuing will mark this order as paid for demonstration only. No money will be collected from your {providerName} account.</Text>
-        <GradientButton title="Continue with demo" onPress={() => { setConfirmDemo(false); void recordDemoPayment(null); }} />
-        <Pressable accessibilityRole="button" onPress={() => setConfirmDemo(false)} style={s.returnLink}><Text style={s.cancelText}>Cancel</Text></Pressable>
-      </View></View>
-    </Modal>
   </SafeAreaView>;
 }
 
 const s = StyleSheet.create({
-  success: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 32 },
-  successContent: { paddingTop: 16, paddingBottom: 28 },
+  success: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 12 },
+  successHalo: { padding: 12, borderRadius: 60, backgroundColor: '#EBF8F0', marginBottom: 22 },
+  successEyebrow: { fontSize: 11, letterSpacing: 1.8, fontWeight: '700', color: colors.pink, marginBottom: 8 },
+  confirmationCard: { width: '100%', marginTop: 26, borderRadius: 20, borderWidth: 1, borderColor: '#E2EBE6', backgroundColor: '#FFFFFF', overflow: 'hidden' },
+  confirmationAmount: { alignItems: 'center', padding: 24, gap: 9, backgroundColor: '#F5FAF7', borderBottomWidth: 1, borderBottomColor: '#E2EBE6' },
+  paidAmount: { fontSize: 30, lineHeight: 40, fontWeight: '800', color: '#142D25', textAlign: 'center' },
+  paidBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5, backgroundColor: '#E3F3E9' },
+  paidBadgeText: { fontSize: 12, fontWeight: '600', color: colors.pink },
+  summaryRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, padding: 18 },
+  summaryLabel: { fontSize: 13, lineHeight: 20, color: '#64736E' },
+  summaryValue: { fontSize: 13, lineHeight: 20, fontWeight: '600', color: '#203B30' },
+  referenceRow: { paddingHorizontal: 18, paddingBottom: 18, gap: 6 },
+  referenceValue: { fontSize: 12, lineHeight: 19, color: '#203B30', flexShrink: 1 },
+  demoNotice: { width: '100%', flexDirection: 'row', alignItems: 'flex-start', gap: 9, padding: 13, backgroundColor: '#F3F6F9', borderRadius: 12, marginTop: 14 },
+  demoNoticeText: { flex: 1, fontSize: 12, lineHeight: 19, color: '#526579' },
+  primarySuccessButton: { minHeight: 54, padding: 16, borderRadius: 14, backgroundColor: colors.pink, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10 },
+  secondarySuccessButton: { minHeight: 52, padding: 15, borderRadius: 14, borderWidth: 1, borderColor: '#DCE6E0', alignItems: 'center', justifyContent: 'center' },
+  secondarySuccessText: { fontSize: 15, fontWeight: '600', color: '#24543D' },
+  successPressed: { opacity: 0.75 },
+  successContent: { paddingTop: 28, paddingBottom: 28 },
   simulationNote: { fontSize: 11, lineHeight: 16, color: '#7D8493', textAlign: 'center', marginTop: 10 },
-  successActions: { width: '100%', maxWidth: 320, gap: 18, marginTop: 36 },
+  successActions: { width: '100%', gap: 12, marginTop: 24 },
   successAction: { minHeight: 48, borderRadius: 28, paddingHorizontal: 20, paddingVertical: 13, alignItems: 'center', justifyContent: 'center' },
   successActionText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF', textAlign: 'center' },
   brand: { fontSize: 19, fontWeight: '800', color: colors.navy, textAlign: 'center' },
   receiptTitle: { fontSize: 15, color: colors.muted, marginTop: 5, marginBottom: 22 },
-  successIcon: { width: 124, height: 124, borderRadius: 62, alignItems: 'center', justifyContent: 'center', marginBottom: 42 },
-  successTitle: { fontSize: 28, lineHeight: 36, fontWeight: '800', color: '#000000', textAlign: 'center', marginBottom: 22 },
-  successCopy: { fontSize: 22, lineHeight: 34, color: '#000000', textAlign: 'center' },
+  successIcon: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
+  successTitle: { fontSize: 28, lineHeight: 36, fontWeight: '800', color: '#142D25', textAlign: 'center', marginBottom: 10 },
+  successCopy: { fontSize: 15, lineHeight: 23, color: '#64736E', textAlign: 'center', maxWidth: 330 },
   orderReference: { fontSize: 12, color: colors.muted, textAlign: 'center', marginTop: 28 },
   successButtons: { alignSelf: 'stretch', marginTop: 28 },
-  pending: { alignItems: 'center', paddingTop: 32 },
+  processing: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 18, paddingVertical: 40 },
+  processingTitle: { fontSize: 22, fontWeight: '700', color: colors.navy, textAlign: 'center' },
   receiptRow: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: colors.border },
   receiptLabel: { color: colors.muted, fontSize: 14 },
   receiptValue: { color: colors.navy, fontSize: 14, fontWeight: '700', maxWidth: '62%', textAlign: 'right' },
@@ -178,11 +197,6 @@ const s = StyleSheet.create({
   paySection: { width: '100%', maxWidth: 520, alignSelf: 'center', paddingHorizontal: 24, paddingTop: 16, paddingBottom: 16, borderTopWidth: 1, borderTopColor: '#F0F2F4', backgroundColor: '#FFFFFF' },
   payButton: { minHeight: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 18, paddingVertical: 12 },
   payButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700', textAlign: 'center' },
-  modalBackdrop: { flex: 1, backgroundColor: 'rgba(16,22,47,0.45)', justifyContent: 'center', alignItems: 'center', padding: 24 },
-  modalCard: { width: '100%', maxWidth: 420, backgroundColor: '#FFFFFF', borderRadius: 20, padding: 24 },
-  modalTitle: { color: '#10162F', fontSize: 22, fontWeight: '800' },
-  modalCopy: { color: '#51596A', fontSize: 15, lineHeight: 23, marginVertical: 18 },
-  cancelText: { color: '#10162F', fontSize: 16, fontWeight: '600' },
   amountLabel: { fontSize: 13, fontWeight: '600', color: '#465164' },
   amount: { fontSize: 19, fontWeight: '700', color: '#10162F', flexShrink: 1 },
   notice: { fontSize: 15, lineHeight: 23, color: '#626C72', marginTop: 14, textAlign: 'center' },

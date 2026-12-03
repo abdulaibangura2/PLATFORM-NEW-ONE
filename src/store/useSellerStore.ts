@@ -163,7 +163,7 @@ const initial = () => ({
     fullName: 'John Doe',
     email: 'john@example.com',
     businessName: 'John’s Store',
-    bankName: 'Demo Bank',
+    bankName: 'Bank',
     accountHolder: 'John Doe',
     shopName: 'John’s Store',
     shopAddress: 'Freetown, Sierra Leone',
