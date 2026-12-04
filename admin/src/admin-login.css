@@ -38,6 +38,19 @@
 #root .admin-login .form-grid input::placeholder { color: #8b95a5; opacity: 1; }
 #root .admin-login .form-grid input:focus { outline: none; border-color: #e0e6f4; box-shadow: 0 0 0 2px #dce3ed; background: #fff; }
 #root .admin-login .form-grid input:disabled { background: #f0f2f5; color: #667085; }
+/* Keep browser autofill colours consistent with manually entered fields. */
+#root .admin-login .form-grid input:is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: #182230;
+  caret-color: #182230;
+  box-shadow: inset 0 0 0 1000px #fafbfc;
+}
+#root .admin-login .form-grid input:is(:autofill, :-webkit-autofill):focus {
+  box-shadow: inset 0 0 0 1000px #fff, 0 0 0 2px #dce3ed;
+}
+#root .admin-login .form-grid input:is(:autofill, :-webkit-autofill):disabled {
+  -webkit-text-fill-color: #667085;
+  box-shadow: inset 0 0 0 1000px #f0f2f5;
+}
 #root .admin-login .form-grid .admin-login-code { letter-spacing: 8px; font-size: 20px; text-align: center; }
 #root .admin-login .admin-login-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
 #root .admin-login .primary-button { width: 100%; min-height: 48px; padding: 12px 20px; border-radius: 10px; background: linear-gradient(110deg,#16824e,#08442e); color: #fff; font-size: 14px; font-weight: 650; }

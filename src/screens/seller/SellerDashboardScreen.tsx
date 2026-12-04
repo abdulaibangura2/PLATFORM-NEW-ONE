@@ -34,15 +34,15 @@ export function SellerDashboardScreen() {
   useQuery({queryKey:['seller-auctions'],queryFn:loadSellerAuctions,enabled:!!apiUrl,staleTime:30_000});
   const inventorySync = useInventorySync();
   const { products, auctions, registration } = useSellerStore();
-  const { navigate } = useAppStore();
+  const { navigate, email } = useAppStore();
   const [section, setSection] = useState<string | null>(null);
   const [showSales, setShowSales] = useState(true);
   const [productSearch, setProductSearch] = useState('');
   const sellerOrders = useOrders('seller');
   const summary = useQuery({
-    queryKey: ['seller-summary', 'available-v2', products.length, auctions.length],staleTime:30_000,
+    queryKey: ['seller-summary', email, products.length, auctions.length], enabled: !!apiUrl && !!email, staleTime: 0, refetchInterval: 5000, refetchOnWindowFocus: true,
     queryFn: async () => {
-      const [orders,report]=await Promise.all([getSellerOrders(),cloudRequest('/seller/reports')]);
+      const report = await cloudRequest('/seller/reports');
       return {
         products: report.products,
         auctions: report.active_auctions,
@@ -80,7 +80,7 @@ export function SellerDashboardScreen() {
       <LinearGradient colors={['#0B4F35', '#16824E', '#16824E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.salesCard}>
         <View style={s.salesBrand}><View style={s.salesBrandName}><Text style={s.salesBrandText}>SELLER</Text></View><Ionicons name="radio-outline" size={25} color="#E4F5EB" /></View>
         <Text style={s.salesLabel}>Products sales</Text>
-        <View style={s.salesAmountRow}><Pressable accessibilityRole="button" accessibilityLabel={showSales ? 'Hide sales total' : 'Show sales total'} onPress={() => setShowSales(!showSales)} style={s.eyeButton}><Ionicons name={showSales ? 'eye-outline' : 'eye-off-outline'} size={21} color="white" /></Pressable><Text style={s.salesAmount}>{showSales ? `NLe ${(summary.data?.sales ?? 0).toLocaleString('en-US')}.00` : '••••••'}</Text><Pressable accessibilityRole="button" accessibilityLabel="Seller settings" onPress={() => setSection('Settings')} style={s.salesSettings}><Ionicons name="settings-outline" size={21} color="#e0f4e5" /></Pressable></View>
+        <View style={s.salesAmountRow}><Pressable accessibilityRole="button" accessibilityLabel={showSales ? 'Hide sales total' : 'Show sales total'} onPress={() => setShowSales(!showSales)} style={s.eyeButton}><Ionicons name={showSales ? 'eye-outline' : 'eye-off-outline'} size={21} color="white" /></Pressable><Text style={s.salesAmount}>{showSales ? summary.data ? `SLE ${summary.data.sales.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : summary.isError ? 'Unavailable' : 'Loading...' : '••••••'}</Text><Pressable accessibilityRole="button" accessibilityLabel="Seller settings" onPress={() => setSection('Settings')} style={s.salesSettings}><Ionicons name="settings-outline" size={21} color="#e0f4e5" /></Pressable></View>
         <View style={s.accountRow}><View><Text style={s.accountLabel}>ACCOUNT HOLDER</Text><Text numberOfLines={1} style={s.accountName}>{registration.fullName}</Text></View><Pressable accessibilityRole="button" onPress={() => setSection('Reports')} style={s.reportLink}><Text style={s.reportLinkText}>View report</Text><Ionicons name="chevron-forward" size={20} color="white" /></Pressable></View>
         <Text style={s.salesFootnote}>Paid revenue · excluding unpaid orders and delivery</Text>
       </LinearGradient>

@@ -426,11 +426,16 @@ def report(conn, sid=None):
         COALESCE(sum(commission) FILTER(WHERE status='pending_payment'),0) AS pending_commission,
         COALESCE(sum(seller_earnings) FILTER(WHERE status='pending_payment'),0) AS pending_earnings,
         count(*) FILTER(WHERE status='cancelled') AS cancelled_groups FROM marketplace.order_sellers'''+(' WHERE seller_id=%s' if sid else ''), (sid,) if sid else ()).fetchone()
+    paid = conn.execute("""SELECT COALESCE(sum(os.subtotal),0) AS paid_revenue,
+        COALESCE(sum(os.commission),0) AS paid_commission
+        FROM marketplace.order_sellers os JOIN marketplace.orders o ON o.id=os.order_id
+        WHERE o.payment_status='paid' AND o.status!='cancelled' AND os.status!='cancelled'"""
+        + (' AND os.seller_id=%s' if sid else ''), (sid,) if sid else ()).fetchone()
     counts=conn.execute("SELECT count(*) AS products FROM marketplace.products WHERE status!='archived'"+(' AND seller_id=%s' if sid else ''),(sid,) if sid else ()).fetchone()
     active=conn.execute("SELECT count(*) AS active_auctions FROM marketplace.auctions WHERE status='published' AND starts_at<=clock_timestamp() AND ends_at>clock_timestamp()"+(' AND seller_id=%s' if sid else ''),(sid,) if sid else ()).fetchone()
     order_counts=conn.execute("SELECT count(*) FILTER (WHERE payment_status='paid') AS paid_orders, count(*) FILTER (WHERE status='shipped') AS shipped_orders FROM marketplace.orders"+(' WHERE EXISTS (SELECT 1 FROM marketplace.order_sellers os WHERE os.order_id=orders.id AND os.seller_id=%s)' if sid else ''),(sid,) if sid else ()).fetchone()
     dispute_count=conn.execute("SELECT count(*) AS open_disputes FROM marketplace.disputes WHERE status IN ('open','responded')"+(' AND seller_id=%s' if sid else ''),(sid,) if sid else ()).fetchone()
-    return {**{k: str(v) for k, v in row.items()},**counts,**active,**{k: str(v) for k,v in order_counts.items()},**{k: str(v) for k,v in dispute_count.items()}, 'paid_revenue': '0.00', 'paid_commission': '0.00', 'payouts': '0.00', 'payments_integrated': False}
+    return {**{k: str(v) for k, v in row.items()},**counts,**active,**{k: str(v) for k,v in order_counts.items()},**{k: str(v) for k,v in dispute_count.items()}, **{k: format(v, '.2f') for k, v in paid.items()}, 'payouts': '0.00', 'payments_integrated': False}
 
 
 @router.get('/seller/reports')
