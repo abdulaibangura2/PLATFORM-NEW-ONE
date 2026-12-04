@@ -1,0 +1,22 @@
+.modal.receipt-modal {
+  width: min(600px, 94vw);
+  max-width: 600px;
+  max-height: 92dvh;
+  padding: 16px;
+  overflow-y: auto;
+}
+.receipt-modal .modal-header { margin-bottom: 12px; }
+.receipt-preview {
+  display: block;
+  width: 100%;
+  height: min(52dvh, 460px);
+  min-height: 0;
+  border: 1px solid #c9dbcf;
+  border-radius: 10px;
+  background: #eaf2ec;
+  margin-bottom: 12px;
+}
+.receipt-modal > p { margin-top: 8px; font-size: 12px; }
+@media (max-width: 600px) {
+  .modal.receipt-modal { padding: 14px; }
+}

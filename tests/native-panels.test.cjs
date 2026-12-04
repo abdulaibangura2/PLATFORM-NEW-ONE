@@ -21,7 +21,8 @@ function loadPanels(fixture = {}) {
   });
   const mocks = {
     react,
-    'react-native': Object.fromEntries(['View', 'Text', 'TextInput', 'Pressable', 'Switch'].map(name => [name, name])),
+    'react-native': Object.fromEntries(['View', 'Text', 'TextInput', 'Pressable', 'Switch', 'Image'].map(name => [name, name])),
+    '@expo/vector-icons/Ionicons': () => null,
     '@tanstack/react-query': {
       useQuery: options => { queries.push(options); return result(fixture[options.queryKey[0]]); },
       useInfiniteQuery: options => { queries.push(options); return result({ pages: [fixture[options.queryKey[0]] || []] }); },
@@ -118,6 +119,34 @@ test('saved items render empty and populated states without raw native text', ()
   for (const rows of [[], [{ product_id: 'product-1', name: 'Stored product', price: '10.00', available: true }]]) {
     const { panels, render } = loadPanels({ 'saved-products': rows });
     render(panels.SavedItems());
+  }
+});
+
+test('saved listings distinguish unavailable items and preserve zero prices', () => {
+  const {panels,render,strings}=loadPanels({'saved-products':[
+    {product_id:'free',name:'Free listing',price:'0.00',available:true,image:'https://example.invalid/image.jpg'},
+    {product_id:'gone',name:'Listing unavailable',price:null,available:false}
+  ]});
+  render(panels.SavedItems());
+  for(const value of ['0.00','Currently unavailable','Available to shop']) assert.ok(strings.includes(value),value);
+});
+
+test('bid history distinguishes open auctions, closed auctions and wins', () => {
+  const {panels,render,strings}=loadPanels({'my-bids':[
+    {id:'a',name:'Chair',amount:'10.00',status:'published',is_winner:false},
+    {id:'b',name:'Table',amount:'20.00',status:'closed',is_winner:false},
+    {id:'c',name:'Desk',amount:'30.00',status:'closed',is_winner:true}
+  ]});
+  render(panels.BidActivity());
+  for(const value of ['Auction open','Auction closed','You won']) assert.ok(strings.includes(value),value);
+});
+
+test('collections do not show empty success states while loading or failing', () => {
+  for(const query of [{isPending:true},{isError:true}]) {
+    const {panels,render,strings}=loadPanels({query});
+    render(panels.SavedItems());render(panels.BidActivity());
+    assert.ok(!strings.includes('No saved items.'));
+    assert.ok(!strings.includes('No bids yet.'));
   }
 });
 

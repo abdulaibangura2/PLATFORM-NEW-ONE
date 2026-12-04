@@ -14,12 +14,14 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     migrate = commands.add_parser('migrate')
     migrate.add_argument('--apply', action='store_true', help='Apply the reviewed additive SQL in one transaction')
+    migrate.add_argument('--version', choices=[path.stem for path in MIGRATIONS], help='Run only this migration, leaving other pending migrations untouched')
     grant = commands.add_parser('grant-admin')
     grant.add_argument('--email', required=True)
     commands.add_parser('inspect')
     args = parser.parse_args()
+    migrations = [path for path in MIGRATIONS if not args.version or path.stem == args.version] if args.command == 'migrate' else []
     if args.command == 'migrate' and not args.apply:
-        for migration in MIGRATIONS:
+        for migration in migrations:
             print(migration.read_text(encoding='utf-8'))
         print('Review SQL above, then rerun migrate --apply. No changes made.')
         return
@@ -38,7 +40,7 @@ def main():
                 print('Existing marketplace session and Neon Auth schema verified. No data changed.')
             else:
                 conn.execute('SELECT pg_advisory_xact_lock(773198421)')
-                for migration in MIGRATIONS:
+                for migration in migrations:
                     applied = conn.execute("SELECT to_regclass('marketplace.api_migrations') AS name").fetchone()['name']
                     if applied and conn.execute('SELECT 1 FROM marketplace.api_migrations WHERE version=%s', (migration.stem,)).fetchone():
                         continue

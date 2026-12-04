@@ -49,7 +49,7 @@ async function ensureBackend() {
   if (!fs.existsSync(python)) throw new Error('Set up the API first with fastapi-backend\\start.cmd.');
   await ensure('http://127.0.0.1:3001', process.execPath, [path.join(root, 'server', 'index.mjs')], root,
     { ...process.env, HOST: '127.0.0.1', PORT: '3001' });
-  await ensure(endpoint, python, ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.0', '--port', '8000', '--no-access-log'], backend);
+  await ensure(endpoint, python, ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.0', '--port', '8000', '--no-access-log', '--reload', '--reload-dir', 'app'], backend);
   console.log('Authentication and shared API are ready.');
 }
 

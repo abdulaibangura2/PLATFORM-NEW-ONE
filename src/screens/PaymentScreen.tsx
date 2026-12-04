@@ -8,6 +8,7 @@ import { cloudRequest } from '../api/cloud';
 import { decimalMoney } from '../api/money';
 import { useAppStore } from '../store/useAppStore';
 import { colors } from '../theme';
+import { ReceiptViewer } from '../components/ReceiptViewer';
 
 export function PaymentScreen() {
   const { navigate, email, checkoutProductId } = useAppStore();
@@ -22,6 +23,8 @@ export function PaymentScreen() {
   const [phone, setPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [phoneFocused, setPhoneFocused] = useState(false);
+  const [pinStep, setPinStep] = useState(false), [pin, setPin] = useState('');
+  const [receiptOpen, setReceiptOpen] = useState(false);
   const providerName = provider === 'orange' ? 'OrangeMoney' : 'Afrimoney';
   const submitting = useRef(false);
 
@@ -32,11 +35,13 @@ export function PaymentScreen() {
       return;
     }
     setPhoneError('');
-    void recordDemoPayment();
+    setError(''); setPin(''); setPinStep(true);
   }
 
   async function recordDemoPayment(existingOrder = order) {
     if (submitting.current || busy) return;
+    if (!/^[0-9]{4}$/.test(pin)) { setError('Enter any four digits for the test PIN.'); return; }
+    setPin('');
     submitting.current = true;
     setBusy(true);
     setError('');
@@ -48,12 +53,12 @@ export function PaymentScreen() {
         setOrder(currentOrder);
         cache.removeQueries({ queryKey: ['checkout-payment', email], exact: true });
       }
-      const result = await cloudRequest(`/orders/${currentOrder.id}/simulate-payment`, {});
+      const result = await cloudRequest(`/orders/${currentOrder.id}/simulate-payment`, { provider, phone: phone.replace(/[\s()-]/g, '') });
       if (result?.payment_status !== 'paid' || result?.id !== currentOrder.id) {
         throw new Error('Payment has not been confirmed. Please retry.');
       }
       setOrder(result);
-      setPaid(true);
+      setPaid(true); setPinStep(false);
       await Promise.allSettled(['cart', 'products', 'orders'].map(key => cache.invalidateQueries({ queryKey: [key] })));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not record the payment. Please retry.');
@@ -87,7 +92,7 @@ export function PaymentScreen() {
           <View style={s.referenceRow}><Text style={s.summaryLabel}>Order reference</Text><Text selectable style={s.referenceValue}>{order.id}</Text></View>
         </View>
         <View style={s.demoNotice}><Ionicons name="information-circle-outline" size={20} color={colors.pink} /><Text style={s.demoNoticeText}>No money was transferred.</Text></View>
-        <View style={s.successActions}>
+        <View style={s.successActions}><Pressable accessibilityRole="button" accessibilityLabel="See receipts" onPress={() => setReceiptOpen(true)} style={s.secondarySuccessButton}><Text style={s.secondarySuccessText}>See receipts</Text></Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="View My Orders" onPress={() => { useAppStore.getState().setProfileSection('My Orders'); navigate('profile'); }} style={({ pressed }) => [s.primarySuccessButton, pressed && s.successPressed]}>
             <Text style={s.successActionText}>View My Orders</Text><Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
           </Pressable>
@@ -99,6 +104,14 @@ export function PaymentScreen() {
         <ActivityIndicator size="large" color={colors.pink} />
         <Text accessibilityRole="header" style={s.processingTitle}>Processing payment</Text>
         <Text style={s.successCopy}>Please wait while we confirm your payment.</Text>
+      </View> : pinStep ? <View style={s.mobilePanel}>
+        <Ionicons name="lock-closed-outline" size={40} color={colors.pink} />
+        <Text accessibilityRole="header" style={s.heading}>Confirm simulation payment</Text>
+        <Text style={s.subtitle}>{providerName}: {phone}</Text>
+        <Text style={s.fieldLabel}>Test PIN</Text>
+        <Text style={s.inputHint}>Enter any four digits. Do not use your real mobile-money PIN or password. This PIN is not sent or saved.</Text>
+        <TextInput accessibilityLabel="Four-digit test PIN" value={pin} onChangeText={value => { setPin(value.replace(/[^0-9]/g, '').slice(0, 4)); setError(''); }} keyboardType="number-pad" secureTextEntry maxLength={4} autoComplete="off" autoCorrect={false} style={s.phoneInput} />
+        <Pressable accessibilityRole="button" onPress={() => { setPin(''); setPinStep(false); setError(''); }} style={s.returnLink}><Text style={s.linkText}>Change payment details</Text></Pressable>
       </View> : <>
         <View style={s.mobilePanel}>
           <Text style={s.eyebrow}>MOBILE MONEY</Text>
@@ -122,12 +135,13 @@ export function PaymentScreen() {
       {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
     </ScrollView>
         {!paid && !busy && <View style={s.paySection}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Pay Now" accessibilityState={{ disabled: (!quote && !order) || busy }} disabled={(!quote && !order) || busy} onPress={requestPayment} style={({ pressed }) => ({ opacity: (!quote && !order) || busy ? 0.5 : pressed ? 0.85 : 1 })}>
-            <LinearGradient colors={['#00A443', '#00723C', '#004B30']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.payButton}><Text style={s.payButtonText}>{order ? 'Retry payment' : 'Pay Now'}</Text></LinearGradient>
+          <Pressable accessibilityRole="button" accessibilityLabel={pinStep ? "Confirm payment" : "Pay Now"} accessibilityState={{ disabled: (!quote && !order) || busy }} disabled={(!quote && !order) || busy} onPress={pinStep ? () => void recordDemoPayment() : requestPayment} style={({ pressed }) => ({ opacity: (!quote && !order) || busy ? 0.5 : pressed ? 0.85 : 1 })}>
+            <LinearGradient colors={['#00A443', '#00723C', '#004B30']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={s.payButton}><Text style={s.payButtonText}>{pinStep ? 'Confirm payment' : order ? 'Retry payment' : 'Pay Now'}</Text></LinearGradient>
           </Pressable>
           <Text style={s.simulationNote}>No money will be transferred.</Text>
         </View>}
     </KeyboardAvoidingView>
+    {receiptOpen && paid && <ReceiptViewer orderId={order.id} onClose={() => setReceiptOpen(false)} />}
   </SafeAreaView>;
 }
 

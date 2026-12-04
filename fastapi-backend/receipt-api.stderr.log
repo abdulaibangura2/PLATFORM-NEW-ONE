@@ -1,0 +1,16 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\ABDULAI A BANGURA\\Desktop\\PLATFORM NEW ONE\\fastapi-backend\\app']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [13052] using StatReload
+INFO:     Started server process [12444]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+ERROR:    Auction closing iteration failed; retrying. Check migrations and database connectivity.
+INFO:     Auth trace: OPTIONS /me status=200 duration_ms=0
+INFO:     Auth trace: GET /me status=200 duration_ms=1534
+INFO:     Auth trace: GET /me status=200 duration_ms=1394
+INFO:     Auth trace: GET /me status=200 duration_ms=1580
+INFO:     Auth trace: OPTIONS /me status=200 duration_ms=0
+INFO:     Auth trace: GET /me status=200 duration_ms=1588
+INFO:     Auth trace: POST /auth/login status=200 duration_ms=2657
+INFO:     Auth trace: GET /me status=200 duration_ms=1439

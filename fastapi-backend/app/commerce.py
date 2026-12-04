@@ -22,6 +22,7 @@ from .db import connection
 from .models import Input
 from .events import event
 from .products import SELECT, serialize
+from .receipts import receipt_document
 
 router = APIRouter()
 ZERO = Decimal('0.00')
@@ -324,6 +325,8 @@ def order_view(conn, order, role, seller_id=None):
     if seller_id and not groups:
         raise HTTPException(404,'Order not found.')
     result={k:order[k] for k in ('id','status','payment_status','address','created_at','cancelled_at')}
+    result['paid_at']=order.get('paid_at')
+    result['payment_details']=order.get('payment_details') or {}
     if role!='seller':
         result.update({k:str(order[k]) for k in ('subtotal','delivery_fee','delivery_discount','total')})
     if role=='admin':
@@ -394,17 +397,24 @@ def place(values: PlaceOrder, user=Depends(principal), conn=Depends(connection, 
     return order_view(conn,order,'customer')
 
 
+class SimulationPayment(Input):
+    provider: Literal['orange', 'afri'] | None = None
+    phone: str | None = Field(default=None, pattern=r'^(?:\+?232|0)?[0-9]{8}$')
+
+
 @router.post('/orders/{order_id}/simulate-payment')
-def simulate_payment(order_id:UUID,user=Depends(principal),conn=Depends(connection,scope='function')):
+def simulate_payment(order_id:UUID,values:SimulationPayment,user=Depends(principal),conn=Depends(connection,scope='function')):
     order=find_order(conn,order_id,user,'customer',True)
     if order['payment_status']=='paid':
         return order_view(conn,order,'customer')
     if order['status']!='pending_payment' or order['payment_status']!='unpaid':
         raise HTTPException(409,'This order is not available for payment.')
-    if money(order['total'])<=ZERO:
+    payable=conn.execute("SELECT COALESCE(sum(subtotal+delivery_fee-delivery_discount),0) AS total FROM marketplace.order_sellers WHERE order_id=%s AND status!='cancelled'",(order_id,)).fetchone()['total']
+    if money(payable)<=ZERO:
         raise HTTPException(409,'Order total is not payable.')
-    order=conn.execute("""UPDATE marketplace.orders SET payment_status='paid',status='processing',paid_at=COALESCE(paid_at,now()),updated_at=now()
-        WHERE id=%s AND customer_id=%s AND payment_status='unpaid' RETURNING *""",(order_id,user['user_id'])).fetchone()
+    details={'mode':'simulation','provider':values.provider,'phone_last4':values.phone[-4:] if values.phone else None}
+    order=conn.execute("""UPDATE marketplace.orders SET payment_details=%s,payment_status='paid',status='processing',paid_at=COALESCE(paid_at,now()),updated_at=now()
+        WHERE id=%s AND customer_id=%s AND payment_status='unpaid' RETURNING *""",(Jsonb(details),order_id,user['user_id'])).fetchone()
     if not order:
         raise HTTPException(409,'Order payment state changed. Refresh your orders.')
     conn.execute("UPDATE marketplace.order_sellers SET status='processing' WHERE order_id=%s AND status='pending_payment'",(order_id,))
@@ -550,3 +560,26 @@ def admin_status(order_id:UUID,values:Transition,user=Depends(admin),conn=Depend
     conn.execute("UPDATE marketplace.order_sellers SET status=%s WHERE order_id=%s AND status!='cancelled'",(values.status,order_id))
     conn.execute('UPDATE marketplace.orders SET status=%s,updated_at=now() WHERE id=%s',(values.status,order_id))
     return order_view(conn,find_order(conn,order_id,user,'admin'),'admin')
+
+
+def payment_receipt(conn, order_id, user, role):
+    order = find_order(conn, order_id, user, role)
+    if order['payment_status'] != 'paid':
+        raise HTTPException(409, 'A receipt is available after payment is confirmed.')
+    view = order_view(conn, order, role, user['user_id'] if role == 'seller' else None)
+    return receipt_document(view, role)
+
+
+@router.get('/orders/{order_id}/receipt')
+def customer_receipt(order_id: UUID, user=Depends(principal), conn=Depends(connection, scope='function')):
+    return payment_receipt(conn, order_id, user, 'customer')
+
+
+@router.get('/seller/orders/{order_id}/receipt')
+def seller_receipt(order_id: UUID, user=Depends(seller), conn=Depends(connection, scope='function')):
+    return payment_receipt(conn, order_id, user, 'seller')
+
+
+@router.get('/admin/orders/{order_id}/receipt')
+def administrator_receipt(order_id: UUID, user=Depends(admin), conn=Depends(connection, scope='function')):
+    return payment_receipt(conn, order_id, user, 'admin')
