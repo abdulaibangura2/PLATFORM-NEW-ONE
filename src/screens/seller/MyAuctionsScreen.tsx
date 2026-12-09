@@ -1,3 +1,4 @@
+import { AuctionImage } from '../../components/AuctionImage';
 import {apiUrl,cloudRequest} from '../../api/cloud';
 import {useInfiniteQuery,useMutation,useQueryClient} from '@tanstack/react-query';
 import {loadSellerAuctions} from '../../api/platform';
@@ -35,17 +36,13 @@ export function MyAuctionsScreen() {
   return <SafeAreaView style={ui.root}><SellerListHeader title="My Auctions" /><ScrollView contentContainerStyle={s.content}><ProductLoadState pending={query.isPending&&!!apiUrl} error={query.isError} retry={()=>query.refetch()}/>{[...liveAuctions].sort((a, b) => Number(a.id.startsWith('demo-')) - Number(b.id.startsWith('demo-')) || (a.id.startsWith('demo-') ? 0 : b.startsAt - a.startsAt)).map(a => {
         const p = products.find(item => item.id === a.productId),
           state = sellerAuctionState(a, now);
-        return <Pressable key={a.id} accessibilityRole="button" accessibilityLabel={`${p?.name || 'Auction'}, ${state.label}`} onPress={() => setSelected(a.id)} style={s.item}><Image source={{
-            uri: p?.images[0] || a.image
-          }} style={s.image} /><View style={{
+        return <Pressable key={a.id} accessibilityRole="button" accessibilityLabel={`${p?.name || a.name || 'Auction'}, ${state.label}`} onPress={() => setSelected(a.id)} style={s.item}><AuctionImage uri={a.image} fallbackUri={p?.images[0]} style={s.image} /><View style={{
             flex: 1
           }}><Text style={s.name}>{p?.name || a.name || 'Product unavailable'}</Text><Text style={s.price}>{money(a.startingPrice)}</Text><Text style={[s.time, (state.status === 'Ended' || a.endsAt - now <= 2 * 86400000) && {
               color: '#111111'
             }]}>{state.label}</Text></View><Ionicons name="chevron-forward" size={18} color="#61C78E" /></Pressable>;
-      })}{query.hasNextPage&&<GradientButton title="More Auctions" loading={query.isFetchingNextPage} onPress={()=>void query.fetchNextPage()}/>}{liveAuctions.length === 0 && !query.isPending && <Text style={ui.empty}>No auctions yet.</Text>}</ScrollView><SellerBottomNav />
- <SellerSheet title={product?.name || 'Auction Details'} visible={selected !== null} onClose={() => setSelected(null)}>{auction && <><Image source={{
-          uri: product?.images[0] || auction.image
-        }} style={s.detailImage} /><Text style={s.detail}>{sellerAuctionState(auction, now).status}</Text><Text style={s.detail}>Starting bid: {money(auction.startingPrice)}</Text><Text style={s.detail}>Minimum increment: {money(auction.increment)}</Text><Text style={s.note}>Starts: {new Date(auction.startsAt).toLocaleString()}</Text><Text style={s.note}>Ends: {new Date(auction.endsAt).toLocaleString()}</Text><Text style={s.note}>Auction schedule and bids are stored on the server.</Text>{apiUrl&&auction.status==='published'&&auction.startsAt>Date.now()&&<><GradientButton square title="Start Auction Now" loading={startNow.isPending} onPress={()=>startNow.mutate(auction.id)}/>{startNow.error&&<Text accessibilityRole="alert" style={s.note}>{startNow.error.message}</Text>}</>}{product && !product.archived && product.stock > 0 && <GradientButton square title="Create Another Auction" onPress={() => {
+      })}{query.hasNextPage&&<GradientButton title="More Auctions" loading={query.isFetchingNextPage} onPress={()=>void query.fetchNextPage()}/>}{liveAuctions.length === 0 && (!apiUrl || !query.isPending) && !query.isError && <Text style={ui.empty}>No auctions yet.</Text>}</ScrollView><SellerBottomNav />
+ <SellerSheet title={product?.name || auction?.name || 'Auction details'} visible={selected !== null} onClose={() => setSelected(null)}>{auction && <><AuctionImage uri={auction.image} fallbackUri={product?.images[0]} resizeMode="contain" style={s.detailImage} /><Text style={s.detail}>{sellerAuctionState(auction, now).status}</Text><Text style={s.detail}>Starting bid: {money(auction.startingPrice)}</Text><Text style={s.detail}>Minimum increment: {money(auction.increment)}</Text><Text style={s.note}>Starts: {new Date(auction.startsAt).toLocaleString()}</Text><Text style={s.note}>Ends: {new Date(auction.endsAt).toLocaleString()}</Text><Text style={s.note}>Auction schedule and bids are stored on the server.</Text>{apiUrl&&auction.status==='published'&&auction.startsAt>Date.now()&&<><GradientButton square title="Start Auction Now" loading={startNow.isPending} onPress={()=>startNow.mutate(auction.id)}/>{startNow.error&&<Text accessibilityRole="alert" style={s.note}>{startNow.error.message}</Text>}</>}{product && !product.archived && product.stock > 0 && <GradientButton square title="Create Another Auction" onPress={() => {
           setAuctionDraft(newAuctionDraft(product.id));
           setSelected(null);
           navigate('createAuction');
@@ -61,14 +58,17 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    paddingVertical: 20,
+    padding: 14,
+    marginBottom: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     borderBottomWidth: 1,
     borderBottomColor: '#edf0f8'
   },
   image: {
-    height: 67,
-    width: 69,
-    borderRadius: 5,
+    height: 82,
+    width: 82,
+    borderRadius: 12,
     backgroundColor: '#edf0f7'
   },
   name: {

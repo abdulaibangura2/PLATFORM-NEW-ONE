@@ -14,3 +14,4 @@ fastapi-backend/.venv/
 __pycache__/
 .pytest_cache/
 server/node_modules/
+fastapi-backend/private-backups/

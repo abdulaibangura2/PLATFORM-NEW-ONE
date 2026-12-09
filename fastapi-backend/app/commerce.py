@@ -539,8 +539,10 @@ def seller_status(order_id:UUID,values:Transition,user=Depends(seller),conn=Depe
         return cancel(conn,order_id,user,'seller')
     if order['payment_status']!='paid':
         raise HTTPException(409,'Order status can change only after payment is confirmed.')
+    if order['status']=='pending_confirmation':
+        raise HTTPException(409,'An administrator must confirm this order before fulfilment.')
     current=conn.execute('SELECT status FROM marketplace.order_sellers WHERE order_id=%s AND seller_id=%s',(order_id,user['user_id'])).fetchone()['status']
-    allowed={'processing':('shipped',),'shipped':('delivered',),'delivered':()}
+    allowed={'confirmed':('shipped',),'processing':('shipped',),'shipped':('delivered',),'delivered':()}
     if values.status not in allowed.get(current,()):
         raise HTTPException(409,'Seller order status must progress from processing to shipped to delivered.')
     conn.execute('UPDATE marketplace.order_sellers SET status=%s WHERE order_id=%s AND seller_id=%s',(values.status,order_id,user['user_id']))
@@ -550,6 +552,26 @@ def seller_status(order_id:UUID,values:Transition,user=Depends(seller),conn=Depe
     return order_view(conn,find_order(conn,order_id,user,'seller'), 'seller',user['user_id'])
 
 
+@router.post('/admin/orders/{order_id}/confirm')
+def confirm_order(order_id:UUID,user=Depends(admin),conn=Depends(connection,scope='function')):
+    # The order row lock serializes payment, confirmation and fulfilment changes.
+    order=find_order(conn,order_id,user,'admin',True)
+    if order['payment_status']!='paid':
+        raise HTTPException(409,'Record payment before confirming this order.')
+    if order['status'] in ('confirmed','processing','shipped','delivered'):
+        return order_view(conn,order,'admin')
+    if order['status']!='pending_confirmation':
+        raise HTTPException(409,'Only paid orders awaiting confirmation can be confirmed.')
+    conn.execute("UPDATE marketplace.order_sellers SET status='confirmed' WHERE order_id=%s AND status='pending_confirmation'",(order_id,))
+    order=conn.execute("""UPDATE marketplace.orders SET status='confirmed',confirmed_at=now(),confirmed_by=%s,updated_at=now()
+        WHERE id=%s RETURNING *""",(user['user_id'],order_id)).fetchone()
+    target={'order_id':str(order_id)}
+    event(conn,user['user_id'],'order_confirmed',order_id,order['customer_id'],target)
+    for group in conn.execute("SELECT seller_id FROM marketplace.order_sellers WHERE order_id=%s AND status!='cancelled'",(order_id,)).fetchall():
+        event(conn,user['user_id'],'order_confirmed',order_id,group['seller_id'],target)
+    return order_view(conn,order,'admin')
+
+
 @router.patch('/admin/orders/{order_id}/status')
 def admin_status(order_id:UUID,values:Transition,user=Depends(admin),conn=Depends(connection,scope='function')):
     order=find_order(conn,order_id,user,'admin',True)
@@ -557,6 +579,9 @@ def admin_status(order_id:UUID,values:Transition,user=Depends(admin),conn=Depend
         return cancel(conn,order_id,user,'admin')
     if order['payment_status']!='paid':
         raise HTTPException(409,'Order status can change only after payment is confirmed.')
+    allowed={'confirmed':('processing','shipped'),'processing':('shipped',),'shipped':('delivered',),'delivered':()}
+    if values.status not in allowed.get(order['status'],()):
+        raise HTTPException(409,'Confirm the paid order first, then progress fulfilment without moving backwards.')
     conn.execute("UPDATE marketplace.order_sellers SET status=%s WHERE order_id=%s AND status!='cancelled'",(values.status,order_id))
     conn.execute('UPDATE marketplace.orders SET status=%s,updated_at=now() WHERE id=%s',(values.status,order_id))
     return order_view(conn,find_order(conn,order_id,user,'admin'),'admin')

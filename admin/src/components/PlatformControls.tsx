@@ -4,6 +4,7 @@ import {useState,useEffect} from 'react';
 import {useQuery,useMutation,useQueryClient} from '@tanstack/react-query';
 import {Search, MessageCircle, RefreshCw} from 'lucide-react';
 import {api} from '../api';
+import './DisputeControls.css';
 
 function State({q}:{q:any}) {return <>{q.isPending&&<p role="status">Loading...</p>}{q.isError&&<button className="secondary-button" onClick={()=>q.refetch()}>Could not load. Retry</button>}</>;}
 
@@ -31,8 +32,32 @@ export function AccountRestriction({id}:{id:string}) {
 export function DisputeControls() {
  const cache=useQueryClient(),[offset,setOffset]=useState(0),q=useQuery({queryKey:['admin-disputes',offset],queryFn:()=>api(`/admin/disputes?limit=24&offset=${offset}`),refetchInterval:10000});
  const [resolution,setResolution]=useState<Record<string,string>>({});
- const mutation=useMutation({mutationFn:({id,status}:{id:string;status:string})=>api(`/admin/disputes/${id}/resolve`,{method:'POST',body:JSON.stringify({status,resolution:resolution[id]||''})}),onSuccess:()=>cache.invalidateQueries({queryKey:['admin-disputes']})});
- return <section className="panel settings-panel"><h2>Order disputes</h2><State q={q}/>{q.data?.length===0&&<p>No disputes.</p>}{q.data?.map((d:any)=><div key={d.id} style={{padding:18,borderBottom:'1px solid #eee'}}><p>Order {d.order_id} | {d.status}</p><p>{d.reason}</p><p>Seller response: {d.response||'Awaiting response'}</p><p>{d.resolution}</p>{['open','responded'].includes(d.status)&&<><label>Resolution<textarea value={resolution[d.id]||''} onChange={e=>setResolution({...resolution,[d.id]:e.target.value})}/></label>{['resolved','rejected'].map(status=><button key={status} className="secondary-button" disabled={mutation.isPending} onClick={()=>mutation.mutate({id:d.id,status})}>{status}</button>)}</>}</div>)}<button disabled={!offset} onClick={()=>setOffset(Math.max(0,offset-24))}>Previous</button><button disabled={(q.data?.length??0)<24} onClick={()=>setOffset(offset+24)}>Next</button>{mutation.error&&<p role="alert">{mutation.error.message}</p>}<p>Resolution records a decision. It does not collect money, issue refunds, cancel orders or alter stock. Use the explicit order cancellation control when appropriate.</p></section>;
+ const mutation=useMutation({mutationFn:({id,status}:{id:string;status:string})=>api(`/admin/disputes/${id}/resolve`,{method:'POST',body:JSON.stringify({status,resolution:(resolution[id]||'').trim()})}),onSuccess:async()=>{
+   await Promise.all(['admin-disputes','admin-dashboard-disputes','admin-dashboard-report'].map(key=>cache.invalidateQueries({queryKey:[key]})));
+ }});
+ return <section className="dispute-workspace" aria-label="Order disputes">
+   <div className="dispute-intro"><span className="dispute-intro-icon"><MessageCircle size={22} aria-hidden="true" /></span><div><h3>Review buyer concerns</h3><p>Read both sides, then record a clear decision.</p></div><button className="secondary-button" disabled={q.isFetching} onClick={()=>void q.refetch()} aria-label="Refresh disputes"><RefreshCw size={16} aria-hidden="true"/>Refresh</button></div>
+   <State q={q}/>
+   {!q.isPending&&!q.isError&&q.data?.length===0&&<div className="dispute-empty"><MessageCircle size={32} aria-hidden="true"/><h3>No disputes.</h3><p>Buyer complaints will appear here when submitted.</p></div>}
+   {q.data?.map((d:any)=><article key={d.id} className="dispute-case">
+     <header className="dispute-case-header"><div><span className="dispute-eyebrow">BUYER DISPUTE</span><h3>Order #{d.order_id.slice(0,8).toUpperCase()}</h3></div><span className={`dispute-status dispute-status-${d.status}`}>{({open:'Open',responded:'Seller responded',resolved:'Resolved',rejected:'Rejected'} as Record<string,string>)[d.status]||d.status}</span></header>
+     <dl className="dispute-metadata">
+       <div><dt>Order ID</dt><dd>{d.order_id}</dd></div>
+       <div><dt>Buyer ID</dt><dd>{d.customer_id}</dd></div>
+       <div><dt>Seller ID</dt><dd>{d.seller_id}</dd></div>
+     </dl>
+     <div className="dispute-statements"><section className="dispute-statement"><h4>Buyer complaint</h4><p>{d.reason}</p></section><section className="dispute-statement dispute-response"><h4>Seller response</h4><p className={!d.response?'dispute-muted':undefined}>{d.response||'Awaiting response'}</p></section></div>
+     {d.resolution&&<section className="dispute-decision"><h4>Resolution</h4><p>{d.resolution}</p></section>}
+     {['open','responded'].includes(d.status)&&<div className="dispute-resolution">
+       <label htmlFor={`resolution-${d.id}`}>Resolution explanation</label><p id={`resolution-help-${d.id}`}>Explain your decision for the buyer and seller. Minimum 5 characters.</p>
+       <textarea id={`resolution-${d.id}`} aria-label={`Resolution for order ${d.order_id}`} aria-describedby={`resolution-help-${d.id}`} placeholder="Describe the outcome and any agreed next steps…" rows={4} maxLength={4000} value={resolution[d.id]||''} onChange={e=>setResolution({...resolution,[d.id]:e.target.value})}/>
+       <div className="dispute-resolution-footer"><span>{(resolution[d.id]||'').length.toLocaleString()} / 4,000</span><div className="dispute-actions">{['rejected','resolved'].map(status=><button key={status} className={status==='resolved'?'dispute-resolve':'dispute-reject'} disabled={mutation.isPending||(resolution[d.id]||'').trim().length<5} onClick={()=>{mutation.reset();mutation.mutate({id:d.id,status});}}>{status==='resolved'?'Resolve dispute':'Reject dispute'}</button>)}</div></div>
+     </div>}
+   </article>)}
+   <div className="dispute-pagination"><span>Page {Math.floor(offset/24)+1}</span><div className="dispute-actions"><button className="secondary-button" disabled={!offset||q.isFetching} onClick={()=>setOffset(Math.max(0,offset-24))}>Previous</button><button className="secondary-button" disabled={!q.data||q.isError||(q.data?.length??0)<24||q.isFetching} onClick={()=>setOffset(offset+24)}>Next</button></div></div>
+   {mutation.error&&<p className="dispute-feedback dispute-error" role="alert">{mutation.error.message}</p>}{mutation.isSuccess&&<p className="dispute-feedback" role="status">Dispute decision saved.</p>}
+   <p className="dispute-footnote">Resolution records a decision. It does not collect money, issue refunds, cancel orders or alter stock.</p>
+ </section>;
 }
 
 export function ConversationMonitor() {

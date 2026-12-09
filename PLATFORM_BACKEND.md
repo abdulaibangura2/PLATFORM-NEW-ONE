@@ -1,4 +1,4 @@
-# Connected platform handoff
+﻿# Connected platform handoff
 
 Current implementation supersedes the older local-preview descriptions in README.md. Existing Neon OTP/password/session verification, seller approval, private image storage, products and commerce remain in place. No provider authentication tables or existing business records were reset.
 
@@ -26,17 +26,17 @@ Pending/rejected sellers can authenticate and inspect their application; approve
 
 ## Conversations and disputes
 
-Only the customer and the approved seller participant can access a conversation. Product enquiries derive the seller from the product; order conversations verify the customer's order and seller group. The client cannot choose another customer's identity. Responses omit phone/address/profile contact fields, and phone-like numeric strings are redacted when storing and reading message bodies. Bidders are shown as “Bidder”/“You”, without contact details.
+Only the customer and the approved seller participant can access a conversation. Product enquiries derive the seller from the product; order conversations verify the customer's order and seller group. The client cannot choose another customer's identity. Responses omit phone/address/profile contact fields, and phone-like numeric strings are redacted when storing and reading message bodies. Bidders are shown as â€œBidderâ€/â€œYouâ€, without contact details.
 
 Enquiries go to the listing's stored owner, not another seller account used for testing. New enquiries/messages require an approved, unrestricted seller; existing history retains its original ownership. Buyer/seller inboxes show redacted participant names, listing subject and latest-message preview, use separate account caches, refresh on opening and every five seconds, and include a manual refresh control. Message notifications open the exact conversation. A send confirmation means the message is stored, not that the recipient has read it.
 
 Admin message reads use a separate admin endpoint and create a `conversation_monitored` activity event. Disputes are scoped to an order's customer/seller group. Seller responses and final admin decisions persist. A resolution records the decision only: order cancellation remains an explicit separate operation, and no financial action is simulated.
 
-Mobile polls bids/messages every five seconds and other active lists approximately every 10–15 seconds; it invalidates queries on foregrounding and mutations. Account caches clear on account changes. Admin lists poll and refetch after mutations. Paginated endpoints bound reads; major mobile lists include paging controls.
+Mobile polls bids/messages every five seconds and other active lists approximately every 10â€“15 seconds; it invalidates queries on foregrounding and mutations. Account caches clear on account changes. Admin lists poll and refetch after mutations. Paginated endpoints bound reads; major mobile lists include paging controls.
 
 ## Configuration still required
 
-Live delivery remains deliberately unconfigured. In **Admin → Orders → Delivery Rules**, enter real supported areas/fees, fee basis (order/seller/listing), listing fee replacement/addition and the approved multi-item discount settings. The user delegated implementation decisions, but no actual carrier costs were supplied. Synthetic test rates are used only in isolated schemas or rolled-back transactions, never as production rates. Ordinary and winner-order confirmation remain unavailable until a live policy is configured.
+Live delivery remains deliberately unconfigured. In **Admin â†’ Orders â†’ Delivery Rules**, enter real supported areas/fees, fee basis (order/seller/listing), listing fee replacement/addition and the approved multi-item discount settings. The user delegated implementation decisions, but no actual carrier costs were supplied. Synthetic test rates are used only in isolated schemas or rolled-back transactions, never as production rates. Ordinary and winner-order confirmation remain unavailable until a live policy is configured.
 
 Existing server-only Neon/storage credentials are reused from `server/.env`; optional FastAPI overrides remain in `fastapi-backend/.env`. Nothing secret belongs in `EXPO_PUBLIC_*` or `VITE_*`. The phone's public API URL was configured for the current active LAN adapter on port 8000. Reconfigure it if the computer's IP changes.
 
@@ -103,7 +103,7 @@ The database tests use rollback transactions or generated isolated schemas. The 
 3. As a different customer, browse auctions and bid. Check the seller notification and bid history. Try a bid below minimum. Leave the app closed until after closing, reopen, and check the stored winner notice.
 4. After an actual delivery policy is configured in admin, request and review the winner delivery quote, then create the unpaid winner order. Retry confirmation: there must be one order. Check it on customer, seller and admin screens. Paid revenue must stay zero.
 5. Add normal products to the cart; review area-based fees/discounts and place an unpaid order. Confirm customer responses/screens show no commission. Seller/admin see the 5% pending breakdown. Cancel and refresh all roles; stock must restore once.
-6. From product details choose **Ask Seller**, or open an order conversation. Reply from **Seller → Messages**. A phone-like number should display as `[contact removed]`. A different customer must not access it. In **Admin → Orders → Conversation monitoring**, inspect it and check the activity record.
-7. Open an order dispute, respond as its seller, and resolve as admin. Verify the decision persists. Restrict that customer in **Admin → Users → account details** and confirm protected actions fail; then remove the restriction. Exercise the admin auction/messaging/maintenance switches and refresh the phone.
+6. From product details choose **Ask Seller**, or open an order conversation. Reply from **Seller â†’ Messages**. A phone-like number should display as `[contact removed]`. A different customer must not access it. In **Admin â†’ Orders â†’ Conversation monitoring**, inspect it and check the activity record.
+7. Open an order dispute, respond as its seller, and resolve as admin. Verify the decision persists. Restrict that customer in **Admin â†’ Users â†’ account details** and confirm protected actions fail; then remove the restriction. Exercise the admin auction/messaging/maintenance switches and refresh the phone.
 
 Manual phone/browser acceptance, live business-approved delivery pricing, and production hosting/uptime remain untested or deferred. New orders use a local demo payment simulation; it marks the order paid and calculates commission but does not collect money or transfer funds. No external payment provider or payout operation is enabled.

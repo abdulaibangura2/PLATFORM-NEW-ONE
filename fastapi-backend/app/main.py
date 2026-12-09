@@ -51,6 +51,7 @@ def create_app(settings=None, pool=None, transport=None):
             raise RuntimeError('Database startup failed. Check server configuration and TLS connectivity.') from None
         app.state.upstream = httpx.AsyncClient(base_url=settings.legacy_api_url, timeout=40, transport=transport,
                                                trust_env=False, follow_redirects=False)
+        app.state.settings = settings
         async def auction_worker():
             from .auctions import close_due
             while True:

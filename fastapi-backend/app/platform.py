@@ -427,7 +427,8 @@ def report(conn, sid=None):
         COALESCE(sum(seller_earnings) FILTER(WHERE status='pending_payment'),0) AS pending_earnings,
         count(*) FILTER(WHERE status='cancelled') AS cancelled_groups FROM marketplace.order_sellers'''+(' WHERE seller_id=%s' if sid else ''), (sid,) if sid else ()).fetchone()
     paid = conn.execute("""SELECT COALESCE(sum(os.subtotal),0) AS paid_revenue,
-        COALESCE(sum(os.commission),0) AS paid_commission
+        COALESCE(sum(os.commission),0) AS paid_commission,
+        COALESCE(sum(os.delivery_fee-os.delivery_discount),0) AS paid_delivery_fees
         FROM marketplace.order_sellers os JOIN marketplace.orders o ON o.id=os.order_id
         WHERE o.payment_status='paid' AND o.status!='cancelled' AND os.status!='cancelled'"""
         + (' AND os.seller_id=%s' if sid else ''), (sid,) if sid else ()).fetchone()

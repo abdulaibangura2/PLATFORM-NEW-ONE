@@ -57,18 +57,18 @@ export function Payments() {
   const filtered = useMemo(() => orders.filter(order => {
     const term = search.trim().toLowerCase();
     const matches = !term || order.id.toLowerCase().includes(term) || order.address.name.toLowerCase().includes(term) || order.sellers.some(seller => seller.seller_name.toLowerCase().includes(term));
-    const statusMatch = status === 'all' || (status === 'awaiting' ? ['unpaid', 'pending'].includes(order.payment_status.toLowerCase()) : status === 'commission' ? amount(order, 'pending_commission') > 0 : order.payment_status.toLowerCase() === status);
+    const statusMatch = status === 'all' || (status === 'awaiting' ? order.status !== 'cancelled' && ['unpaid', 'pending'].includes(order.payment_status.toLowerCase()) : status === 'commission' ? amount(order, 'pending_commission') > 0 : order.payment_status.toLowerCase() === status);
     return matches && statusMatch;
   }), [orders, search, status]);
   const paid = orders.filter(order => order.payment_status === 'paid').length;
-  const unpaid = orders.filter(order => order.payment_status === 'unpaid' || order.payment_status === 'pending').length;
+  const unpaid = orders.filter(order => order.status !== 'cancelled' && ['unpaid', 'pending'].includes(order.payment_status)).length;
   const failed = orders.filter(order => order.payment_status === 'failed').length;
   const commissions = orders.reduce((sum, order) => sum + amount(order, 'pending_commission'), 0);
   const cards = [
     { label: 'Successful Payment', value: query.isError ? 'Unavailable' : paid.toLocaleString('en-US'), icon: CreditCard, tone: 'green', filter: 'paid', note: 'Includes simulated payments' },
     { label: 'Pending Payments', value: query.isError ? 'Unavailable' : unpaid.toLocaleString('en-US'), icon: CalendarClock, tone: 'amber', filter: 'awaiting', note: 'Unpaid and pending payments' },
     { label: 'Failed Payments', value: query.isError ? 'Unavailable' : failed.toLocaleString('en-US'), icon: CircleX, tone: 'red', filter: 'failed', note: 'Payments recorded as failed' },
-    { label: 'Platform Commission', value: query.isError ? 'Unavailable' : money(commissions), icon: CheckCircle2, tone: 'purple', filter: 'commission', note: '5% calculation on paid orders; no withdrawal' }
+    { label: 'Platform Commission', value: query.isError ? 'Unavailable' : money(commissions), icon: CheckCircle2, tone: 'purple', filter: 'commission', note: '5% calculation on paid orders' }
   ];
   return <div className="payments-page orders-page">
     <header className="orders-topbar"><div className="orders-topbar-title"><span>Payment Records</span></div><div className="payments-topbar-actions"><button className="secondary-button" disabled={query.isFetching} onClick={() => void query.refetch()}>Refresh</button><AdminNotifications /></div></header>

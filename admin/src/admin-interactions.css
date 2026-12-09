@@ -769,6 +769,8 @@
 .reports-analytics-heading p { margin-top:5px; color:#5f6b80; font-size:14px; }
 .reports-date-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .reports-date-tools label { display:flex; align-items:center; gap:7px; min-height:42px; padding:0 9px; border:1px solid #dce3eb; border-radius:8px; background:#fff; color:#2673c8; }
+.reports-calendar-button { display:grid; place-items:center; padding:3px; border:0; background:transparent; color:#2673c8; cursor:pointer; }
+.reports-calendar-button:focus-visible { outline:2px solid #2673c8; outline-offset:2px; border-radius:4px; }
 .reports-date-tools input { width:138px; border:0; outline:0; color:#26344e; font-size:12px; background:transparent; }
 .reports-export { color:#07874b; border-color:#9fdfbf; white-space:nowrap; }
 .reports-analytics-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:1fr; gap:12px; margin-bottom:18px; }
@@ -870,7 +872,7 @@
 .dashboard-main .dashboard-preview-panel[aria-labelledby="seller-applications-title"] .dashboard-preview-table td { padding-right:8px; padding-left:8px; overflow-wrap:anywhere; white-space:normal; }
 .dashboard-main .dashboard-preview-panel[aria-labelledby="seller-applications-title"] .dashboard-preview-table th:last-child,
 .dashboard-main .dashboard-preview-panel[aria-labelledby="seller-applications-title"] .dashboard-preview-table td:last-child { width:76px; }
-.dashboard-main .dashboard-preview-panel[aria-labelledby="seller-applications-title"] .dashboard-row-action { padding:7px 9px; white-space:nowrap; }
+.dashboard-main .dashboard-preview-panel .dashboard-row-action { padding:7px 9px; white-space:nowrap; }
 .sellers-page .seller-metrics .report-metrics { width:100%; min-width:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .sellers-page .seller-metrics .report-metric-card { box-sizing:border-box; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:366 / 170; }
 .buyers-page .buyer-metrics .report-metrics { width:100%; min-width:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
@@ -949,3 +951,10 @@
  .reports-analytics-card { transition:none; }
  .reports-analytics-card:not(:disabled):is(:hover,:active,:focus-visible) { transform:none; }
 }
+
+.order-action-group { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.confirm-order-control { display:inline-flex; flex-direction:column; gap:6px; margin:4px; vertical-align:middle; }
+.confirm-order-button { color:#146540; border-color:#a9d4ba; white-space:nowrap; }
+.confirm-order-error { color:#a73535; font-size:12px; max-width:260px; }
+.dashboard-status-chip.pending_confirmation,.order-status.status-pending_confirmation { color:#986300; background:#fff4dc; }
+.dashboard-status-chip.confirmed,.order-status.status-confirmed { color:#146540; background:#e5f5eb; }

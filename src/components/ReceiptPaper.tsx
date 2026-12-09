@@ -21,7 +21,6 @@ export function ReceiptPaper({ data }: { data: ReceiptDocument }) {
     </LinearGradient>
     <View style={s.content}>
       <View style={s.titleRow}><View style={s.rule} /><Ionicons name="receipt-outline" size={27} color="#005333" /><Text accessibilityRole="header" style={s.title}>{data.title.toUpperCase()}</Text><View style={s.rule} /></View>
-      <View style={s.notice}><Ionicons name="information-circle" size={23} color="#00831B" /><Text style={s.noticeText}>Simulation payment: no money was transferred.</Text></View>
       {!!data.scope && <Text style={s.scope}>{data.scope}</Text>}
       <View style={[s.metadata, wide && s.columns]}>
         <View style={s.column}>{[['Receipt / order reference', data.reference], ['Order created', data.created], ['Payment recorded', data.recorded]].map(([label, value]) => <View key={label} style={s.reference}><Text style={s.label}>{label}</Text><Text selectable style={s.referenceValue}>{value}</Text></View>)}</View>

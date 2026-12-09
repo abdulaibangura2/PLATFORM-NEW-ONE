@@ -15,13 +15,13 @@ type Item = { product_id: string; quantity: number; unit_price: string; subtotal
 type Seller = { seller_id: string; seller_name: string; status: string; delivery_fee: string; delivery_discount: string; items: Item[] };
 type Order = { id: string; status: string; payment_status: string; created_at: string; paid_at?: string; subtotal: string; delivery_fee: string; delivery_discount: string; total: string; active_total: string; sellers: Seller[]; address: { name: string; phone: string; address: string; area: string } };
 const money = (value: string) => `SLE ${decimalMoney(value)}`;
-const labels: Record<string, string> = { pending_payment: 'Awaiting payment', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled', paid: 'Paid', unpaid: 'Unpaid' };
+const labels: Record<string, string> = { pending_payment: 'Awaiting payment', pending_confirmation: 'Pending confirmation', confirmed: 'Confirmed', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled', paid: 'Paid', unpaid: 'Unpaid' };
 function date(value?: string) {
   if (!value || Number.isNaN(Date.parse(value))) return 'Not recorded';
   return new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 function Badge({ value }: { value: string }) {
-  const positive = ['paid', 'delivered'].includes(value), warning = ['unpaid', 'pending_payment'].includes(value), cancelled = value === 'cancelled';
+  const positive = ['paid', 'delivered'].includes(value), warning = ['unpaid', 'pending_payment', 'pending_confirmation'].includes(value), cancelled = value === 'cancelled';
   return <View style={[s.badge, positive && s.positive, warning && s.warning, cancelled && s.cancelled]}><Text style={[s.badgeText, positive && s.positiveText, warning && s.warningText, cancelled && s.cancelledText]}>{labels[value] || value.replace(/_/g, ' ')}</Text></View>;
 }
 function Amount({ label, value }: { label: string; value: string }) {

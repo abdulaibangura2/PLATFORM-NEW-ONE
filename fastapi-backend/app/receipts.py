@@ -26,7 +26,6 @@ def receipt_document(order, role):
     lines = [
         'ONLINE AUCTION PLATFORM',
         'PAYMENT RECEIPT' if role != 'seller' else 'SELLER TRANSACTION RECEIPT',
-        'Simulation payment: no money was transferred.',
         f"Receipt / order reference: {order['id']}",
         f"Order created: {order['created_at']}",
         f"Payment recorded: {order.get('paid_at') or 'Not recorded'}",

@@ -1,3 +1,4 @@
+import { decimalMoney } from '../../api/money';
 import {PreferencesPanel,DisputePanel} from '../../components/PlatformPanels';
 import {Alert} from 'react-native';
 import { cloudRequest } from '../../api/cloud';
@@ -133,13 +134,26 @@ export function SellerProfileScreen() {
           setSection(null);
           }catch(e){Alert.alert('Could not save',e instanceof Error?e.message:'Please retry.');}
         })} /></>}
- {section === 'Commissions' && <>{commissions.isPending?<Text style={s.note}>Loading commissions...</Text>:commissions.isError?<Pressable onPress={()=>commissions.refetch()}><Text style={s.note}>Could not load commissions. Tap to retry.</Text></Pressable>:<><Text style={s.sectionTitle}>Platform commission (5%): NLE {commissions.data.commission_earned}</Text><Text style={s.note}>Your 95% seller share from recorded paid orders: NLE {commissions.data.seller_earnings}</Text><Text style={s.note}>This records payments and commission only. It does not transfer money.</Text></>}</>}
+ {section === 'Commissions' && <View style={{gap:16}}><Text style={s.note}>A clear view of your recorded earnings and platform fees.</Text>{commissions.isPending?<Text style={s.note}>Loading commissions...</Text>:commissions.isError?<Pressable accessibilityRole="button" onPress={()=>commissions.refetch()}><Text style={s.note}>Could not load commissions. Tap to retry.</Text></Pressable>:commissions.data&&<>
+ <View style={s.earningsCard}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="wallet-outline" size={21} color="#D6EBDE"/><Text style={s.earningsLabel}>YOUR RECORDED EARNINGS</Text></View><Text style={s.earningsValue}>SLE {decimalMoney(commissions.data.seller_earnings)}</Text><Text style={s.earningsCaption}>Seller share from recorded paid orders</Text></View>
+ <View style={s.breakdown}><Text style={s.sectionTitle}>Commission breakdown</Text><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Platform rate</Text><Text style={s.breakdownValue}>{Number(commissions.data.commission_percent)}%</Text></View><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Platform commission</Text><Text style={s.breakdownValue}>SLE {decimalMoney(commissions.data.commission_earned)}</Text></View><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Your share</Text><Text style={s.breakdownValue}>{100-Number(commissions.data.commission_percent)}%</Text></View></View>
+ <View style={s.commissionNote}><Ionicons name="information-circle-outline" size={21} color="#627568"/><Text style={{flex:1,color:'#627568',fontSize:12,lineHeight:19}}>{commissions.data.payment_mode==='simulation'?'Payments are simulated. ':''}These amounts record paid orders and commissions. They are not a payout or a transfer of funds.</Text></View></>}</View>}
+
  {section==='Disputes'&&<DisputePanel role='seller'/>}{section === 'Settings' && <PreferencesPanel/>}
  {section === 'Help & Support' && <><Text style={s.sectionTitle}>How do I manage products?</Text><Text style={s.note}>Open My Products, then tap a product to update its price and stock.</Text><Text style={s.sectionTitle}>Where are my auctions?</Text><Text style={s.note}>My Auctions lists your stored auctions. Create Auction reserves one unit and sets the bidding schedule.</Text><Text style={s.sectionTitle}>Are notifications live?</Text><Text style={s.note}>Notifications and conversations load stored activity and refresh while open.</Text></>}
  {section === 'Log Out' && <><Text style={s.note}>Log out and clear your local seller information, drafts, preferences, and activity?</Text><GradientButton square title="Log Out" onPress={logout} /></>}
  </SellerSheet></SafeAreaView>;
 }
 const s = StyleSheet.create({
+  earningsCard: {backgroundColor:'#164F38',borderRadius:20,padding:22,gap:12},
+  earningsLabel: {color:'#D6EBDE',fontSize:10,fontWeight:'700',letterSpacing:1,flexShrink:1},
+  earningsValue: {color:'#FFFFFF',fontSize:30,fontWeight:'700'},
+  earningsCaption: {color:'#C2DDCC',fontSize:12,lineHeight:18},
+  breakdown: {backgroundColor:'#F7F9F6',borderRadius:18,padding:18,borderWidth:1,borderColor:'#E5ECE3'},
+  breakdownRow: {flexDirection:'row',justifyContent:'space-between',gap:12,paddingVertical:13,borderTopWidth:1,borderTopColor:'#E5ECE3'},
+  breakdownLabel: {flex:1,color:'#627568',fontSize:13},
+  breakdownValue: {color:'#20392C',fontSize:13,fontWeight:'700',flexShrink:1},
+  commissionNote: {flexDirection:'row',gap:10,padding:14,borderRadius:14,backgroundColor:'#F0F5EF'},
   root: { flex: 1, backgroundColor: '#F6F8F5' },
   scroll: { flex: 1 },
   pageHeader: { width: '100%', maxWidth: 720, alignSelf: 'center', minHeight: 64, paddingHorizontal: 18, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

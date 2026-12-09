@@ -1,4 +1,4 @@
-# Shared auction API
+﻿# Shared auction API
 
 Current feature implementation and startup/verification handoff: [PLATFORM_BACKEND.md](../PLATFORM_BACKEND.md). The approval-only scope and local-auction limitations described later in this historical document have been superseded by the additive platform modules.
 

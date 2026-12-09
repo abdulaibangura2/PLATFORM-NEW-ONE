@@ -68,7 +68,6 @@ export function PaymentScreen() {
     }
   }
 
-
   return <SafeAreaView style={s.root}>
     <View style={s.header}><Pressable style={s.backButton} accessibilityRole="button" accessibilityLabel={paid ? "Back to home" : "Back to checkout"} disabled={busy} onPress={() => navigate(paid ? 'home' : 'checkout')}><Ionicons name="arrow-back" size={23} color={paid ? colors.pink : colors.navy} /></Pressable><Text style={s.title}>{paid ? 'Order confirmation' : order ? 'Complete Order' : 'Payment'}</Text></View>
     <KeyboardAvoidingView style={s.keyboard} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
@@ -91,7 +90,7 @@ export function PaymentScreen() {
           <View style={s.summaryRow}><Text style={s.summaryLabel}>Payment type</Text><Text style={s.summaryValue}>Payment</Text></View>
           <View style={s.referenceRow}><Text style={s.summaryLabel}>Order reference</Text><Text selectable style={s.referenceValue}>{order.id}</Text></View>
         </View>
-        <View style={s.demoNotice}><Ionicons name="information-circle-outline" size={20} color={colors.pink} /><Text style={s.demoNoticeText}>No money was transferred.</Text></View>
+        <View style={s.demoNotice}><Ionicons name="information-circle-outline" size={20} color={colors.pink} /><Text style={s.demoNoticeText}>No money was transferred. Your order is pending until an administrator confirms it.</Text></View>
         <View style={s.successActions}><Pressable accessibilityRole="button" accessibilityLabel="See receipts" onPress={() => setReceiptOpen(true)} style={s.secondarySuccessButton}><Text style={s.secondarySuccessText}>See receipts</Text></Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="View My Orders" onPress={() => { useAppStore.getState().setProfileSection('My Orders'); navigate('profile'); }} style={({ pressed }) => [s.primarySuccessButton, pressed && s.successPressed]}>
             <Text style={s.successActionText}>View My Orders</Text><Ionicons name="arrow-forward" size={20} color="#FFFFFF" />

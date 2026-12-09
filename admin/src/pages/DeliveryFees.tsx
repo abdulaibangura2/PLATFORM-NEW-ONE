@@ -38,7 +38,7 @@ export function DeliveryFees() {
     return true;
   }), [orders, filter]);
   const metrics = [
-    { label: 'Active delivery zones', value: policy.isError ? '0' : activeZoneCount?.toLocaleString('en-US') ?? '0', note: policy.data?.active ? 'Configured zones' : 'Configured delivery zones are inactive', icon: MapPin, tone: 'green', key: 'zones' },
+    { label: 'Active delivery zones', value: policy.isPending ? '—' : policy.isError ? 'Unavailable' : activeZoneCount?.toLocaleString('en-US') ?? '0', note: policy.isError ? 'Could not load delivery configuration' : policy.data?.active ? 'Configured zones' : zones.length ? 'Configured delivery zones are inactive' : 'No area zones configured; seller fees apply', icon: MapPin, tone: 'green', key: 'zones' },
     { label: 'Delivery fees collected', value: ordersQuery.isError ? '0' : ordersQuery.data ? money(collected) : '0', note: 'Delivery fees on recorded paid orders', icon: Banknote, tone: 'green', key: 'paid' },
     { label: 'Pending delivery fees', value: ordersQuery.isError ? '0' : ordersQuery.data ? money(pending) : '0', note: 'Delivery fees on uncancelled unpaid orders', icon: CalendarClock, tone: 'amber', key: 'pending' },
     { label: 'Refunded delivery fees', value: '0', note: 'Refunds are not tracked by this system', icon: RotateCcw, tone: 'red', key: 'refunded' }

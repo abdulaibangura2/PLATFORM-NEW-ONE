@@ -5,6 +5,7 @@ dropped after each test, and only existing provider identities are referenced.
 """
 import hashlib
 import os
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from uuid import uuid4
@@ -46,6 +47,8 @@ def isolated():
             def execute(self,query,params=None):
                 return self.conn.execute(query.replace('marketplace.',f'"{schema}".'),params)
         setup=Connection(admin_conn)
+        # Validate the pending migration only on disposable test tables.
+        setup.execute((Path(__file__).parents[1] / 'migrations' / '013_admin_order_confirmation.sql').read_text())
         setup.execute('INSERT INTO marketplace.platform_settings(id) VALUES(true)')
         auth={}
         for role,u in zip(('seller','buyer_a','buyer_b','admin'),users):
@@ -58,8 +61,8 @@ def isolated():
             setup.execute("INSERT INTO marketplace.sessions(token_hash,user_id,expires_at,otp_verified) VALUES(%s,%s,now()+interval '1 hour',true)",(hashlib.sha256(token.encode()).hexdigest(),u['user_id']))
             auth[role]={'Authorization':f'Bearer {token}'}
         pid=str(uuid4())
-        setup.execute('''INSERT INTO marketplace.products(id,seller_id,name,description,category,price,stock,condition,images,location)
-         VALUES(%s,%s,'Concurrency test item','Description','Electronics',10,1,'New','[]'::jsonb,'Test')''',(pid,users[0]['user_id']))
+        setup.execute('''INSERT INTO marketplace.products(id,seller_id,name,description,category,price,original_price,stock,condition,images,location)
+         VALUES(%s,%s,'Concurrency test item','Description','Electronics',10,10,1,'New','[]'::jsonb,'Test')''',(pid,users[0]['user_id']))
         app=create_app(settings,pool=object(),transport=httpx.MockTransport(lambda _:httpx.Response(200,json={})))
         def connect():
             with psycopg.connect(settings.connection_string(),row_factory=dict_row) as conn:
@@ -108,3 +111,42 @@ def test_atomic_stock_idempotency_and_cancellation(isolated,duplicate):
     assert conn.execute('SELECT count(*) AS n FROM marketplace.order_items WHERE stock_restored=true').fetchone()['n']==1
     loser='buyer_b' if role=='buyer_a' else 'buyer_a'
     assert client.get(f'/orders/{oid}',headers=auth[loser]).status_code==404
+
+
+def test_confirmation_permissions_and_concurrent_retries(isolated):
+    client,conn,auth,pid=isolated
+    assert client.post('/cart/items',headers=auth['buyer_a'],json={'product_id':pid,'quantity':1}).status_code==200
+    quote=client.post('/delivery/quote',headers=auth['buyer_a'],json=ADDRESS)
+    assert quote.status_code==200,quote.text
+    placed=client.post('/orders',headers=auth['buyer_a'],json={'quote_id':quote.json()['quote_id'],'idempotency_key':str(uuid4())})
+    assert placed.status_code==201,placed.text
+    oid=placed.json()['id']
+    confirm=f'/admin/orders/{oid}/confirm'
+    assert client.post(confirm).status_code==401
+    for role in ('seller','buyer_a','buyer_b'):
+        assert client.post(confirm,headers=auth[role]).status_code==403
+    assert client.post(confirm,headers=auth['admin']).status_code==409
+    assert conn.execute('SELECT confirmed_at FROM marketplace.orders WHERE id=%s',(oid,)).fetchone()['confirmed_at'] is None
+    paid=client.post(f'/orders/{oid}/simulate-payment',headers=auth['buyer_a'],json={})
+    assert paid.status_code==200,paid.text
+    assert paid.json()['status']=='pending_confirmation'
+    for role in ('seller','admin'):
+        for status in ('processing','shipped','delivered'):
+            assert client.patch(f'/{role}/orders/{oid}/status',headers=auth[role],json={'status':status}).status_code==409
+    replies=together([lambda:client.post(confirm,headers=auth['admin']) for _ in range(4)])
+    assert all(r.status_code==200 and r.json()['status']=='confirmed' for r in replies),[r.text for r in replies]
+    before=conn.execute('SELECT confirmed_at,confirmed_by,updated_at FROM marketplace.orders WHERE id=%s',(oid,)).fetchone()
+    assert before['confirmed_at'] is not None and before['confirmed_by'] is not None
+    events=conn.execute("SELECT count(*) AS n FROM marketplace.activity_events WHERE record_id=%s AND kind='order_confirmed'",(oid,)).fetchone()['n']
+    assert events==2  # One event for the buyer and one for the seller.
+    notifications=conn.execute('SELECT count(*) AS n FROM marketplace.notifications').fetchone()['n']
+    assert client.post(confirm,headers=auth['admin']).status_code==200
+    assert conn.execute('SELECT confirmed_at,confirmed_by,updated_at FROM marketplace.orders WHERE id=%s',(oid,)).fetchone()==before
+    assert conn.execute('SELECT count(*) AS n FROM marketplace.notifications').fetchone()['n']==notifications
+    assert conn.execute('SELECT stock FROM marketplace.products WHERE id=%s',(pid,)).fetchone()['stock']==0
+    for status in ('shipped','delivered'):
+        response=client.patch(f'/seller/orders/{oid}/status',headers=auth['seller'],json={'status':status})
+        assert response.status_code==200,response.text
+        retry=client.post(confirm,headers=auth['admin'])
+        assert retry.status_code==200 and retry.json()['status']==status
+    assert conn.execute("SELECT count(*) AS n FROM marketplace.activity_events WHERE record_id=%s AND kind='order_confirmed'",(oid,)).fetchone()['n']==events

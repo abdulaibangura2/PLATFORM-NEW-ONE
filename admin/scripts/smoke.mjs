@@ -39,7 +39,7 @@ try {
  client.setQueryData(['admin-notifications'],[]);
  assert.equal(session.useAdminSession.getState().user.role,'admin');
  const {Reports}=await server.ssrLoadModule('/src/pages/Reports.tsx');
- const reportOrder={id:'report-delivered',status:'delivered',payment_status:'unpaid',created_at:new Date().toISOString(),subtotal:120,delivery_fee:15,address:{name:'Report buyer'},sellers:[{commission:6,items:[]}]};
+ const reportOrder={id:'report-delivered',status:'delivered',payment_status:'unpaid',created_at:new Date().toISOString(),subtotal:120,delivery_fee:15,address:{name:'Report buyer'},sellers:[{status:'delivered',subtotal:'120.00',delivery_fee:'15.00',delivery_discount:'0.00',commission:6,items:[]}]};
  client.setQueryData(['admin-report-orders'],[reportOrder,{...reportOrder,id:'report-pending',status:'pending',subtotal:999}]);
  client.setQueryData(['admin-report-metadata'],{payments_integrated:false,pending_commission:6});
  const reportMarkup=render(React.createElement(Reports));
