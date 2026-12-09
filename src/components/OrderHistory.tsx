@@ -1,3 +1,4 @@
+import { SellerOrderSummary } from './SellerOrderSummary';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { SellerSheet } from './SellerUI';
 import { decimalMoney } from '../api/money';
@@ -50,8 +51,7 @@ function LegacyOrderHistory({role='customer'}:{role?:'customer'|'seller'}) {
   {selected && <SellerSheet title="Order details" visible={!receiptOpen} onClose={()=>setSelected('')}><View style={s.detail}>
    {detail.isPending && <Text style={ui.muted}>Loading details...</Text>}
    {detail.isError && <Pressable onPress={()=>detail.refetch()}><Text style={ui.muted}>Could not load details. Tap to retry.</Text></Pressable>}
-   {detail.data && <><Text style={ui.muted}>#{detail.data.id} | {detail.data.status}</Text>{role==='customer'&&detail.data.payment_status==='paid'&&<><Text style={[ui.title,{textAlign:'center',marginTop:12}]}>Online Auction Platform</Text><Text style={[ui.muted,{textAlign:'center'}]}>Payment record</Text></>}<Text style={ui.title}>Payment: {detail.data.payment_status}</Text><Text style={ui.muted}>{detail.data.address.name} | {detail.data.address.phone}</Text><Text style={ui.muted}>{detail.data.address.address}, {detail.data.address.area}</Text>
-    {detail.data.sellers.map((g:any)=><View key={g.seller_id} style={{gap:8}}><Text style={ui.title}>{g.seller_name} | {g.status}</Text>{g.items.map((i:any)=><View key={i.product_id}><Text style={ui.muted}>{i.product.name} x {i.quantity} at NLE {i.unit_price}</Text><Text style={ui.muted}>Product subtotal: NLE {i.subtotal}</Text></View>)}<Text style={ui.muted}>Delivery: NLE {g.delivery_fee} | Delivery discount: NLE {g.delivery_discount}</Text>{role==='customer'&&<><Inbox orderId={selected} sellerId={g.seller_id}/><DisputePanel orderId={selected} sellerId={g.seller_id}/></>}{role==='seller' && <><DisputePanel role='seller' orderId={selected}/><Text style={ui.muted}>Platform commission (5%): NLE {g.commission}</Text><Text style={ui.muted}>Your 95% seller share: NLE {g.seller_earnings}</Text><Text style={ui.muted}>Seller funds are not transferred.</Text></>}</View>)}
+   {detail.data && <><SellerOrderSummary order={detail.data}/>
     {role==='customer' && <Text style={ui.title}>{detail.data.payment_status==='paid'?'Amount paid':'Order total'}: NLE {detail.data.total}{detail.data.payment_status!=='paid'&&detail.data.active_total!==detail.data.total?` | Active amount: NLE ${detail.data.active_total}`:''}</Text>}
     {detail.data.payment_status==='paid' && <GradientButton title="See transaction receipt" onPress={()=>setReceiptOpen(true)} />}
     {detail.data.payment_status!=='paid'&&<Text style={ui.muted}>Order fulfilment is available after payment is recorded.</Text>}
