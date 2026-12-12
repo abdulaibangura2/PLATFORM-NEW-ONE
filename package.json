@@ -9,7 +9,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/payment-pin.test.cjs tests/commerce.test.cjs tests/native-panels.test.cjs tests/cart-controls.test.cjs tests/favorites.test.cjs tests/category-filter.test.cjs tests/login-latency.test.cjs tests/profile-photo-cache.test.cjs",
+    "test": "node --test tests/payment-pin.test.cjs tests/commerce.test.cjs tests/native-panels.test.cjs tests/cart-controls.test.cjs tests/favorites.test.cjs tests/category-filter.test.cjs tests/login-latency.test.cjs tests/profile-photo-cache.test.cjs tests/seller-notifications.test.cjs",
     "admin": "npm --prefix admin run dev",
     "admin:build": "npm --prefix admin run build",
     "phone": "node scripts/start-phone.cjs",

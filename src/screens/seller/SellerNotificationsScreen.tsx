@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getSellerNotifications, SellerNotice } from '../../api/seller';
 import { useSellerStore } from '../../store/useSellerStore';
 import { useAppStore } from '../../store/useAppStore';
@@ -18,17 +18,19 @@ export function SellerNotificationsScreen() {
     showReadNotices,
     markNoticeRead
   } = useSellerStore();
+  const cache = useQueryClient();
+  const email = useAppStore(s => s.email);
   const navigate = useAppStore(s => s.navigate);
   const [message, setMessage] = useState(false);
   const [conversation,setConversation]=useState('');
   const [offset,setOffset]=useState(0);
   const query = useQuery({
-    queryKey: ['seller-notifications',offset],
-    queryFn: ()=>getSellerNotifications(offset),staleTime:30_000
+    queryKey: ['seller-notifications',email,offset],
+    queryFn: ()=>getSellerNotifications(offset),staleTime:0,refetchInterval:2000
   });
   const notices = (query.data || []).filter(n => showReadNotices || !(n.read||readNotices.includes(n.id)));
   function open(notice: SellerNotice) {
-    cloudRequest(`/me/notifications/${notice.id}/read`,{}).then(()=>{markNoticeRead(notice.id);query.refetch();}).catch(()=>query.refetch());
+    cloudRequest(`/me/notifications/${notice.id}/read`,{}).then(()=>{markNoticeRead(notice.id);void cache.invalidateQueries({queryKey:['seller-notifications']});}).catch(()=>query.refetch());
     if (notice.action === 'message') {setConversation(notice.target?.conversation_id||'');setMessage(true);}else navigate(notice.action === 'orders' ? 'sellerOrders' : notice.action === 'products' ? 'sellerProducts' : 'sellerAuctions');
   }
   return <SafeAreaView style={ui.root}><View style={s.header}><Pressable accessibilityRole="button" accessibilityLabel="Back to seller profile" hitSlop={12} onPress={() => navigate('sellerProfile')}><Ionicons name="chevron-back" size={26} color={colors.navy} /></Pressable><Text style={s.heading}>Notifications</Text></View><ScrollView contentContainerStyle={s.content}><Pressable onPress={()=>{setConversation('');setMessage(true);}}><Text style={ui.title}>Open Messages</Text></Pressable><ProductLoadState pending={query.isPending} error={query.isError} retry={() => query.refetch()} />{notices.map(notice => <Pressable accessibilityRole="button" accessibilityLabel={`${notice.title}, ${notice.detail}, ${notice.time}, ${(notice.read||readNotices.includes(notice.id)) ? 'read' : 'unread'}`} key={notice.id} onPress={() => open(notice)} style={s.notice}><View style={[s.icon, {

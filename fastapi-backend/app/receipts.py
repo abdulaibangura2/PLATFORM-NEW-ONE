@@ -16,6 +16,10 @@ def receipt_date(value):
         return str(value)
 
 
+def receipt_status(value):
+    return 'Paid' if value == 'processing' else value.replace('_', ' ').title()
+
+
 def receipt_document(order, role):
     groups = [g for g in order['sellers'] if g['status'] != 'cancelled']
     amount = lambda value: f"SLE {Decimal(str(value)):,.2f}"
@@ -30,7 +34,7 @@ def receipt_document(order, role):
         f"Order created: {order['created_at']}",
         f"Payment recorded: {order.get('paid_at') or 'Not recorded'}",
         f"Payment status: {order['payment_status']}",
-        f"Order status: {order['status']}",
+        f"Order status: {receipt_status(order['status'])}",
         f"Provider: {provider}",
         f"Payment phone: {'ending ' + details['phone_last4'] if details.get('phone_last4') else 'Not recorded'}",
         f"Buyer: {address.get('name', '')}",
@@ -40,7 +44,7 @@ def receipt_document(order, role):
     if role == 'seller':
         lines.append('This receipt covers your products only.')
     for group in groups:
-        lines += ['', f"Seller: {group['seller_name']}", f"Fulfilment: {group['status']}"]
+        lines += ['', f"Seller: {group['seller_name']}", f"Fulfilment: {receipt_status(group['status'])}"]
         for item in group['items']:
             lines.append(f"{item['product']['name']} | Qty {item['quantity']} | Unit {amount(item['unit_price'])} | Total {amount(item['subtotal'])}")
         lines += [f"Products: {amount(group['subtotal'])}", f"Delivery: {amount(group['delivery_fee'])}", f"Delivery discount: {amount(group['delivery_discount'])}"]
@@ -58,13 +62,13 @@ def receipt_document(order, role):
         'reference': str(order['id']),
         'created': receipt_date(order['created_at']), 'recorded': receipt_date(order.get('paid_at')),
         'paymentStatus': order['payment_status'].replace('_', ' ').title(),
-        'orderStatus': order['status'].replace('_', ' ').title(),
+        'orderStatus': receipt_status(order['status']),
         'provider': provider,
         'paymentPhone': 'Ending ' + details['phone_last4'] if details.get('phone_last4') else 'Not recorded',
         'buyer': address.get('name') or 'Not recorded', 'contact': address.get('phone') or 'Not recorded',
         'address': ', '.join(str(address[k]) for k in ('address', 'area') if address.get(k)) or 'Not recorded',
         'scope': 'This receipt covers your products only.' if role == 'seller' else '',
-        'sellers': [{'name': g['seller_name'], 'status': g['status'].replace('_', ' ').title(),
+        'sellers': [{'name': g['seller_name'], 'status': receipt_status(g['status']),
                      'items': [{'name': i['product']['name'], 'quantity': i['quantity'], 'unitPrice': amount(i['unit_price']), 'total': amount(i['subtotal'])} for i in g['items']],
                      'summary': summary([g])} for g in groups],
         'summary': summary(groups),

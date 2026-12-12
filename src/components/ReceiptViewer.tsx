@@ -9,9 +9,17 @@ import { ReceiptPaper } from './ReceiptPaper';
 
 export function ReceiptViewer({ orderId, role = 'customer', onClose }: { orderId: string; role?: 'customer' | 'seller'; onClose: () => void }) {
   const [busy, setBusy] = useState(false), [message, setMessage] = useState('');
-  const receipt = useQuery<PaymentReceipt>({ queryKey: ['receipt', 'designed', role, orderId], queryFn: async () => {
+  const receipt = useQuery<PaymentReceipt>({ queryKey: ['receipt', 'paid-status', role, orderId], queryFn: async () => {
     const result: PaymentReceipt = await cloudRequest(`${role === 'seller' ? '/seller' : ''}/orders/${orderId}/receipt`);
     if (!result.document || !result.html.includes('class="brand"')) throw new Error('The receipt service needs updating. Restart the API, then retry your receipt.');
+    if (role === 'customer' && result.document.orderStatus.toLowerCase() === 'processing') {
+      return {
+        ...result,
+        document: { ...result.document, orderStatus: 'Paid' },
+        html: result.html.replace(/(<dt>Order status<\/dt><dd><span class="badge )(?:status|paid)(">)processing(<\/span><\/dd>)/i, '$1paid$2Paid$3'),
+        lines: result.lines.map(line => /^Order status: processing$/i.test(line) ? 'Order status: Paid' : line),
+      };
+    }
     return result;
   }, retry: false, refetchOnMount: 'always' });
   async function save() {

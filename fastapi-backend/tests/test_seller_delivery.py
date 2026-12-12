@@ -31,10 +31,19 @@ def test_saved_listing_fees_and_revalidation(monkeypatch):
         'configured': True, 'source': 'seller_fees', 'zones': []}
     quote, fingerprint = commerce.calculate(conn, 'buyer', address)
     assert quote['subtotal'] == '27.77'
-    assert quote['delivery_fee'] == '3.25'
+    assert quote['delivery_fee'] == '6.50'
     assert quote['delivery_discount'] == '0.00'
-    assert quote['total'] == '31.02'
+    assert quote['total'] == '34.27'
     assert commerce.calculate(conn, 'buyer', address)[1] == fingerprint
+    rows[0]['cart_quantity'] = 3
+    increased, _ = commerce.calculate(conn, 'buyer', address)
+    assert increased['delivery_fee'] == '9.75'
+    assert increased['total'] == '47.53'
+    rows[0]['cart_quantity'] = 1
+    decreased, _ = commerce.calculate(conn, 'buyer', address)
+    assert decreased['delivery_fee'] == '3.25'
+    assert decreased['total'] == '21.01'
+    rows[0]['cart_quantity'] = 2
     rows[0]['delivery_fee'] = Decimal('4.25')
     assert commerce.calculate(conn, 'buyer', address)[1] != fingerprint
     selected, _ = commerce.calculate(conn, 'buyer', address, selection=rows[0]['id'])

@@ -13,7 +13,7 @@ export type OrderDetail = {
   }[];
 };
 const amount = (value: string) => `SLE ${Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const label = (value: string) => value.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+const label = (value: string) => value === 'processing' ? 'Paid' : value.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 function date(value?: string) {
   if (!value) return 'Not recorded';
   const parsed = new Date(value);

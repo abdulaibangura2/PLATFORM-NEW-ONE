@@ -125,6 +125,8 @@ export function validBidAmount(value:string,minimum:string) {
 }
 
 function WinnerClaim({auction}:{auction:any}) {
+ const {navigate,setProfileSection,setPaymentOrderId}=useAppStore();
+ const cache=useQueryClient();
  const addresses=useQuery({queryKey:['addresses'],queryFn:()=>cloudRequest('/me/addresses'),enabled:!!auction.isWinner});
  const [quote,setQuote]=useState<any>(null),[key]=useState(submissionKey);
  const mutation=useMutation({mutationFn:async()=>{
@@ -132,9 +134,11 @@ function WinnerClaim({auction}:{auction:any}) {
   const a=addresses.data?.find((a:any)=>a.is_default)||addresses.data?.[0];
   if(!a)throw new Error('Save a delivery address first.');
   const q=await cloudRequest(`/auctions/${auction.id}/delivery-quote`,{name:a.name,address:a.address,area:a.area,phone:a.phone});setQuote(q);return null;
- }});
+ },onSuccess:(order)=>{if(order?.id){void Promise.all([cache.invalidateQueries({queryKey:['orders']}),cache.invalidateQueries({queryKey:['auction']})]);setPaymentOrderId(order.id);navigate('payment');}}});
+ const openOrders=()=>{setProfileSection('My Orders');navigate('profile');};
+ const payWinnerOrder=()=>{const orderId=auction.winnerOrderId||mutation.data?.id;if(orderId){setPaymentOrderId(orderId);navigate('payment');}else openOrders();};
  if(!auction.isWinner)return null;
- return <View style={{gap:12,marginBottom:20}}><Text style={ui.title}>You won this auction</Text>{auction.winnerOrderId||mutation.data?<Text style={ui.muted}>Your unpaid winner order is in My Orders.</Text>:<>{!addresses.data?.length&&<AddressBook/>}{quote&&<Text style={ui.muted}>Product: NLE {quote.subtotal} | Delivery: NLE {quote.delivery_fee} | Discount: NLE {quote.delivery_discount} | Total: NLE {quote.total}</Text>}<GradientButton title={quote?'Confirm Unpaid Winner Order':'Get Winner Delivery Cost'} loading={mutation.isPending} onPress={()=>mutation.mutate()}/>{mutation.error&&<Text style={ui.muted}>{mutation.error.message}</Text>}</>}</View>;
+ return <View style={{gap:12,marginBottom:20}}><Text style={ui.title}>You won this auction</Text>{auction.winnerOrderId||mutation.data?<><Text style={ui.muted}>Your winner order is ready. Review the delivery total and continue to payment.</Text><GradientButton title="Pay for Winner Order" onPress={payWinnerOrder}/><Pressable accessibilityRole="button" onPress={openOrders}><Text style={ui.muted}>View My Orders</Text></Pressable></>:<>{addresses.isPending&&<Text style={ui.muted}>Loading your saved delivery addresses...</Text>}{addresses.isError&&<Pressable accessibilityRole="button" onPress={()=>void addresses.refetch()}><Text style={ui.muted}>Could not load saved addresses. Tap to retry.</Text></Pressable>}{!addresses.isPending&&!addresses.isError&&!addresses.data?.length&&<><Text style={ui.muted}>Add and save a delivery address before requesting your winner delivery cost.</Text><AddressBook/></>}{quote&&<Text style={ui.muted}>Product: NLE {quote.subtotal} | Delivery: NLE {quote.delivery_fee} | Discount: NLE {quote.delivery_discount} | Total: NLE {quote.total}</Text>}<GradientButton title={quote?'Confirm Unpaid Winner Order':'Get Winner Delivery Cost'} loading={mutation.isPending||addresses.isPending} disabled={addresses.isPending||addresses.isError||!addresses.data?.length} onPress={()=>mutation.mutate()}/>{mutation.error&&<Text accessibilityRole="alert" style={ui.muted}>{mutation.error.message}</Text>}</>}</View>;
 }
 const s = StyleSheet.create({
   root:{flex:1,backgroundColor:'#FFFFFF'},

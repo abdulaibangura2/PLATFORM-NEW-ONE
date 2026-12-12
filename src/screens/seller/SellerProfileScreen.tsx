@@ -1,10 +1,10 @@
+import { SellerNotificationButton } from '../../components/SellerNotificationButton';
 import { decimalMoney } from '../../api/money';
 import {PreferencesPanel,DisputePanel} from '../../components/PlatformPanels';
 import {Alert} from 'react-native';
 import { cloudRequest } from '../../api/cloud';
 import { ProfileAvatar } from '../../components/ProfileAvatar';
 import { useQuery } from '@tanstack/react-query';
-import { getSellerNotifications } from '../../api/seller';
 import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -37,8 +37,7 @@ export function SellerProfileScreen() {
   const profilePhoto = useSellerStore(s => s.registration.profilePhoto);
   const {
     registration,
-    saveSection,
-    readNotices
+    saveSection
   } = useSellerStore();
   const {
     navigate,
@@ -46,11 +45,6 @@ export function SellerProfileScreen() {
   } = useAppStore();
   const [section, setSection] = useState<string | null>(null);
   const commissions=useQuery({queryKey:['seller-commissions',registration.email],enabled:section==='Commissions',queryFn:()=>cloudRequest('/seller/commissions')});
-  const notifications = useQuery({
-    queryKey: ['seller-notifications'],
-    queryFn: ()=>getSellerNotifications(),
-    enabled: section === 'Notifications'
-  });
   const {
     control,
     handleSubmit,
@@ -68,7 +62,7 @@ export function SellerProfileScreen() {
     <View style={s.pageHeader}>
       <Pressable accessibilityRole="button" accessibilityLabel="Back to seller dashboard" onPress={() => navigate('sellerDashboard')} style={s.headerButton}><Ionicons name="arrow-back" size={22} color="#000000" /></Pressable>
       <Text accessibilityRole="header" style={s.pageTitle}>Seller profile</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="Open seller notifications" onPress={() => navigate('sellerNotifications')} style={s.headerButton}><Ionicons name="notifications-outline" size={22} color="#000000" />{notifications.data?.some(n => !readNotices.includes(n.id)) && <View style={s.dot} />}</Pressable>
+      <SellerNotificationButton />
     </View>
     <ScrollView style={s.scroll} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
       <View style={s.identityCard}>

@@ -275,8 +275,9 @@ def calculate(conn, uid, address, lock=False, selection=None, auction=None):
         line_fees.update(allocate(group['delivery_fee'],weights))
     if policy['product_fee_mode']=='add':
         for p in rows:
-            groups[p['seller_id']]['delivery_fee']+=p['delivery_fee']
-            line_fees[str(p['id'])]+=p['delivery_fee']
+            fee=money(p['delivery_fee']*counts[p['id']])
+            groups[p['seller_id']]['delivery_fee']+=fee
+            line_fees[str(p['id'])]+=fee
     eligible=[p for p in rows if zone['discount_eligible'] and (not policy['eligible_categories'] or p['category'] in policy['eligible_categories'])]
     eligible_counts={key:sum(counts[p['id']] for p in eligible if p['seller_id']==key) for key in groups}
     combined=sum(eligible_counts.values())

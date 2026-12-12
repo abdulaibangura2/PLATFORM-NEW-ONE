@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet, Image, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { cloudRequest } from '../api/cloud';
 import { decimalMoney } from '../api/money';
@@ -11,10 +11,11 @@ import { colors } from '../theme';
 import { ReceiptViewer } from '../components/ReceiptViewer';
 
 export function PaymentScreen() {
-  const { navigate, email, checkoutProductId } = useAppStore();
+  const { navigate, email, checkoutProductId, paymentOrderId, setPaymentOrderId } = useAppStore();
   const cache = useQueryClient();
   const session = cache.getQueryData<{ quote: any; selection: string | null; idempotencyKey: string }>(['checkout-payment', email]);
   const quote = session?.selection === checkoutProductId ? session.quote : null;
+  const winnerOrder = useQuery({ queryKey: ['winner-payment-order', paymentOrderId], enabled: !!paymentOrderId, queryFn: () => cloudRequest(`/orders/${paymentOrderId}`), staleTime: 0 });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [order, setOrder] = useState<any>(null);
@@ -27,6 +28,7 @@ export function PaymentScreen() {
   const [receiptOpen, setReceiptOpen] = useState(false);
   const providerName = provider === 'orange' ? 'OrangeMoney' : 'Afrimoney';
   const submitting = useRef(false);
+  useEffect(() => { if (winnerOrder.data) setOrder(winnerOrder.data); }, [winnerOrder.data]);
 
   function requestPayment() {
     const digits = phone.replace(/[\s()-]/g, '');
@@ -59,6 +61,7 @@ export function PaymentScreen() {
       }
       setOrder(result);
       setPaid(true); setPinStep(false);
+      if (paymentOrderId) setPaymentOrderId(null);
       await Promise.allSettled(['cart', 'products', 'orders'].map(key => cache.invalidateQueries({ queryKey: [key] })));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not record the payment. Please retry.');
@@ -69,7 +72,7 @@ export function PaymentScreen() {
   }
 
   return <SafeAreaView style={s.root}>
-    <View style={s.header}><Pressable style={s.backButton} accessibilityRole="button" accessibilityLabel={paid ? "Back to home" : "Back to checkout"} disabled={busy} onPress={() => navigate(paid ? 'home' : 'checkout')}><Ionicons name="arrow-back" size={23} color={paid ? colors.pink : colors.navy} /></Pressable><Text style={s.title}>{paid ? 'Order confirmation' : order ? 'Complete Order' : 'Payment'}</Text></View>
+    <View style={s.header}><Pressable style={s.backButton} accessibilityRole="button" accessibilityLabel={paid ? "Back to home" : paymentOrderId ? 'Back to auction' : "Back to checkout"} disabled={busy} onPress={() => navigate(paid ? 'home' : paymentOrderId ? 'auction' : 'checkout')}><Ionicons name="arrow-back" size={23} color={paid ? colors.pink : colors.navy} /></Pressable><Text style={s.title}>{paid ? 'Order confirmation' : order ? 'Complete Order' : 'Payment'}</Text></View>
     <KeyboardAvoidingView style={s.keyboard} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, paid && s.successContent]}>
       {paid ? <View style={s.success}>
@@ -99,7 +102,7 @@ export function PaymentScreen() {
             <Text style={s.secondarySuccessText}>Continue shopping</Text>
           </Pressable>
         </View>
-      </View> : busy ? <View style={s.processing} accessibilityLiveRegion="polite">
+      </View> : winnerOrder.isPending && paymentOrderId && !order ? <View style={s.processing}><ActivityIndicator size="large" color={colors.pink}/><Text style={s.processingTitle}>Loading your auction order</Text></View> : winnerOrder.isError && paymentOrderId && !order ? <View style={s.mobilePanel}><Text accessibilityRole="alert" style={s.error}>Could not load your auction order. Please return to the auction and try again.</Text><Pressable onPress={()=>void winnerOrder.refetch()} style={s.returnLink}><Text style={s.linkText}>Retry</Text></Pressable></View> : busy ? <View style={s.processing} accessibilityLiveRegion="polite">
         <ActivityIndicator size="large" color={colors.pink} />
         <Text accessibilityRole="header" style={s.processingTitle}>Processing payment</Text>
         <Text style={s.successCopy}>Please wait while we confirm your payment.</Text>

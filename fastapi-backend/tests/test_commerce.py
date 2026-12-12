@@ -215,13 +215,13 @@ def test_seller_fee_quotes_without_area_policy(commerce):
     assert add(client, auth, ids[1], 1).status_code == 200
     q = get_quote(client, auth)
     assert q['subtotal'] == '27.77'
-    assert q['delivery_fee'] == '6.50'  # Two listings, not three units.
+    assert q['delivery_fee'] == '9.75'  # Delivery is charged for all three units.
     assert q['delivery_discount'] == '0.00'
-    assert q['total'] == '34.27'
+    assert q['total'] == '37.52'
     placed = client.post('/orders', headers=auth['pending'], json={
         'quote_id': q['quote_id'], 'idempotency_key': str(uuid4())})
     assert placed.status_code == 201, placed.text
-    assert placed.json()['total'] == '34.27'
+    assert placed.json()['total'] == '37.52'
 
 
 def test_disabled_area_policy_does_not_enable_seller_fallback(commerce):

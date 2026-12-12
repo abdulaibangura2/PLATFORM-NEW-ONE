@@ -1,3 +1,4 @@
+import { BuyerNotificationButton } from '../components/SellerNotificationButton';
 import { ProfileAvatar } from '../components/ProfileAvatar';
 import {AddressBook,PreferencesPanel,BidActivity,Inbox,DisputePanel,SavedItems,ProfileDetails} from '../components/PlatformPanels';
 import { OrderHistory } from '../components/OrderHistory';
@@ -43,7 +44,7 @@ export function ProfileScreen() {
     <View style={s.pageHeader}>
       <Pressable accessibilityRole="button" accessibilityLabel="Back to home" onPress={() => navigate('home')} style={s.headerButton}><Ionicons name="arrow-back" size={22} color="#000000" /></Pressable>
       <Text accessibilityRole="header" style={s.pageTitle}>My profile</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="Open notifications" onPress={() => navigate('notifications')} style={s.headerButton}><Ionicons name="notifications-outline" size={22} color="#000000" /></Pressable>
+      <BuyerNotificationButton />
     </View>
     <ScrollView style={s.scroll} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
       <View style={s.identityCard}>

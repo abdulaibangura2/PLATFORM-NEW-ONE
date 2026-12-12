@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView, Modal, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getNotifications, Notice } from '../api/account';
 import { BottomNav, ui, ProductLoadState } from '../components/Commerce';
 import { GradientButton } from '../components/GradientButton';
@@ -18,15 +18,17 @@ export function NotificationsScreen() {
     openProduct,
     setProfileSection
   } = useAppStore();
+  const cache = useQueryClient();
+  const email = useAppStore(s => s.email);
   const [message, setMessage] = useState(false);
   const [conversation,setConversation]=useState('');
   const [offset,setOffset]=useState(0);
   const query = useQuery({
-    queryKey: ['notifications',offset],
-    queryFn: ()=>getNotifications(offset),staleTime:30_000,refetchInterval:5000
+    queryKey: ['notifications',email,offset],
+    queryFn: ()=>getNotifications(offset),staleTime:0,refetchInterval:2000
   });
   function open(notice: Notice) {
-    cloudRequest(`/me/notifications/${notice.id}/read`,{}).then(()=>{markNoticeRead(notice.id);query.refetch();}).catch(()=>query.refetch());
+    cloudRequest(`/me/notifications/${notice.id}/read`,{}).then(()=>{markNoticeRead(notice.id);void cache.invalidateQueries({queryKey:['notifications']});}).catch(()=>query.refetch());
     if(notice.target?.auction_id)useAppStore.setState({selectedAuctionId:notice.target.auction_id});
     if (notice.action === 'auction') navigate('auction');else if (notice.action === 'product') openProduct('3');else if (notice.action === 'orders') {
       setProfileSection('My Orders');

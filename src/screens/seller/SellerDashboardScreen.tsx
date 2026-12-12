@@ -1,3 +1,4 @@
+import { SellerNotificationButton } from '../../components/SellerNotificationButton';
 import { SellerSalesReport } from '../../components/SellerSalesReport';
 import { AuctionImage } from '../../components/AuctionImage';
 import { CartProductImage } from '../../components/CartProductImage';
@@ -73,7 +74,7 @@ export function SellerDashboardScreen() {
           <View style={s.headerActionsRow}>
             <Text numberOfLines={1} style={s.userName}>{registration.fullName}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel="Open seller orders" onPress={() => navigate('sellerOrders')} style={s.headerAction}><Ionicons name="receipt-outline" size={23} color="#222222" /></Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="Open notifications" onPress={() => navigate('sellerNotifications')} style={s.headerAction}><Ionicons name="notifications-outline" size={23} color="#222222" /></Pressable>
+            <SellerNotificationButton />
           </View>
           <Text numberOfLines={1} style={s.business}>{registration.businessName || 'Seller'}</Text>
         </View>
@@ -106,7 +107,7 @@ export function SellerDashboardScreen() {
       {sellerOrders.isPending && <Text style={s.empty}>Loading order activity...</Text>}
       {sellerOrders.isError && <Pressable accessibilityRole="button" onPress={() => void sellerOrders.refetch()}><Text style={s.empty}>Could not load orders. Tap to retry.</Text></Pressable>}
       {!sellerOrders.isPending && !sellerOrders.isError && recentOrders.length === 0 && <Text style={s.empty}>No orders yet.</Text>}
-      {recentOrders.map((order: any) => {const group = order.sellers?.[0]; const items = group?.items ?? []; const quantity = items.reduce((sum: number, item: any) => sum + Number(item.quantity || 0), 0); const buyer = order.address?.name || 'Customer'; return <Pressable accessibilityRole="button" key={order.id} onPress={() => navigate('sellerOrders')} style={s.orderRow}><View style={s.orderIcon}><Ionicons name="bag-handle-outline" size={22} color="#16824E" /></View><View style={s.productCopy}><Text numberOfLines={1} style={s.productName}>{buyer}</Text><Text numberOfLines={1} style={s.productMeta}>{quantity} {quantity === 1 ? 'item' : 'items'} � ORD-{order.id}</Text></View><Text style={s.orderStatus}>{group?.status || order.status || 'Pending'}</Text></Pressable>;})}
+      {recentOrders.map((order: any) => {const group = order.sellers?.[0]; const items = group?.items ?? []; const quantity = items.reduce((sum: number, item: any) => sum + Number(item.quantity || 0), 0); const buyer = order.address?.name || 'Customer'; return <Pressable accessibilityRole="button" key={order.id} onPress={() => navigate('sellerOrders')} style={s.orderRow}><View style={s.orderIcon}><Ionicons name="bag-handle-outline" size={22} color="#16824E" /></View><View style={s.productCopy}><Text numberOfLines={1} style={s.productName}>{buyer}</Text><Text numberOfLines={1} style={s.productMeta}>{quantity} {quantity === 1 ? 'item' : 'items'} � ORD-{order.id}</Text></View><Text style={s.orderStatus}>{(group?.status || order.status) === 'processing' ? 'Paid' : group?.status || order.status || 'Pending'}</Text></Pressable>;})}
       {liveAuctions.map(auction => <View key={auction.id} style={s.auctionRow}><AuctionImage uri={auction.image} fallbackUri={products.find(p => p.id === auction.productId)?.images[0]} style={s.productImage} /><View style={s.productCopy}><Text style={s.productName}>{products.find(p => p.id === auction.productId)?.name || auction.name || 'Auction'}</Text><Text style={s.productMeta}>{money(auction.startingPrice)} � {sellerAuctionState(auction).status}</Text></View></View>)}
 
     </ScrollView>

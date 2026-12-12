@@ -73,7 +73,7 @@ const orderStatuses = [
   { key: 'pending_payment', label: 'Awaiting payment', color: '#e8a11a' },
   { key: 'pending_confirmation', label: 'Pending confirmation', color: '#d78316' },
   { key: 'confirmed', label: 'Confirmed', color: '#16824e' },
-  { key: 'processing', label: 'Processing', color: '#20a36a' },
+  { key: 'processing', label: 'Paid', color: '#20a36a' },
   { key: 'shipped', label: 'Shipped', color: '#3983df' },
   { key: 'delivered', label: 'Delivered', color: '#8056d8' },
   { key: 'cancelled', label: 'Cancelled', color: '#dc4654' }

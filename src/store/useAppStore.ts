@@ -43,6 +43,8 @@ type AppState = {
   setProfileSection: (section: string | null) => void;
   logout: () => void;
   checkoutProductId: string | null;
+  paymentOrderId: string | null;
+  setPaymentOrderId: (id: string | null) => void;
   startCheckout: (id?: string) => void;
   navigate: (screen: Screen) => void;
   setCategory: (category: string) => void;
@@ -149,6 +151,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   selectedProductId: '1',
   productOrigin: 'home',
   checkoutProductId: null,
+  paymentOrderId: null,
+  setPaymentOrderId: paymentOrderId => set({ paymentOrderId }),
   startCheckout: id => set({
     checkoutProductId: id ?? null,
     screen: guardSellerScreen('checkout', get().sellerStatus, get().email)

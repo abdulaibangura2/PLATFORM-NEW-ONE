@@ -12,9 +12,9 @@ export function cartSellerTotals(items: CartLine[], pending: Record<string, numb
     if (quantity <= 0) continue;
     count += quantity;
     subtotal += cents(item.product.priceExact) * BigInt(quantity);
-    // Seller delivery fees are charged once per listing, matching checkout.
+    // Charge the seller delivery fee for each unit, matching checkout.
     const fee = item.product.deliveryFee;
-    if (fee != null && Number.isFinite(fee) && fee > 0) delivery += cents(fee.toFixed(2));
+    if (fee != null && Number.isFinite(fee) && fee > 0) delivery += cents(fee.toFixed(2)) * BigInt(quantity);
   }
   return { count, subtotal: decimal(subtotal), deliveryFee: decimal(delivery), total: decimal(subtotal + delivery) };
 }

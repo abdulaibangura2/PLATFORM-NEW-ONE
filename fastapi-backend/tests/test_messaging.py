@@ -17,6 +17,11 @@ def test_message_reaches_listing_owner_and_reply_reaches_buyer(isolated):
     body={'body':'Buyer enquiry for the listing owner','submission_key':str(uuid4())}
     sent=client.post(f'/conversations/{cid}/messages',headers=auth['buyer_a'],json=body)
     assert sent.status_code==200,sent.text
+    assert client.get('/me/notifications/unread-count',headers=auth['seller']).json()['count']==1
+    assert client.get('/me/notifications/unread-count',headers=auth['buyer_b']).json()['count']==0
+    # Retrying a send must not create a second unread notification.
+    assert client.post(f'/conversations/{cid}/messages',headers=auth['buyer_a'],json=body).status_code==200
+    assert client.get('/me/notifications/unread-count',headers=auth['seller']).json()['count']==1
     received=client.get('/conversations',headers=auth['seller'])
     assert received.status_code==200,received.text
     row=next(c for c in received.json() if c['id']==cid)
@@ -30,6 +35,11 @@ def test_message_reaches_listing_owner_and_reply_reaches_buyer(isolated):
     assert client.get(f'/conversations/{cid}/messages',headers=auth['seller']).json()[0]['body']==body['body']
     notices=client.get('/me/notifications',headers=auth['seller']).json()
     assert any(n['target'].get('conversation_id')==cid for n in notices)
+    notice=next(n for n in notices if n['target'].get('conversation_id')==cid)
+    assert client.post(f"/me/notifications/{notice['id']}/read",headers=auth['buyer_b']).status_code==404
+    assert client.get('/me/notifications/unread-count',headers=auth['seller']).json()['count']==1
+    assert client.post(f"/me/notifications/{notice['id']}/read",headers=auth['seller']).status_code==200
+    assert client.get('/me/notifications/unread-count',headers=auth['seller']).json()['count']==0
     reply=client.post(f'/conversations/{cid}/messages',headers=auth['seller'],json={'body':'Seller reply saved for buyer','submission_key':str(uuid4())})
     assert reply.status_code==200,reply.text
     buyer=client.get(f'/conversations/{cid}/messages',headers=auth['buyer_a']).json()

@@ -344,6 +344,14 @@ def create_app(settings=None, pool=None, transport=None):
     def notifications(limit:int=Query(100,ge=1,le=100),offset:int=Query(0,ge=0),user=Depends(principal), conn=Depends(connection, scope='function')):
         return notification_rows(conn, user, 'user',limit,offset)
 
+    @app.get('/me/notifications/unread-count', tags=['Profile'])
+    def unread_notifications(user=Depends(principal), conn=Depends(connection, scope='function')):
+        return conn.execute('''SELECT count(*) AS count FROM marketplace.notifications n
+            WHERE n.audience='user' AND n.recipient_id=%s
+            AND NOT EXISTS (SELECT 1 FROM marketplace.notification_reads r
+                WHERE r.notification_id=n.id AND r.user_id=%s)''',
+            (user['user_id'], user['user_id'])).fetchone()
+
     @app.post('/me/notifications/{notification_id}/read', tags=['Profile'])
     def read_notification(notification_id: UUID, user=Depends(principal), conn=Depends(connection, scope='function')):
         result = conn.execute('''SELECT id FROM marketplace.notifications WHERE id=%s AND

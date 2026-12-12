@@ -22,7 +22,7 @@ test('cart plus and minus remain active while saving and enforce stock limit',()
  const calls=[];const state=[];let index=0;const ref={current:null};
  const react={createElement:(type,props,...children)=>({type,props:{...props,children}}),useRef:()=>ref,useState:initial=>{const i=index++;if(state[i]===undefined)state[i]=initial;return [state[i],value=>state[i]=value]}};
  const actions={isPending:true,reset(){},mutateAsync(value){calls.push(value);return new Promise(()=>{})}};
- const mocks={react,'../components/cartSellerTotals':load('src/components/cartSellerTotals.ts'),'../components/CartProductImage':{},'react-native':{StyleSheet:{create:x=>x}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},'../components/cartQuantityQueue':{createCartQuantityQueue},'../components/CartSummary':{},'../components/GradientButton':{},'../theme':{colors:{}},'../components/Commerce':{ui:{},money:x=>x,useCart:()=>({items:[item],count:item.quantity})},'../api/commerce':{useCartActions:()=>actions},'../store/useAppStore':{useAppStore:()=>({})}};
+ const mocks={react,'../components/cartSellerTotals':load('src/components/cartSellerTotals.ts'),'../components/CartProductImage':{},'react-native':{StyleSheet:{create:x=>x},Platform:{OS:'web'}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},'../components/cartQuantityQueue':{createCartQuantityQueue},'../components/CartSummary':{},'../components/GradientButton':{},'../theme':{colors:{}},'../components/Commerce':{ui:{},money:x=>x,useCart:()=>({items:[item],count:item.quantity})},'../api/commerce':{useCartActions:()=>actions},'../store/useAppStore':{useAppStore:()=>({})}};
  const {CartScreen}=load('src/screens/CartScreen.tsx',mocks);
  function press(label){index=0;function find(node){if(!node)return;if(Array.isArray(node)){for(const child of node){const match=find(child);if(match)return match}}else if(node.props){if(node.props.accessibilityLabel===label)return node;return find(node.props.children)}}const button=find(CartScreen());assert.ok(!button.props.disabled);button.props.onPress();}
  press('Increase Shoes quantity');assert.equal(state[1].shoe,5);assert.equal(calls[0].quantity,5);
@@ -73,11 +73,11 @@ test('product details preview comes from matching cached product and respects cu
  assert.equal(findProductPreview(cache,'buyer-b','shoe',[shoe]),shoe);
  assert.equal(findProductPreview(cache,'buyer-b','missing',[shoe]),undefined);
 });
-test('cart totals include seller fees once per listing and track quantity edits',()=>{
+test('cart totals multiply seller fees by quantity and track quantity edits',()=>{
  const {cartSellerTotals}=load('src/components/cartSellerTotals.ts');
  const items=[{productId:'shoe',quantity:2,product:{priceExact:'90.00',deliveryFee:10.25}},{productId:'phone',quantity:1,product:{priceExact:'100.10',deliveryFee:5.50}}];
- assert.deepEqual(cartSellerTotals(items),{count:3,subtotal:'280.10',deliveryFee:'15.75',total:'295.85'});
- assert.deepEqual(cartSellerTotals(items,{shoe:3,phone:0}),{count:3,subtotal:'270.00',deliveryFee:'10.25',total:'280.25'});
+ assert.deepEqual(cartSellerTotals(items),{count:3,subtotal:'280.10',deliveryFee:'26.00',total:'306.10'});
+ assert.deepEqual(cartSellerTotals(items,{shoe:3,phone:0}),{count:3,subtotal:'270.00',deliveryFee:'30.75',total:'300.75'});
  assert.deepEqual(cartSellerTotals([]),{count:0,subtotal:'0.00',deliveryFee:'0.00',total:'0.00'});
  assert.equal(cartSellerTotals([{productId:'free',quantity:3,product:{priceExact:'0.10',deliveryFee:0}}]).total,'0.30');
 });
@@ -97,7 +97,7 @@ test('delete counts down 5 to 1 immediately before removal, supports rapid taps,
  const state=[];let index=0;const ref={current:null};const calls=[];const finish=[];
  const react={createElement:(type,props,...children)=>({type,props:{...props,children}}),useRef:()=>ref,useState:initial=>{const i=index++;if(state[i]===undefined)state[i]=initial;return [state[i],value=>state[i]=value]}};
  const actions={isPending:true,reset(){},mutateAsync(value){calls.push(value);return new Promise((resolve,reject)=>finish.push({resolve,reject}))}};
- const {CartScreen}=load('src/screens/CartScreen.tsx',{react,'../components/cartSellerTotals':load('src/components/cartSellerTotals.ts'),'../components/CartProductImage':{},'react-native':{StyleSheet:{create:x=>x}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},'../components/cartQuantityQueue':{createCartQuantityQueue},'../components/CartSummary':{CartSummary:'Summary'},'../components/GradientButton':{},'../theme':{colors:{}},'../components/Commerce':{Header:'Header',ui:{},money:x=>x,useCart:()=>({items,isPending:false,isError:false})},'../api/commerce':{useCartActions:()=>actions},'../store/useAppStore':{useAppStore:()=>({})}});
+ const {CartScreen}=load('src/screens/CartScreen.tsx',{react,'../components/cartSellerTotals':load('src/components/cartSellerTotals.ts'),'../components/CartProductImage':{},'react-native':{StyleSheet:{create:x=>x},Platform:{OS:'web'}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},'../components/cartQuantityQueue':{createCartQuantityQueue},'../components/CartSummary':{CartSummary:'Summary'},'../components/GradientButton':{},'../theme':{colors:{}},'../components/Commerce':{Header:'Header',ui:{},money:x=>x,useCart:()=>({items,isPending:false,isError:false})},'../api/commerce':{useCartActions:()=>actions},'../store/useAppStore':{useAppStore:()=>({})}});
  function render(){index=0;return CartScreen()}
  function find(node,predicate){if(!node)return;if(Array.isArray(node)){for(const child of node){const match=find(child,predicate);if(match)return match}}else if(node.props){if(predicate(node))return node;return find(node.props.children,predicate)}}
  function press(label){const button=find(render(),n=>n.props.accessibilityLabel===label);assert.ok(button);assert.ok(!button.props.disabled);button.props.onPress()}
@@ -109,7 +109,7 @@ test('delete counts down 5 to 1 immediately before removal, supports rapid taps,
   assert.ok(find(render(),n=>n.props.accessibilityLabel==='Remove one Shoes'));
   assert.ok(find(render(),n=>n.props.children.length===1 && n.props.children[0]===quantity));
   assert.equal(find(render(),n=>n.type==='Header').props.title,`My Cart (${quantity+1})`);
-  assert.equal(find(render(),n=>n.type==='Summary').props.pricing.total,`${quantity*10+27}.00`);
+  assert.equal(find(render(),n=>n.type==='Summary').props.pricing.total,`${quantity*13+24}.00`);
  }
  press('Remove one Shoes');
  assert.equal(find(render(),n=>n.props.accessibilityLabel==='Remove one Shoes'),undefined);
@@ -136,13 +136,13 @@ test('checkout displays saved delivery fees before a quote and confirmed fees af
  const {CheckoutScreen}=load('src/screens/CheckoutScreen.tsx',{
   react,'../components/cartSellerTotals':load('src/components/cartSellerTotals.ts'),'../components/CartSummary':{CartSummary:'Summary'},
   '@tanstack/react-query':{useQuery:()=>({}),useQueryClient:()=>({getQueryData:()=>undefined})},'../api/cloud':{},'../api/commerce':{submissionKey:()=> 'key'},
-  'react-native':{StyleSheet:{create:x=>x}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},
+  'react-native':{StyleSheet:{create:x=>x},Platform:{OS:'web'}},'react-native-safe-area-context':{},'@expo/vector-icons/Ionicons':{},
   'react-hook-form':{useForm:()=>({handleSubmit:fn=>fn,getValues:()=>({})})},'expo-linear-gradient':{},'../components/Commerce':{ui:{},useCart:checkout=>{assert.equal(checkout,true);return {items,deliveryFee:0,total:'145.80',subtotal:'145.80',count:3}}},
   '../components/GradientButton':{},'../store/useAppStore':{useAppStore:selector=>selector?selector(store):store},'../theme':{colors:{}}
  });
  function find(node){if(!node)return;if(Array.isArray(node)){for(const child of node){const match=find(child);if(match)return match}}else if(node.props){if(node.type==='Summary')return node;return find(node.props.children)}}
  function summary(){stateIndex=0;return find(CheckoutScreen()).props}
- assert.deepEqual(summary().pricing,{count:3,subtotal:'145.80',deliveryFee:'15.75',total:'161.55'});
+ assert.deepEqual(summary().pricing,{count:3,subtotal:'145.80',deliveryFee:'26.00',total:'171.80'});
  assert.equal(summary().sellerFees,true);
  quote={item_count:3,subtotal:'145.80',delivery_fee:'18.00',delivery_discount:'2.00',total:'161.80'};
  assert.deepEqual(summary().pricing,{count:3,subtotal:'145.80',deliveryFee:'18.00',deliveryDiscount:'2.00',total:'161.80',quoted:true});

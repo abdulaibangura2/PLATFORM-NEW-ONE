@@ -33,10 +33,6 @@ import { SellerProfileScreen } from './src/screens/seller/SellerProfileScreen';
 import { SellerRegistrationScreen } from './src/screens/seller/SellerRegistrationScreen';
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
-  useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
   const email=useAppStore(s=>s.email);
   const accountError=useAppStore(s=>s.accountError);
   useEffect(()=>{client.getMutationCache().clear();client.removeQueries({predicate:query=>query.queryKey[0]!=='products'});if(email&&apiUrl)void loadAccountState().catch(e=>{if(useAppStore.getState().email===email)useAppStore.setState({accountError:e.message});});},[email]);
@@ -144,7 +140,7 @@ export default function App() {
   if ((screen.startsWith('seller') && screen !== 'sellerPending' && screen !== 'seller') || screen === 'addProduct' || screen === 'createAuction') {
     if (sellerStatus !== 'approved') content = <SellerPendingScreen />;
   }
-  return <QueryClientProvider client={client}><SafeAreaProvider><View style={s.canvas}><View style={s.phone}><StatusBar barStyle={showSplash || screen === 'auth' ? 'light-content' : 'dark-content'} hidden={false} />{showSplash ? <SplashScreen /> : <>{accountError&&<Pressable accessibilityRole='button' onPress={()=>useAppStore.setState({accountError:''})} style={{padding:12,backgroundColor:'#ffeded'}}><Text accessibilityRole='alert'>{accountError} (tap to dismiss)</Text></Pressable>}{content}</>}</View></View>{!showSplash && <EmailOtpModal />}</SafeAreaProvider></QueryClientProvider>;
+  return <QueryClientProvider client={client}><SafeAreaProvider><View style={s.canvas}><View style={s.phone}><StatusBar barStyle={showSplash || screen === 'auth' ? 'light-content' : 'dark-content'} hidden={false} />{showSplash ? <SplashScreen onContinue={() => setShowSplash(false)} /> : <>{accountError&&<Pressable accessibilityRole='button' onPress={()=>useAppStore.setState({accountError:''})} style={{padding:12,backgroundColor:'#ffeded'}}><Text accessibilityRole='alert'>{accountError} (tap to dismiss)</Text></Pressable>}{content}</>}</View></View>{!showSplash && <EmailOtpModal />}</SafeAreaProvider></QueryClientProvider>;
 }
 const s = StyleSheet.create({
   canvas: {
