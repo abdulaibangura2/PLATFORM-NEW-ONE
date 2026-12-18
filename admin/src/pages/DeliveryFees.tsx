@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Banknote, CalendarClock, MapPin, RotateCcw } from 'lucide-react';
+import { Banknote, CalendarClock, MapPin } from 'lucide-react';
 import { api } from '../api';
 import { MetricValue } from '../components/MetricValue';
 import { AdminNotifications } from '../components/AdminNotifications';
@@ -40,8 +40,7 @@ export function DeliveryFees() {
   const metrics = [
     { label: 'Active delivery zones', value: policy.isPending ? '—' : policy.isError ? 'Unavailable' : activeZoneCount?.toLocaleString('en-US') ?? '0', note: policy.isError ? 'Could not load delivery configuration' : policy.data?.active ? 'Configured zones' : zones.length ? 'Configured delivery zones are inactive' : 'No area zones configured; seller fees apply', icon: MapPin, tone: 'green', key: 'zones' },
     { label: 'Delivery fees collected', value: ordersQuery.isError ? '0' : ordersQuery.data ? money(collected) : '0', note: 'Delivery fees on recorded paid orders', icon: Banknote, tone: 'green', key: 'paid' },
-    { label: 'Pending delivery fees', value: ordersQuery.isError ? '0' : ordersQuery.data ? money(pending) : '0', note: 'Delivery fees on uncancelled unpaid orders', icon: CalendarClock, tone: 'amber', key: 'pending' },
-    { label: 'Refunded delivery fees', value: '0', note: 'Refunds are not tracked by this system', icon: RotateCcw, tone: 'red', key: 'refunded' }
+    { label: 'Pending delivery fees', value: ordersQuery.isError ? '0' : ordersQuery.data ? money(pending) : '0', note: 'Delivery fees on uncancelled unpaid orders', icon: CalendarClock, tone: 'amber', key: 'pending' }
   ];
   return <div className="delivery-fees-page">
     <header className="orders-topbar"><div className="orders-topbar-title"><span>Delivery Fees</span></div><div className="dashboard-topbar-actions"><AdminNotifications /></div></header>

@@ -337,7 +337,13 @@ def create_app(settings=None, pool=None, transport=None):
             ORDER BY n.created_at DESC,n.id LIMIT %s OFFSET %s''', (user['user_id'], audience, user['user_id'],limit,offset)).fetchall()
 
     @app.get('/admin/notifications', tags=['Admin'])
-    def admin_notifications(limit:int=Query(100,ge=1,le=100),offset:int=Query(0,ge=0),user=Depends(admin), conn=Depends(connection, scope='function')):
+    def admin_notifications(limit:int=Query(100,ge=1,le=100),offset:int=Query(0,ge=0),unread_only:bool=False,user=Depends(admin), conn=Depends(connection, scope='function')):
+        if unread_only:
+            return conn.execute('''SELECT n.*,NULL::timestamptz AS read_at FROM marketplace.notifications n
+                WHERE n.audience='admin' AND (n.recipient_id IS NULL OR n.recipient_id=%s)
+                AND NOT EXISTS (SELECT 1 FROM marketplace.notification_reads r
+                    WHERE r.notification_id=n.id AND r.user_id=%s)
+                ORDER BY n.created_at DESC,n.id LIMIT %s OFFSET %s''', (user['user_id'],user['user_id'],limit,offset)).fetchall()
         return notification_rows(conn, user, 'admin',limit,offset)
 
     @app.get('/me/notifications', tags=['Profile'])
