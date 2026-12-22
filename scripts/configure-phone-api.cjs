@@ -6,9 +6,12 @@ const candidates = Object.entries(os.networkInterfaces())
   .filter(([name]) => !/loopback|vethernet|virtual|vmware|wsl|docker/i.test(name))
   .flatMap(([, addresses]) => (addresses || []).filter(address => address.family === 'IPv4' && !address.internal).map(address => address.address));
 const addresses = [...new Set(candidates)];
-const host = process.argv[2] || (addresses.length === 1 ? addresses[0] : undefined);
+// Prefer the physical Wi-Fi/LAN address automatically. Windows often exposes
+// a second 192.168.137.1 hotspot adapter that phones cannot use for Expo LAN.
+const preferred = addresses.filter(address => !/^192\.168\.137\./.test(address) && !/^169\.254\./.test(address));
+const host = process.argv[2] || preferred[0] || addresses[0];
 if (!host || net.isIP(host) !== 4 || !addresses.includes(host)) {
-  console.error('Choose the active LAN IPv4 address from ipconfig, then run: npm.cmd run api:phone -- YOUR_LAN_IP');
+  console.error('No active LAN IPv4 address was found. Connect this computer and phone to the same Wi-Fi network, then retry npm.cmd run phone.');
   process.exit(1);
 }
 const filename = path.join(__dirname, '..', '.env');

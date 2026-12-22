@@ -3,8 +3,8 @@
 All cart writes/order placements serialize on the buyer profile. Product locks
 are taken in UUID order. An idempotency key is scoped to its buyer; a quote can
 fund only one order. Cancellation locks the order, marks each restored line,
-and returns stock in the same transaction. New orders support a demo payment
-record only; no external payment provider is connected.
+and returns stock in the same transaction. Monime checkout and settlement are
+managed by payments.py.
 """
 import hashlib
 import json
@@ -199,7 +199,25 @@ def delivery_areas(user=Depends(principal), conn=Depends(connection, scope='func
 
 @router.get('/admin/delivery-policy')
 def get_policy(user=Depends(admin), conn=Depends(connection, scope='function')):
-    return conn.execute('SELECT * FROM marketplace.delivery_policy WHERE id=true').fetchone()
+    row = conn.execute('SELECT * FROM marketplace.delivery_policy WHERE id=true').fetchone()
+    if row:
+        return row
+    # Legacy seller-fee deployments have no delivery_policy row. Expose the
+    # distinct areas already present in orders so admin cards and configuration
+    # screens reflect the real delivery areas instead of showing zero.
+    areas = [r['area'] for r in conn.execute("""
+        SELECT DISTINCT NULLIF(btrim(address->>'area'),'') AS area
+        FROM marketplace.orders
+        WHERE NULLIF(btrim(address->>'area'),'') IS NOT NULL
+        ORDER BY area
+    """).fetchall()]
+    return {'active': bool(areas), 'revision': 'seller-fees-v1', 'charge_basis': 'listing',
+            'product_fee_mode': 'add', 'discount_percent': Decimal('0'),
+            'discount_min_quantity': 2, 'combine_sellers': False,
+            'eligible_categories': [], 'zones': [
+                {'name': area, 'areas': [area], 'fee': '0.00', 'discount_eligible': False}
+                for area in areas
+            ], 'source': 'seller_fees'}
 
 
 @router.post('/admin/delivery-policy')
@@ -328,6 +346,8 @@ def order_view(conn, order, role, seller_id=None):
     result={k:order[k] for k in ('id','status','payment_status','address','created_at','cancelled_at')}
     result['paid_at']=order.get('paid_at')
     result['payment_details']=order.get('payment_details') or {}
+    if role!='seller' and result['payment_details'].get('mode')=='monime':
+        result['charge_total']=result['payment_details']['total']
     if role!='seller':
         result.update({k:str(order[k]) for k in ('subtotal','delivery_fee','delivery_discount','total')})
     if role=='admin':
@@ -343,7 +363,10 @@ def order_view(conn, order, role, seller_id=None):
         visible.update({k:str(group[k]) for k in ('subtotal','delivery_fee','delivery_discount')})
         if role in ('seller','admin'):
             visible.update({k:str(group[k]) for k in ('commission','seller_earnings')})
-            visible['commission_percent']='5.00'
+            payout=conn.execute('SELECT status,amount,failure_code FROM marketplace.monime_payouts WHERE order_id=%s AND seller_id=%s ORDER BY created_at DESC LIMIT 1',(order['id'],group['seller_id'])).fetchone()
+            visible['payout']=dict(payout) if payout else None
+            visible['buyer_funded_fees']=group.get('buyer_funded_fees',False)
+            visible['commission_percent']=order.get('payment_details',{}).get('platform_fee_percent','5.00')
             visible['pending_commission']=str(group['commission'] if group['status']!='cancelled' else ZERO)
             visible['pending_earnings']=str(group['seller_earnings'] if group['status']!='cancelled' else ZERO)
         items=conn.execute('SELECT * FROM marketplace.order_items WHERE order_id=%s AND seller_id=%s ORDER BY product_id',(order['id'],group['seller_id'])).fetchall()
@@ -405,24 +428,7 @@ class SimulationPayment(Input):
 
 @router.post('/orders/{order_id}/simulate-payment')
 def simulate_payment(order_id:UUID,values:SimulationPayment,user=Depends(principal),conn=Depends(connection,scope='function')):
-    order=find_order(conn,order_id,user,'customer',True)
-    if order['payment_status']=='paid':
-        return order_view(conn,order,'customer')
-    if order['status']!='pending_payment' or order['payment_status']!='unpaid':
-        raise HTTPException(409,'This order is not available for payment.')
-    payable=conn.execute("SELECT COALESCE(sum(subtotal+delivery_fee-delivery_discount),0) AS total FROM marketplace.order_sellers WHERE order_id=%s AND status!='cancelled'",(order_id,)).fetchone()['total']
-    if money(payable)<=ZERO:
-        raise HTTPException(409,'Order total is not payable.')
-    details={'mode':'simulation','provider':values.provider,'phone_last4':values.phone[-4:] if values.phone else None}
-    order=conn.execute("""UPDATE marketplace.orders SET payment_details=%s,payment_status='paid',status='processing',paid_at=COALESCE(paid_at,now()),updated_at=now()
-        WHERE id=%s AND customer_id=%s AND payment_status='unpaid' RETURNING *""",(Jsonb(details),order_id,user['user_id'])).fetchone()
-    if not order:
-        raise HTTPException(409,'Order payment state changed. Refresh your orders.')
-    conn.execute("UPDATE marketplace.order_sellers SET status='processing' WHERE order_id=%s AND status='pending_payment'",(order_id,))
-    event(conn,user['user_id'],'order_demo_payment_recorded',order_id,user['user_id'],{'order_id':str(order_id),'payment_mode':'simulation'})
-    for group in conn.execute("SELECT seller_id FROM marketplace.order_sellers WHERE order_id=%s AND status!='cancelled'",(order_id,)).fetchall():
-        event(conn,user['user_id'],'new_demo_paid_order',order_id,group['seller_id'],{'order_id':str(order_id),'payment_mode':'simulation'})
-    return order_view(conn,order,'customer')
+    raise HTTPException(410, 'Demo payments have been removed. Use Monime checkout.')
 
 
 def order_list(conn, user, role, limit, offset):
@@ -449,7 +455,7 @@ def seller_commissions(user=Depends(seller),conn=Depends(connection,scope='funct
         FROM marketplace.order_sellers os JOIN marketplace.orders o ON o.id=os.order_id
         WHERE os.seller_id=%s AND os.status!='cancelled' AND o.payment_status='paid'""",(user['user_id'],)).fetchone()
     return {'commission_percent':'5.00','commission_earned':str(money(row['commission'])),
-            'seller_earnings':str(money(row['earnings'])),'payment_mode':'simulation'}
+            'seller_earnings':str(money(row['earnings'])),'payment_mode':'monime'}
 
 
 @router.get('/admin/orders')
@@ -486,6 +492,8 @@ def delete_admin_order(order_id:UUID,user=Depends(admin),conn=Depends(connection
     order=find_order(conn,order_id,user,'admin',True)
     if order['payment_status']!='unpaid':
         raise HTTPException(409,'Only unpaid orders can be deleted.')
+    if conn.execute('SELECT 1 FROM marketplace.monime_checkouts WHERE order_id=%s',(order_id,)).fetchone():
+        raise HTTPException(409,'Payment records must be retained for reconciliation.')
     # Preserve financial, dispute, auction and customer support history.
     linked=conn.execute('''SELECT
         EXISTS(SELECT 1 FROM marketplace.disputes WHERE order_id=%s) AS dispute,
@@ -509,6 +517,8 @@ def cancel(conn,order_id,user,role):
     order=find_order(conn,order_id,user,role,True)
     if order['payment_status']!='unpaid':
         raise HTTPException(409,'Paid order cancellation requires payment/refund verification.')
+    if conn.execute("SELECT 1 FROM marketplace.monime_checkouts WHERE order_id=%s AND status NOT IN ('expired','cancelled')",(order_id,)).fetchone():
+        raise HTTPException(409,'A payment is open or awaiting verification. Close the Monime checkout and refresh payment status before cancelling.')
     seller_id=user['user_id'] if role=='seller' else None
     params=(order_id,seller_id) if seller_id else (order_id,)
     suffix=' AND seller_id=%s' if seller_id else ''

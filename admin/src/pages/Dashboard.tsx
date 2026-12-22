@@ -109,11 +109,9 @@ function DashboardOverview({ stats, statsPending, overviewError, navigate, growt
   const rows: { label: string; value?: string; note: string; icon: LucideIcon; tone: 'green' | 'amber' | 'blue' | 'purple' | 'red'; target?: Section }[] = [
     { label: 'Registered accounts', value: valueFromStats('Total Users'), note: 'All system accounts', icon: Users, tone: 'green', target: 'Users' },
     { label: 'Pending Sellers', value: valueFromStats('Pending Sellers'), note: 'Awaiting review', icon: UserCheck, tone: 'amber', target: 'Sellers' },
-    { label: 'Active auctions', value: auctions.data ? String(auctions.data.filter(auction => auction.can_bid).length) : undefined, note: 'Currently accepting bids', icon: Gavel, tone: 'green', target: 'Auctions' },
     { label: 'Paid orders', value: orderCount('paid_orders', order => order.payment_status === 'paid'), note: 'Recorded as paid', icon: ClipboardList, tone: 'blue', target: 'Orders' },
     { label: 'Pending commission', value: report.data ? money(report.data.pending_commission) : undefined, note: 'From unpaid order records', icon: Percent, tone: 'purple', target: 'Payments' },
     { label: 'Open disputes', value: openDisputeCount === undefined ? undefined : Number(openDisputeCount).toLocaleString('en-US'), note: 'Open or awaiting a response', icon: ShieldAlert, tone: 'red', target: 'Orders' },
-    { label: 'Shipped orders', value: (() => { const count = orderCount('shipped_orders', order => order.status === 'shipped'); return count === undefined ? undefined : Number(count).toLocaleString('en-US'); })(), note: 'Orders currently marked shipped', icon: Truck, tone: 'blue', target: 'Orders' }
   ];
   const orderMetric = (_label: string) => false;
   const isUnavailable = (label: string, value?: string) => orderMetric(label) ? orders.isError && !orders.data : label === 'Registered accounts' || label === 'Pending seller approvals'
@@ -124,7 +122,7 @@ function DashboardOverview({ stats, statsPending, overviewError, navigate, growt
         ? value === undefined && disputes.isError && report.isError
       : label === 'Active auctions' ? auctions.isError
       : report.isError;
-  const latestOrders = orderRows.slice().sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 5);
+  const latestOrders = orderRows.filter(order => order.status !== 'pending_payment' && order.payment_status !== 'unpaid').slice().sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 5);
   const latestApplications = applications.data ?? [];
   return <>
     <section className="metrics dashboard-overview-metrics" aria-label="Marketplace summary">{rows.map(({ label, value, note, icon: Icon, tone, target }) => {

@@ -18,7 +18,7 @@ export function PlatformSettings() {
 
 export function FinancialReport() {
  const q=useQuery({queryKey:['financial-report'],queryFn:()=>api('/admin/reports'),refetchInterval:15000});
- return <section className="panel settings-panel"><h2>Sales and commission</h2><State q={q}/>{q.data&&<dl className="details-list">{Object.entries(q.data).map(([k,v])=><div key={k}><dt>{k.replaceAll('_',' ')}</dt><dd>{String(v)}</dd></div>)}</dl>}<p>Payments are simulated for demonstration. No real funds are collected or transferred.</p></section>;
+ return <section className="panel settings-panel"><h2>Sales and commission</h2><State q={q}/>{q.data&&<dl className="details-list">{Object.entries(q.data).map(([k,v])=><div key={k}><dt>{k.replaceAll('_',' ')}</dt><dd>{String(v)}</dd></div>)}</dl>}<p>Monime collects buyer payments, keeps the platform fee, and reports each seller wallet payout separately.</p></section>;
 }
 
 export { AuctionControls } from './AuctionControls';

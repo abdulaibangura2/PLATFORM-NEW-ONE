@@ -72,7 +72,6 @@ export function MyProductsScreen() {
       <GradientButton square title="Save Changes" loading={busy} onPress={handleSubmit(async values => { setBusy(true); setError(''); try { await editStoredProduct(product, { price: values.price, stock: Number(values.stock) }); await refresh(); setSuccess('Product changes saved.'); setEditing(null); } catch (e) { setError(e instanceof Error ? e.message : 'Could not save product.'); } finally { setBusy(false); } })} />
       {product.status !== 'archived' && <><Pressable disabled={busy} style={s.auctionLink} onPress={() => { useProductEditor.setState({ product }); setEditing(null); navigate('addProduct'); }}><Text style={s.modalLink}>Edit all product details</Text></Pressable>
         <Pressable disabled={busy} style={s.auctionLink} onPress={async () => { setBusy(true); setError(''); try { await cloudRequest(`/seller/products/${product.id}/archive`, {}); await refresh(); setSuccess('Product archived.'); setEditing(null); } catch (e) { setError(e instanceof Error ? e.message : 'Could not archive.'); } finally { setBusy(false); } }}><Text style={s.modalLink}>Archive Listing</Text></Pressable></>}
-      {product.status === 'published' && product.stock > 0 && <GradientButton title="Create Auction" onPress={() => { useSellerStore.getState().setAuctionDraft(newAuctionDraft(product.id)); setEditing(null); navigate('createAuction'); }} />}
     </>}</SellerSheet>
   </SafeAreaView>;
 }

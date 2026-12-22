@@ -8,6 +8,7 @@ import './pages/Sellers.css';
 import './pages/Buyers.css';
 import './admin-typography.css';
 import './admin-login.css';
+import './pages/BuyerManagement.css';
 const client = new QueryClient({
   defaultOptions: {
     queries: {

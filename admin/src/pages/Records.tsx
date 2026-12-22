@@ -8,6 +8,7 @@ import { getRecords, getOverview, money, type Section, type RecordItem } from '.
 import { Modal } from '../components/Modal';
 import { AdminNotifications } from '../components/AdminNotifications';
 import { useAdminStore } from '../store/useAdminStore';
+import { Wallet } from './Wallet';
 
 function statusClass(status: string) {
   return ['Active', 'Live', 'Delivered', 'Received'].includes(status) ? 'positive' : ['Pending', 'Low stock'].includes(status) ? 'warning' : status === 'Ended' ? 'neutral' : 'info';
@@ -19,6 +20,7 @@ function exportCsv(section: string, rows: RecordItem[]) {
   const anchor = document.createElement('a'); anchor.href = url; anchor.download = `${section.toLowerCase()}-records.csv`; document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export function Records({ section }: { section: Section }) {
+  if (section === 'Wallet') return <Wallet />;
   const [offset,setOffset]=useState(0);
   const recordsPanel = useRef<HTMLElement>(null);
   const isUsers = section === 'Users';

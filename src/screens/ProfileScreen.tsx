@@ -13,7 +13,6 @@ const groups = [
   { title: 'Shopping & activity', items: [
     { label: 'My Orders', icon: 'bag-handle-outline', detail: 'Track purchases and deliveries' },
     { label: 'Saved Items', icon: 'heart-outline', detail: 'Your favourite finds, in one place' },
-    { label: 'My Bids', icon: 'hammer-outline', detail: 'Follow your auction activity' },
     { label: 'Messages', icon: 'chatbubble-ellipses-outline', detail: 'Conversations with sellers' }
   ] },
   { title: 'Account & preferences', items: [
@@ -78,10 +77,9 @@ export function ProfileScreen() {
           }}>
     {section==='Messages'&&<Inbox/>}{section==='Disputes'&&<DisputePanel/>}{section === 'My Orders' && <OrderHistory />}
     {section === 'Saved Items' && <SavedItems/>}
-    {section === 'My Bids' && <BidActivity/>}
     {section === 'Addresses' && <AddressBook/>}
     {section === 'Payment Methods' && <PreferencesPanel/>}
-    {section === 'Help & Support' && <><Text style={s.sectionTitle}>How do I bid?</Text><Text style={s.help}>Open Live Auction, tap Place Bid, and enter at least the minimum amount.</Text><Text style={s.sectionTitle}>Can I pay in this preview?</Text><Text style={s.help}>Payments are deferred. No money is collected or marked as paid.</Text><Text style={s.sectionTitle}>Where are my saved items?</Text><Text style={s.help}>Tap the heart on Product Details, then open Saved Items in your profile.</Text></>}
+    {section === 'Help & Support' && <><Text style={s.sectionTitle}>How do I bid?</Text><Text style={s.help}>Open Live Auction, tap Place Bid, and enter at least the minimum amount.</Text><Text style={s.sectionTitle}>How do I pay?</Text><Text style={s.help}>Open your order, review the fee breakdown, and complete payment on Monime. Return to the app to verify the payment status.</Text><Text style={s.sectionTitle}>Where are my saved items?</Text><Text style={s.help}>Tap the heart on Product Details, then open Saved Items in your profile.</Text></>}
     {section === 'Settings' && <><ProfileDetails/><PreferencesPanel/></>}
     </ScrollView></View></KeyboardAvoidingView></Modal></SafeAreaView>;
 }

@@ -25,7 +25,8 @@ function LegacyOrderHistory({role='customer'}:{role?:'customer'|'seller'}) {
  const prefix=role==='seller'?'/seller/orders':'/orders';
  const detail=useQuery({queryKey:['order-detail',role,selected],enabled:!!selected,queryFn:()=>cloudRequest(`${prefix}/${selected}`),staleTime:15_000});
  const rows=query.data?.pages.flatMap(p=>p.items) ?? [];
- const filtered=rows.filter((o:any)=>{const status=o.sellers?.[0]?.status||o.status;return (filter==='All'||(filter==='Unpaid'?o.payment_status!=='paid'&&status!=='cancelled':filter==='Paid'?o.payment_status==='paid'&&status!=='cancelled':status==='cancelled'))&&`${o.id} ${o.address?.name||''} ${(o.sellers||[]).flatMap((g:any)=>g.items.map((i:any)=>i.product.name)).join(' ')}`.toLowerCase().includes(search.trim().toLowerCase());});
+ const visibleRows=role==='seller'?rows.filter((o:any)=>(o.sellers?.[0]?.status||o.status)!=='pending_payment'):rows;
+ const filtered=visibleRows.filter((o:any)=>{const status=o.sellers?.[0]?.status||o.status;return (filter==='All'||(filter==='Unpaid'?o.payment_status!=='paid'&&status!=='cancelled':filter==='Paid'?o.payment_status==='paid'&&status!=='cancelled':status==='cancelled'))&&`${o.id} ${o.address?.name||''} ${(o.sellers||[]).flatMap((g:any)=>g.items.map((i:any)=>i.product.name)).join(' ')}`.toLowerCase().includes(search.trim().toLowerCase());});
  async function cancel() {
   setBusy(true);setError('');setSuccess('');
   try {
@@ -44,7 +45,7 @@ function LegacyOrderHistory({role='customer'}:{role?:'customer'|'seller'}) {
   <Text style={s.caption}>Search and filters apply to loaded orders.</Text>
   {query.isPending && <Text style={ui.empty}>Loading orders...</Text>}
   {query.isError && <Pressable onPress={()=>query.refetch()}><Text style={ui.empty}>Could not load orders. Tap to retry.</Text></Pressable>}
-  {!query.isPending && !query.isError && !rows.length && <Text style={ui.empty}>No orders yet.</Text>}
+  {!query.isPending && !query.isError && !visibleRows.length && <Text style={ui.empty}>No orders yet.</Text>}
   {filtered.map((o:any)=>{const group=o.sellers?.[0],status=group?.status||o.status,items=group?.items||[];return <Pressable accessibilityRole="button" accessibilityLabel={`View order ${o.id}`} key={o.id} onPress={()=>{setSelected(o.id);setError('');setSuccess('');}} style={s.card}><View style={s.toolbar}><View style={s.orderIcon}><Ionicons name="bag-handle-outline" size={22} color="#247448"/></View><View style={{flex:1}}><Text style={s.heading}>{o.address?.name||'Customer'}</Text><Text numberOfLines={1} style={s.caption}>Order #{o.id}</Text></View><Ionicons name="chevron-forward" size={18} color="#718177"/></View><Text style={s.products} numberOfLines={2}>{items.map((i:any)=>`${i.product.name} ? ${i.quantity}`).join(', ')}</Text><View style={s.toolbar}><Text style={[s.badge,status==='cancelled'&&s.cancelled]}>{(String(status) === 'processing' ? 'Paid' : String(status).replace(/_/g,' '))}</Text><Text style={s.amount}>SLE {decimalMoney(group?.subtotal??'0')}</Text></View><View style={s.cardFooter}><Ionicons name={o.payment_status==='paid'?'checkmark-circle-outline':'time-outline'} size={16} color={o.payment_status==='paid'?'#247448':'#93651B'}/><Text style={s.caption}>{o.payment_status==='paid'?'Payment recorded':`Payment: ${String(o.payment_status).replace(/_/g,' ')}`}</Text><Text style={[s.caption,{marginLeft:'auto'}]}>Product subtotal</Text></View></Pressable>})}
   {!query.isPending&&!query.isError&&rows.length>0&&filtered.length===0&&<Text style={ui.empty}>No matching orders. Try another search or filter.</Text>}
   {query.hasNextPage && <GradientButton title="Load More Orders" loading={query.isFetchingNextPage} onPress={()=>void query.fetchNextPage()} />}

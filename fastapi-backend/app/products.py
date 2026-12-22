@@ -19,7 +19,7 @@ class ProductInput(Input):
     category: str = Field(min_length=1, max_length=100)
     description: str = Field(min_length=1, max_length=10000)
     price: Decimal = Field(gt=0, max_digits=16, decimal_places=2)
-    stock: StrictInt = Field(ge=0, le=2147483647)
+    stock: StrictInt = Field(ge=1, le=2147483647)
     deliveryFee: Decimal = Field(default=Decimal('0'), ge=0, max_digits=16, decimal_places=2)
     condition: Literal['New', 'Used', 'Refurbished']
     images: list[str] = Field(min_length=1, max_length=5)
@@ -122,7 +122,7 @@ async def detail(product_id: UUID, request: Request, user=Depends(principal), co
 @router.get('/seller/products')
 async def mine(request: Request, limit: int = Query(24, ge=1, le=100), offset: int = Query(0, ge=0),
                user=Depends(seller), conn=Depends(connection, scope='function')):
-    return await listing(request, conn, 'p.seller_id=%s', [user['user_id']], limit, offset, '', '')
+    return await listing(request, conn, "p.seller_id=%s AND p.status!='archived'", [user['user_id']], limit, offset, '', '')
 
 
 @router.post('/products', status_code=201)
@@ -131,8 +131,11 @@ async def create(values: ProductInput, request: Request, user=Depends(seller), c
     await media(request, '/media/verify', values.images)
     product_id = uuid4()
     price, discount_percent = discounted_product_price(values.price)
-    conn.execute('''INSERT INTO marketplace.products(id,seller_id,name,category,description,price,original_price,discount_percent,stock,delivery_fee,condition,images,location)
-     VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s)''',
+    # Set the catalog visibility fields explicitly. This prevents older database
+    # defaults/triggers from leaving a newly published seller listing invisible
+    # to the customer catalog.
+    conn.execute('''INSERT INTO marketplace.products(id,seller_id,name,category,description,price,original_price,discount_percent,stock,delivery_fee,condition,images,location,status,listing_type)
+     VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,'published','sale')''',
      (product_id,user['user_id'],values.name,values.category,values.description,price,values.price,discount_percent,values.stock,
       values.deliveryFee,values.condition,json.dumps(values.images),values.location))
     return {'id': str(product_id), 'status': 'published'}
@@ -170,7 +173,7 @@ def archive(product_id: UUID, user=Depends(seller), conn=Depends(connection, sco
 async def all_products(request: Request, limit: int = Query(24, ge=1, le=100), offset: int = Query(0, ge=0),
                        q: str = Query('', max_length=200), status: Literal['published','hidden','archived'] | None = None,
                        user=Depends(admin), conn=Depends(connection, scope='function')):
-    return await listing(request, conn, 'p.status=%s' if status else 'TRUE', [status] if status else [], limit, offset, q, '')
+    return await listing(request, conn, 'p.status=%s' if status else "p.status!='archived'", [status] if status else [], limit, offset, q, '')
 
 
 @router.patch('/admin/products/{product_id}')

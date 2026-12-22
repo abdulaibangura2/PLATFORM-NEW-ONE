@@ -1,8 +1,9 @@
 from pathlib import Path
+from decimal import Decimal
 from urllib.parse import urlsplit
 import certifi
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
@@ -17,6 +18,18 @@ class Settings(BaseSettings):
     database_url: SecretStr
     legacy_api_url: str = 'http://127.0.0.1:3001'
     admin_origins: str = 'http://localhost:5173,http://127.0.0.1:5173'
+    monime_access_token: SecretStr = SecretStr('')
+    monime_space_id: str = ''
+    monime_webhook_secret: SecretStr = SecretStr('')
+    monime_financial_account_id: str = ''
+    monime_return_url: str = ''
+    monime_collection_percent: Decimal = Field(default=Decimal('1.5'), ge=0, lt=50)
+    monime_fee_tax_percent: Decimal = Field(default=Decimal('15'), ge=0, le=100)
+    # Monime's public pricing states settlements are free; keep this override
+    # configurable for an account-specific payout tariff.
+    monime_payout_percent: Decimal = Field(default=Decimal('0'), ge=0, lt=50)
+    monime_payout_fixed: Decimal = Field(default=Decimal('0'), ge=0)
+    platform_buyer_fee_percent: Decimal = Field(default=Decimal('5'), ge=0, le=100)
     @field_validator('legacy_api_url')
     @classmethod
     def trusted_upstream(cls, value):

@@ -63,7 +63,36 @@ def create_app(settings=None, pool=None, transport=None):
                     logging.getLogger('uvicorn.error').error('Auction closing iteration failed; retrying. Check migrations and database connectivity.')
                 await asyncio.sleep(5)
         worker = asyncio.create_task(auction_worker()) if pool is None else None
+        async def payment_worker():
+            from .payments import reconcile
+            retry_delay = 10
+            while True:
+                try:
+                    await asyncio.to_thread(reconcile, app.state.pool, settings)
+                    retry_delay = 10
+                except asyncio.CancelledError:
+                    raise
+                except (psycopg.Error, PoolTimeout, OSError) as exc:
+                    # Neon can briefly lose DNS or TCP reachability. Keep the
+                    # payment record pending and retry; never mark it paid or
+                    # create another payout because the database is offline.
+                    retry_delay = min(retry_delay * 2, 60)
+                    logging.getLogger('uvicorn.error').warning(
+                        'Payment reconciliation deferred: database temporarily unavailable; retrying in %ss.',
+                        retry_delay)
+                except Exception:
+                    retry_delay = min(retry_delay * 2, 60)
+                    logging.getLogger('uvicorn.error').exception(
+                        'Payment reconciliation deferred after an unexpected error; retrying in %ss.', retry_delay)
+                await asyncio.sleep(retry_delay)
+        payments_worker = asyncio.create_task(payment_worker()) if pool is None else None
         yield
+        if payments_worker:
+            payments_worker.cancel()
+            try:
+                await payments_worker
+            except asyncio.CancelledError:
+                pass
         if worker:
             worker.cancel()
             try:
@@ -75,7 +104,7 @@ def create_app(settings=None, pool=None, transport=None):
             app.state.pool.close()
 
     app = FastAPI(title='Auction Platform Shared API', version='1.0.0', lifespan=lifespan,
-                  description='Marketplace orders support demo payment simulation. Seller approval and administrator permissions are verified server-side.')
+                  description='Marketplace orders use verified Monime checkout and seller payouts. Seller approval and administrator permissions are verified server-side.')
     app.add_middleware(CORSMiddleware, allow_origins=settings.origins(), allow_credentials=False,
                        allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 
@@ -198,6 +227,8 @@ def create_app(settings=None, pool=None, transport=None):
         conn.execute('SELECT user_id FROM marketplace.profiles WHERE user_id=%s FOR UPDATE', (user['user_id'],))
         existing = conn.execute('SELECT * FROM marketplace.seller_applications WHERE user_id=%s', (user['user_id'],)).fetchone()
         if existing and existing['status'] in ('pending', 'approved'):
+            conn.execute('''INSERT INTO marketplace.seller_payout_settings(seller_id,provider_id)
+                VALUES(%s,'m17') ON CONFLICT(seller_id) DO NOTHING''', (user['user_id'],))
             return {'status': existing['status'], 'application': existing}
         application_id = existing['id'] if existing else uuid4()
         result = conn.execute('''INSERT INTO marketplace.seller_applications
@@ -206,6 +237,11 @@ def create_app(settings=None, pool=None, transport=None):
             address=EXCLUDED.address,description=EXCLUDED.description,status='pending',submitted_at=now(),updated_at=now(),
             reviewed_at=NULL,reviewed_by=NULL,review_reason='' RETURNING *''',
             (application_id, user['user_id'], values.business_name, values.phone, values.address, values.description)).fetchone()
+        # The account phone is the payout destination. Seller onboarding defaults
+        # to Orange Money; the seller can choose another supported wallet later.
+        conn.execute('UPDATE marketplace.profiles SET phone=%s WHERE user_id=%s', (values.phone, user['user_id']))
+        conn.execute('''INSERT INTO marketplace.seller_payout_settings(seller_id,provider_id)
+            VALUES(%s,'m17') ON CONFLICT(seller_id) DO NOTHING''', (user['user_id'],))
         record_event(conn, user['user_id'], 'seller_application_submitted', application_id, {}, 'admin')
         return {'status': 'pending', 'application': result}
 
@@ -294,12 +330,20 @@ def create_app(settings=None, pool=None, transport=None):
         rows = conn.execute('''SELECT p.user_id AS id,p.name,p.email AS detail,p.photo AS photo_key,p.created_at,
             CASE WHEN r.blocked THEN 'Restricted' ELSE 'Active' END AS status,
             saved.address AS saved_address,saved.area AS saved_area,
-            (SELECT o.address->>'address' FROM marketplace.orders o WHERE o.customer_id=p.user_id ORDER BY o.created_at DESC,o.id DESC LIMIT 1) AS order_address,
-            (SELECT o.address->>'area' FROM marketplace.orders o WHERE o.customer_id=p.user_id ORDER BY o.created_at DESC,o.id DESC LIMIT 1) AS order_area
+            delivery.address AS order_address,delivery.area AS order_area,
+            checkout.address AS checkout_address,checkout.area AS checkout_area
             FROM marketplace.profiles p
             LEFT JOIN marketplace.account_restrictions r ON r.user_id=p.user_id
             LEFT JOIN LATERAL (SELECT a.address,a.area FROM marketplace.addresses a
-                WHERE a.user_id=p.user_id AND NOT a.archived ORDER BY a.is_default DESC,a.updated_at DESC,a.id LIMIT 1) saved ON true
+                WHERE a.user_id=p.user_id AND NOT a.archived AND NULLIF(btrim(a.address),'') IS NOT NULL
+                ORDER BY a.is_default DESC,a.updated_at DESC,a.id LIMIT 1) saved ON true
+            LEFT JOIN LATERAL (SELECT o.address->>'address' AS address,o.address->>'area' AS area FROM marketplace.orders o
+                WHERE o.customer_id=p.user_id AND NULLIF(btrim(o.address->>'address'),'') IS NOT NULL
+                ORDER BY o.created_at DESC,o.id DESC LIMIT 1) delivery ON true
+            LEFT JOIN LATERAL (SELECT q.snapshot->'address'->>'address' AS address,q.snapshot->'address'->>'area' AS area
+                FROM marketplace.delivery_quotes q WHERE q.customer_id=p.user_id
+                AND NULLIF(btrim(q.snapshot->'address'->>'address'),'') IS NOT NULL
+                ORDER BY q.created_at DESC,q.id DESC LIMIT 1) checkout ON true
             ORDER BY p.name LIMIT %s OFFSET %s''',(limit,offset)).fetchall()
         from .seller_photos import with_seller_photos
         return await with_seller_photos(request, rows)
@@ -327,7 +371,7 @@ def create_app(settings=None, pool=None, transport=None):
         if section == 'Orders':
             return conn.execute("SELECT id,id::text AS name,payment_status AS detail,status,total AS amount FROM marketplace.orders ORDER BY created_at DESC LIMIT %s OFFSET %s",(limit,offset)).fetchall()
         if section == 'Commissions':
-            return conn.execute("SELECT order_id::text||':'||seller_id AS id,seller_name AS name,'Unpaid; no collection' AS detail,status,CASE WHEN status='cancelled' THEN 0 ELSE commission END AS amount FROM marketplace.order_sellers ORDER BY order_id DESC LIMIT %s OFFSET %s",(limit,offset)).fetchall()
+            return conn.execute("SELECT order_id::text||':'||seller_id AS id,seller_name AS name,'Platform fee' AS detail,status,CASE WHEN status='cancelled' THEN 0 ELSE commission END AS amount FROM marketplace.order_sellers ORDER BY order_id DESC LIMIT %s OFFSET %s",(limit,offset)).fetchall()
         raise HTTPException(404, 'Unknown record section.')
 
     def notification_rows(conn, user, audience, limit, offset):
@@ -370,6 +414,8 @@ def create_app(settings=None, pool=None, transport=None):
 
     from .commerce import router as commerce_router
     app.include_router(commerce_router)
+    from .payments import router as payments_router
+    app.include_router(payments_router)
     from .platform import router as platform_router
     from .auctions import router as auctions_router
     app.include_router(platform_router)

@@ -23,7 +23,7 @@ def receipt_status(value):
 def receipt_document(order, role):
     groups = [g for g in order['sellers'] if g['status'] != 'cancelled']
     amount = lambda value: f"SLE {Decimal(str(value)):,.2f}"
-    total = sum((Decimal(g['subtotal']) + Decimal(g['delivery_fee']) - Decimal(g['delivery_discount']) for g in groups), Decimal('0'))
+    total = sum((Decimal(g['subtotal']) if role == 'seller' else Decimal(g['subtotal']) + Decimal(g['delivery_fee']) - Decimal(g['delivery_discount']) for g in groups), Decimal('0'))
     details = order.get('payment_details') or {}
     provider = {'orange': 'OrangeMoney', 'afri': 'Afrimoney'}.get(details.get('provider'), 'Not recorded')
     address = order['address']
@@ -49,12 +49,13 @@ def receipt_document(order, role):
             lines.append(f"{item['product']['name']} | Qty {item['quantity']} | Unit {amount(item['unit_price'])} | Total {amount(item['subtotal'])}")
         lines += [f"Products: {amount(group['subtotal'])}", f"Delivery: {amount(group['delivery_fee'])}", f"Delivery discount: {amount(group['delivery_discount'])}"]
         if role in ('admin', 'seller'):
-            lines += [f"Platform commission (5%): {amount(group['commission'])}", f"Seller earnings: {amount(group['seller_earnings'])}"]
+            label = 'Platform fee (paid by buyer)' if group.get('buyer_funded_fees') else 'Platform commission (5%)'
+            lines += [f"{label}: {amount(group['commission'])}", f"Seller earnings: {amount(group['seller_earnings'])}"]
     lines += ['', f"{'Seller transaction total' if role == 'seller' else 'Recorded payment total'}: {amount(total)}", 'Cancelled items are excluded. This is not a bank or mobile-money transfer receipt.']
     def summary(selected):
         fields = [('Products', 'subtotal'), ('Delivery', 'delivery_fee'), ('Delivery discount', 'delivery_discount')]
         if role in ('admin', 'seller'):
-            fields += [('Platform commission (5%)', 'commission'), ('Seller earnings', 'seller_earnings')]
+            fields += [('Platform fee (paid by buyer)' if any(g.get('buyer_funded_fees') for g in selected) else 'Platform commission (5%)', 'commission'), ('Seller earnings', 'seller_earnings')]
         return [{'label': label, 'value': amount(sum((Decimal(g[key]) for g in selected), Decimal('0')))} for label, key in fields]
 
     document = {

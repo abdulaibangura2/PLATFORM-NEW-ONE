@@ -1,3 +1,4 @@
+import { SellerPayoutSettings } from '../../components/SellerPayoutSettings';
 import { SellerNotificationButton } from '../../components/SellerNotificationButton';
 import { decimalMoney } from '../../api/money';
 import {PreferencesPanel,DisputePanel} from '../../components/PlatformPanels';
@@ -18,12 +19,12 @@ import { GradientButton } from '../../components/GradientButton';
 const groups = [
   { title: 'Manage your business', items: [
     { label: 'My Products', icon: 'cube-outline', detail: 'Manage listings, prices and stock' },
-    { label: 'My Auctions', icon: 'hammer-outline', detail: 'Create and manage your auctions' },
     { label: 'Orders', icon: 'bag-handle-outline', detail: 'Track orders and fulfilment' },
     { label: 'Commissions', icon: 'wallet-outline', detail: 'View commissions and seller earnings' }
   ] },
   { title: 'Account & preferences', items: [
     { label: 'Business Information', icon: 'business-outline', detail: 'Your business and shop details' },
+    { label: 'Payout wallet', icon: 'wallet-outline', detail: 'Receive sales at your registered phone' },
     { label: 'Settings', icon: 'settings-outline', detail: 'Manage your preferences' }
   ] },
   { title: 'Help & support', items: [
@@ -88,6 +89,7 @@ export function SellerProfileScreen() {
       <Pressable accessibilityRole="button" accessibilityLabel="Log Out" onPress={logout} style={({ pressed }) => [s.logout, pressed && s.pressed]}><Ionicons name="log-out-outline" size={21} color="#000000" /><Text style={s.logoutLabel}>Log out</Text></Pressable>
     </ScrollView><SellerBottomNav />
  <SellerSheet title={section || ''} visible={section !== null} onClose={() => setSection(null)}>
+ {section === 'Payout wallet' && <SellerPayoutSettings/>}
  {section === 'Business Information' && <>{([{
           key: 'fullName',
           label: 'Full name'
@@ -131,10 +133,10 @@ export function SellerProfileScreen() {
  {section === 'Commissions' && <View style={{gap:16}}><Text style={s.note}>A clear view of your recorded earnings and platform fees.</Text>{commissions.isPending?<Text style={s.note}>Loading commissions...</Text>:commissions.isError?<Pressable accessibilityRole="button" onPress={()=>commissions.refetch()}><Text style={s.note}>Could not load commissions. Tap to retry.</Text></Pressable>:commissions.data&&<>
  <View style={s.earningsCard}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Ionicons name="wallet-outline" size={21} color="#D6EBDE"/><Text style={s.earningsLabel}>YOUR RECORDED EARNINGS</Text></View><Text style={s.earningsValue}>SLE {decimalMoney(commissions.data.seller_earnings)}</Text><Text style={s.earningsCaption}>Seller share from recorded paid orders</Text></View>
  <View style={s.breakdown}><Text style={s.sectionTitle}>Commission breakdown</Text><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Platform rate</Text><Text style={s.breakdownValue}>{Number(commissions.data.commission_percent)}%</Text></View><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Platform commission</Text><Text style={s.breakdownValue}>SLE {decimalMoney(commissions.data.commission_earned)}</Text></View><View style={s.breakdownRow}><Text style={s.breakdownLabel}>Your share</Text><Text style={s.breakdownValue}>{100-Number(commissions.data.commission_percent)}%</Text></View></View>
- <View style={s.commissionNote}><Ionicons name="information-circle-outline" size={21} color="#627568"/><Text style={{flex:1,color:'#627568',fontSize:12,lineHeight:19}}>{commissions.data.payment_mode==='simulation'?'Payments are simulated. ':''}These amounts record paid orders and commissions. They are not a payout or a transfer of funds.</Text></View></>}</View>}
+ <View style={s.commissionNote}><Ionicons name="information-circle-outline" size={21} color="#627568"/><Text style={{flex:1,color:'#627568',fontSize:12,lineHeight:19}}>Seller earnings cover product sales. Open an order to track its separate Monime wallet payout, including delivery.</Text></View></>}</View>}
 
  {section==='Disputes'&&<DisputePanel role='seller'/>}{section === 'Settings' && <PreferencesPanel/>}
- {section === 'Help & Support' && <><Text style={s.sectionTitle}>How do I manage products?</Text><Text style={s.note}>Open My Products, then tap a product to update its price and stock.</Text><Text style={s.sectionTitle}>Where are my auctions?</Text><Text style={s.note}>My Auctions lists your stored auctions. Create Auction reserves one unit and sets the bidding schedule.</Text><Text style={s.sectionTitle}>Are notifications live?</Text><Text style={s.note}>Notifications and conversations load stored activity and refresh while open.</Text></>}
+ {section === 'Help & Support' && <><Text style={s.sectionTitle}>How do I manage products?</Text><Text style={s.note}>Open My Products, then tap a product to update its price and stock.</Text><Text style={s.sectionTitle}>Are notifications live?</Text><Text style={s.note}>Notifications and conversations load stored activity and refresh while open.</Text></>}
  {section === 'Log Out' && <><Text style={s.note}>Log out and clear your local seller information, drafts, preferences, and activity?</Text><GradientButton square title="Log Out" onPress={logout} /></>}
  </SellerSheet></SafeAreaView>;
 }

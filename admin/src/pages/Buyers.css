@@ -38,7 +38,8 @@
 }
 .buyers-page .search-field input:focus { outline:none; box-shadow:none; }
 .buyers-page .records-table { min-width:720px; width:100%; }
-.buyers-page .records-table th { padding:9px 10px; font-size:10px; font-weight:500; color:#697079; background:#f7f8f9; text-transform:none; letter-spacing:0; }
+.buyers-page .records-table th { padding:9px 10px; font-size:10px; font-weight:500; color:#697079; background:#dcf3e4; text-transform:capitalize; letter-spacing:0; text-align:left; vertical-align:middle; }
+.buyers-page .records-table td { text-align:left; vertical-align:middle; }
 .buyers-page .records-table td { padding:8px 10px; font-size:11px; border-bottom:1px solid #f0f2f3; color:#505761; }
 .buyers-page .records-table td:nth-child(2) { max-width:280px; white-space:normal; overflow-wrap:anywhere; line-height:1.5; }
 .buyers-page .buyer-identity { display:flex; align-items:center; gap:12px; }

@@ -26,7 +26,6 @@ import { colors } from '../../theme';
 
 const tools = [
   { label: 'Products', icon: 'cube-outline' as const, color: '#16824E' },
-  { label: 'Auctions', icon: 'hammer-outline' as const, color: '#8654C7' },
   { label: 'Orders', icon: 'receipt-outline' as const, color: '#2683B8' },
   { label: 'Messages', icon: 'chatbubble-ellipses-outline' as const, color: '#C58A19' },
   { label: 'Reports', icon: 'bar-chart-outline' as const, color: '#D76B45' }
@@ -56,7 +55,9 @@ export function SellerDashboardScreen() {
   });
   const trackedProducts = products.filter(p => !p.archived).slice().reverse();
   const filteredProducts = trackedProducts.filter(p => (`${p.name} ${p.category}`).toLowerCase().includes(productSearch.trim().toLowerCase()));
-  const recentOrders = (sellerOrders.data?.pages.flatMap(page => page.items) ?? []).slice(0, 3);
+  const recentOrders = (sellerOrders.data?.pages.flatMap(page => page.items) ?? [])
+    .filter((order: any) => (order.sellers?.[0]?.status || order.status) !== 'pending_payment')
+    .slice(0, 3);
   const liveAuctions = apiUrl?auctions.filter(a=>a.status==='published'&&a.startsAt<=Date.now()&&a.endsAt>Date.now()):activeSellerAuctions(products, auctions);
   const openSection = (label: string) => {
     if (label === 'Products') navigate('sellerProducts');
@@ -92,12 +93,11 @@ export function SellerDashboardScreen() {
       {inventorySync.error !== '' && <Pressable accessibilityRole="button" accessibilityLabel="Retry loading products" onPress={() => void syncSellerInventory()} style={{ padding: 14, backgroundColor: '#fff0f3', borderRadius: 10 }}><Text style={{ color: '#a51d3b' }}>Could not load products. Tap to retry.</Text></Pressable>}
       <View style={s.metrics}>
         <Pressable accessibilityRole="button" onPress={() => navigate('sellerProducts')} style={s.metricCard}><View style={[s.metricIcon, s.metricIconProducts]}><Ionicons name="cube-outline" size={22} color="#16824E" /></View><Text style={s.metricValue}>{inventorySync.loading || inventorySync.error ? '...' : inventorySync.total}</Text><Text style={s.metricLabel}>Products</Text></Pressable>
-        <Pressable accessibilityRole="button" onPress={() => navigate('sellerAuctions')} style={s.metricCard}><View style={[s.metricIcon, s.metricIconAuctions]}><Ionicons name="hammer-outline" size={22} color="#8654C7" /></View><Text style={s.metricValue}>{liveAuctions.length}</Text><Text style={s.metricLabel}>Auctions</Text></Pressable>
         <Pressable accessibilityRole="button" onPress={() => navigate('sellerOrders')} style={s.metricCard}><View style={[s.metricIcon, s.metricIconOrders]}><Ionicons name="receipt-outline" size={22} color="#C58A19" /></View><Text style={s.metricValue}>{summary.data?.orders ?? 0}</Text><Text style={s.metricLabel}>Paid orders</Text></Pressable>
       </View>
 
       <View style={s.tools}>{tools.map(item => <Pressable accessibilityRole="button" key={item.label} onPress={() => openSection(item.label)} style={s.tool}><View style={[s.toolIcon, { backgroundColor: `${item.color}18` }]}><Ionicons name={item.icon} size={24} color={item.color} /></View><Text style={s.toolLabel}>{item.label}</Text></Pressable>)}</View>
-      <View style={s.quickActions}><Pressable accessibilityRole="button" onPress={() => {useProductEditor.setState({product:null,notice:''});useSellerStore.getState().setProductDraft({name:'',category:'',condition:'',price:'',stock:'',description:'',deliveryFee:'0',images:[],location:''});navigate('addProduct');}} style={s.addButton}><Ionicons name="add" size={24} color="white" /><Text style={s.addText}>Add product</Text></Pressable><Pressable accessibilityRole="button" onPress={() => navigate('createAuction')} style={s.auctionButton}><Text style={s.auctionText}>Auctions</Text></Pressable></View>
+      <View style={s.quickActions}><GradientButton compact title="+ Add product" onPress={() => {useProductEditor.setState({product:null,notice:''});useSellerStore.getState().setProductDraft({name:'',category:'',condition:'',price:'',stock:'',description:'',deliveryFee:'0',images:[],location:''});navigate('addProduct');}} /></View>
 
       <View style={s.trackingHeading}><Text style={s.trackingTitle}>Product tracking</Text><Pressable accessibilityRole="button" onPress={() => navigate('sellerProducts')} style={s.seeAll}><Text style={s.seeAllText}>See all</Text><Ionicons name="chevron-forward" size={19} color="#0B4F35" /></Pressable></View>
       <View style={s.searchBox}><Ionicons name="search-outline" size={20} color="#858b98" /><TextInput accessibilityLabel="Search products by name or category" placeholder="Search your products" placeholderTextColor="#858b98" value={productSearch} onChangeText={setProductSearch} style={s.searchInput} returnKeyType="search" /></View>
@@ -144,13 +144,13 @@ const s = StyleSheet.create({
   reportLinkText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
   salesFootnote: { color: '#B9DCCB', fontSize: 9, fontWeight: '500', marginTop: 6 },
   metrics: { flexDirection: 'row', gap: 10, marginBottom: 22 },
-  metricCard: { flex: 1, height: 154, borderRadius: 20, borderWidth: 1, borderColor: '#e8edf0', backgroundColor: 'white', paddingHorizontal: 13, paddingVertical: 14, justifyContent: 'space-between' },
-  metricIcon: { width: 49, height: 49, borderRadius: 25, alignItems: 'center', justifyContent: 'center' },
+  metricCard: { flex: 1, height: 116, borderRadius: 16, borderWidth: 1, borderColor: '#e8edf0', backgroundColor: 'white', paddingHorizontal: 12, paddingVertical: 11, justifyContent: 'space-between' },
+  metricIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   metricIconProducts: { backgroundColor: '#EAF5EF' },
   metricIconAuctions: { backgroundColor: '#F2ECFA' },
   metricIconOrders: { backgroundColor: '#FBF3E3' },
-  metricValue: { fontSize: 23, fontWeight: '800', color: colors.navy },
-  metricLabel: { fontSize: 14, color: '#838792' },
+  metricValue: { fontSize: 20, fontWeight: '800', color: colors.navy },
+  metricLabel: { fontSize: 12, color: '#838792' },
   tools: { flexDirection: 'row', paddingBottom: 20 },
   tool: { flex: 1, minWidth: 0, alignItems: 'center', gap: 7 },
   toolIcon: { width: '80%', maxWidth: 53, aspectRatio: 1, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },

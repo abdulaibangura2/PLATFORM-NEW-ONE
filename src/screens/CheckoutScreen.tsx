@@ -18,9 +18,7 @@ type Delivery = {
   area: string;
 };
 const methods = [
-  {id:'mobile',label:'Mobile Money',icon:'phone-portrait-outline',color:'#7C3AED'},
-  {id:'card',label:'Card',icon:'card-outline',color:'#2563EB'},
-  {id:'cash',label:'Cash on Delivery',icon:'cash-outline',color:'#16824E'}
+  {id:'mobile',label:'Mobile Money ? Monime',icon:'phone-portrait-outline',color:'#7C3AED'}
 ] as const;
 export function CheckoutScreen() {
   const {
@@ -29,6 +27,7 @@ export function CheckoutScreen() {
     paymentMethod: method,
     setPaymentMethod
   } = useAppStore();
+  useEffect(() => { setPaymentMethod('mobile'); }, [setPaymentMethod]);
   const selection=useAppStore(s=>s.checkoutProductId);
   const email=useAppStore(s=>s.email);
   const cart = useCart(true);
@@ -89,7 +88,7 @@ export function CheckoutScreen() {
       <View accessibilityRole="radiogroup" accessibilityLabel="Payment method">
         {methods.map(option=><Pressable key={option.id} accessibilityRole="radio" accessibilityLabel={option.label} accessibilityState={{checked:method===option.id,disabled:busy}} disabled={busy} onPress={()=>setPaymentMethod(option.id)} style={({pressed})=>[s.method,method===option.id && s.selectedMethod,{opacity:busy?0.5:pressed?0.7:1}]}><Ionicons name={method===option.id?'radio-button-on':'radio-button-off'} size={24} color={option.color} /><Ionicons name={option.icon} size={25} color={option.color} /><Text style={s.methodName}>{option.label}</Text></Pressable>)}
       </View>
-      <Text style={s.methodNote}>{method==='mobile'?'Mobile money payments are simulated. No money is transferred.':'This preference can be selected, but this payment option is not connected yet.'}</Text>
+      <Text style={s.methodNote}>{method==='mobile'?'Pay securely with Orange Money or Afrimoney through Monime. Fees are shown before you pay.':'This preference can be selected, but this payment option is not connected yet.'}</Text>
       </View>
       <View style={s.summarySection}><Text accessibilityRole="header" style={s.heading}>Order summary</Text><>{cart.isPending && <ActivityIndicator color="#000000" />}{cart.isError && <Pressable accessibilityRole="button" onPress={()=>cart.refetch()}><Text style={s.error}>Could not load products. Tap to retry.</Text></Pressable>}</>
         {!cart.isPending && !cart.isError && cart.items.length>0 && <CartSummary compact textColor="#000000" pricing={quote?{count:quote.item_count,subtotal:quote.subtotal,deliveryFee:quote.delivery_fee,deliveryDiscount:quote.delivery_discount,total:quote.total,quoted:true}:cartSellerTotals(cart.items)} sellerFees={!quote} />}

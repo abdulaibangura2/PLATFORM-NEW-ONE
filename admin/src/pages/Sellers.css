@@ -42,6 +42,7 @@
 .sellers-page .records-table th { padding:9px 10px; font-size:10px; font-weight:500; color:#697079; background:#f7f8f9; text-transform:none; letter-spacing:0; }
 .sellers-page .records-table td { padding:8px 10px; font-size:11px; border-bottom:1px solid #f0f2f3; color:#505761; }
 .sellers-page .seller-identity { display:flex; align-items:center; gap:12px; }
+.sellers-page .records-table .seller-photo-cell { width:62px; min-width:62px; }
 .sellers-page .seller-initials { display:grid; place-items:center; width:33px; height:33px; border-radius:50%; background:#dff7eb; color:#087748; font-size:12px; font-weight:650; flex-shrink:0; }
 .sellers-page .seller-identity strong { display:block; font-size:11px; font-weight:500; color:#17201d; }
 .sellers-page .seller-identity small { display:block; font-size:10px; color:#858b93; margin-top:3px; }
@@ -66,3 +67,4 @@
 
 /* Use the Reports card layout; keep unavailable counts within the same value row. */
 .seller-metrics .report-metric-card .seller-count-unavailable { font-size:14px; line-height:28.35px; }
+

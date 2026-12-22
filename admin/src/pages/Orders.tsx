@@ -3,7 +3,7 @@ import { OrderDetails, type OrderDetail } from '../components/OrderDetails';
 import { TransactionReceipt } from '../components/TransactionReceipt';
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Box, ChevronDown, Clock3, PackageCheck, RefreshCw, Search, ShoppingCart, XCircle } from 'lucide-react';
+import { Box, ChevronDown, PackageCheck, RefreshCw, Search, ShoppingCart, XCircle } from 'lucide-react';
 import { api } from '../api';
 import { Modal } from '../components/Modal';
 import { AdminNotifications } from '../components/AdminNotifications';
@@ -30,7 +30,7 @@ async function getAllOrders(): Promise<Order[]> {
     orders.push(...page.items);
     if (!page.items.length) throw new Error('Order data is incomplete. Please refresh to retry.');
   }
-  return orders;
+  return orders.filter(order => order.payment_status === 'paid');
 }
 
 export function Orders({ commissions = false }: { commissions?: boolean }) {
@@ -79,7 +79,7 @@ export function Orders({ commissions = false }: { commissions?: boolean }) {
   }
   const summary = [
     { filter: 'All order statuses', label: 'Total Orders', count: totals.data?.length, icon: ShoppingCart, tone: 'green' },
-    { filter: 'Pending', label: 'Pending Orders', count: totals.data?.filter(o => o.status === 'pending_confirmation').length, icon: Clock3, tone: 'amber' },
+    { filter: 'Paid', label: 'Paid Orders', count: totals.data?.length, icon: PackageCheck, tone: 'green' },
     { filter: 'Confirmed', label: 'Confirmed Orders', count: totals.data?.filter(o => o.status === 'confirmed').length, icon: PackageCheck, tone: 'green' },
     { filter: 'Delivered', label: 'Delivered Orders', count: totals.data?.filter(o => o.status === 'delivered').length, icon: Box, tone: 'purple' },
     { filter: 'Cancelled', label: 'Cancelled Orders', count: totals.data?.filter(o => o.status === 'cancelled').length, icon: XCircle, tone: 'red' },

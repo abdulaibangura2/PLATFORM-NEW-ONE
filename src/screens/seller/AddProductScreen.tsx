@@ -83,7 +83,8 @@ export function AddProductScreen() {
       navigate('sellerDashboard');
     }} /><KeyboardAvoidingView style={{
       flex: 1
-    }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView contentContainerStyle={ss.content} keyboardShouldPersistTaps="handled">
+    }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}><ScrollView contentContainerStyle={[ss.content, s.formContent]} keyboardShouldPersistTaps="handled">
+ <View style={s.intro}><View style={s.introIcon}><Ionicons name="cube-outline" size={23} color="#16824e" /></View><View style={s.introCopy}><Text style={s.introTitle}>{editing ? 'Update your listing' : 'Create a new listing'}</Text><Text style={s.introText}>Add the details buyers need to discover and trust your product.</Text></View></View>
  <Controller control={control} name="name" rules={{
           required: 'Enter a product name',
           validate: v => v.trim().length > 0 || 'Enter a product name'
@@ -141,12 +142,16 @@ export function AddProductScreen() {
  </SafeAreaView>;
 }
 const s = StyleSheet.create({
+  formContent: { paddingTop: 14, backgroundColor: '#f7faf8' },
+  intro: { flexDirection: 'row', alignItems: 'center', gap: 13, backgroundColor: '#eef8f2', borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: '#dcefe3' },
+  introIcon: { width: 44, height: 44, borderRadius: 13, backgroundColor: '#d8f0df', alignItems: 'center', justifyContent: 'center' },
+  introCopy: { flex: 1 }, introTitle: { color: '#173b2a', fontSize: 17, fontWeight: '800', marginBottom: 3 }, introText: { color: '#587064', fontSize: 12, lineHeight: 18 },
   regularText: { fontWeight: '400' },
   field: { marginBottom: 18 },
   discountPreview: { marginTop: -6, marginBottom: 18, padding: 14, borderRadius: 12, backgroundColor: '#eef8f2', borderWidth: 1, borderColor: '#d5eadc' },
   discountTitle: { color: '#16824e', fontSize: 14, fontWeight: '400', marginBottom: 5 },
   discountText: { color: '#53635a', fontSize: 12, lineHeight: 18 },
-  selectedValue: { flex: 1, color: '#171827', fontSize: 16 },
+  selectedValue: { flex: 1, color: '#171827', fontSize: 15 },
   input: {
     marginTop: 8,
     minHeight: 54,
@@ -163,23 +168,25 @@ const s = StyleSheet.create({
   },
   description: { minHeight: 120 },
   upload: {
-    backgroundColor: '#f6faf8',
-    height: 143,
+    backgroundColor: '#f8fcf9',
+    minHeight: 132,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 13,
+    gap: 7,
     marginTop: 5,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: '#c8ded1',
+    borderColor: '#b9d9c5',
     borderStyle: 'dashed'
   },
   uploadLabel: {
-    fontSize: 13,
-    color: '#111111',
-    fontWeight: '400'
+    fontSize: 14,
+    color: '#173b2a',
+    fontWeight: '700'
   },
+  uploadIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: '#e5f5e9', alignItems: 'center', justifyContent: 'center', marginBottom: 2 },
+  uploadHint: { color: '#839188', fontSize: 11 },
   category: {
     flexDirection: 'row',
     alignItems: 'center',

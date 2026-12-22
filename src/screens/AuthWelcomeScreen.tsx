@@ -1,6 +1,6 @@
-﻿import { apiUrl } from '../api/cloud';
+import { apiUrl } from '../api/cloud';
 import { loginAccount } from '../api/loginAccount';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, TextInput, Keyboard, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -12,9 +12,11 @@ export function AuthWelcomeScreen() {
   const insets = useSafeAreaInsets();
   const navigate = useAppStore(s => s.navigate);
   const [email, setEmail] = useState('');
+  const [showEmail, setShowEmail] = useState(false);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showLogin, setShowLogin] = useState(useAppStore.getState().screen === 'login');
+  useEffect(() => { setShowEmail(false); }, [showLogin]);
   const [loginRole, setLoginRole] = useState<'customer' | 'seller'>('customer');
   const [loginError, setLoginError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -45,7 +47,7 @@ export function AuthWelcomeScreen() {
       <Text accessibilityRole="header" style={s.title}>{showLogin ? 'Welcome back' : 'Welcome!'}</Text>
       <Text style={s.subtitle}>{showLogin ? 'Sign in to continue shopping and manage your orders.' : 'Your next great deal is just a tap away.'}</Text>
       {showLogin ? <View style={s.form}>
-        <View style={s.field}><Text style={s.fieldLabel}>Email address</Text><View style={[s.input, focusedField === 'email' && s.inputFocused]}><Ionicons name="mail-outline" size={19} color="#000000" /><TextInput accessibilityLabel="Email address" placeholder="you@example.com" placeholderTextColor="#8992A2" editable={!busy} autoComplete="email" textContentType="emailAddress" autoCorrect={false} returnKeyType="next" onSubmitEditing={() => passwordInput.current?.focus()} onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField(null)} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" style={s.inputText} /></View></View>
+        <View style={s.field}><Text style={s.fieldLabel}>Email address</Text><View style={[s.input, focusedField === 'email' && s.inputFocused]}><Ionicons name="mail-outline" size={19} color="#000000" /><TextInput key={showEmail ? 'email-visible' : 'email-hidden'} accessibilityLabel="Email address" placeholder="you@example.com" placeholderTextColor="#8992A2" editable={!busy} autoComplete="off" textContentType="none" importantForAutofill="no" autoCorrect={false} returnKeyType="next" onSubmitEditing={() => passwordInput.current?.focus()} onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField(null)} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="default" secureTextEntry={!showEmail} style={s.inputText} /><Pressable accessibilityRole="button" accessibilityLabel={showEmail ? 'Hide email address' : 'Show email address'} accessibilityState={{disabled:busy,selected:showEmail}} disabled={busy} style={s.eyeButton} onPress={() => setShowEmail(value => !value)}><Ionicons name={showEmail ? 'eye-off-outline' : 'eye-outline'} size={20} color="#667085" /></Pressable></View></View>
         <View style={s.field}><Text style={s.fieldLabel}>Password</Text><View style={[s.input, focusedField === 'password' && s.inputFocused]}><Ionicons name="lock-closed-outline" size={19} color="#000000" /><TextInput accessibilityLabel="Password" ref={passwordInput} placeholder="Enter your password" placeholderTextColor="#8992A2" editable={!busy} autoComplete="current-password" textContentType="password" returnKeyType="go" onSubmitEditing={login} onFocus={() => setFocusedField('password')} onBlur={() => setFocusedField(null)} value={password} onChangeText={setPassword} secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} style={s.inputText} /><Pressable accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'} style={s.eyeButton} onPress={() => setShowPassword(value => !value)}><Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color="#667085" /></Pressable></View></View>
         <Pressable accessibilityRole="button" accessibilityState={{disabled:busy,busy}} style={({ pressed }) => [s.primary, pressed && s.buttonPressed, busy && s.buttonPressed]} disabled={busy} onPress={login}><LinearGradient colors={['#16824E', '#0B4F35', '#08442E']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.primaryGradient}><Text style={s.primaryText}>{busy ? 'Signing in...' : 'Sign In'}</Text></LinearGradient></Pressable>
         {loginError !== '' && <Text accessibilityRole="alert" style={s.error}>{loginError}</Text>}

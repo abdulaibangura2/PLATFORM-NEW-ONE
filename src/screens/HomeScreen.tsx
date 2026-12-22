@@ -50,9 +50,6 @@ const tabs = [{
   name: 'Search',
   icon: 'search-outline'
 }, {
-  name: 'Bids',
-  icon: 'hammer-outline'
-}, {
   name: 'Saved',
   icon: 'heart-outline'
 }, {

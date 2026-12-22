@@ -9,7 +9,7 @@ export function SellerListHeader({
   title: string;
 }) {
   const navigate = useAppStore(s => s.navigate);
-  return <View style={s.header}><Pressable accessibilityRole="button" accessibilityLabel="Back to seller dashboard" hitSlop={10} onPress={() => navigate('sellerDashboard')}><Ionicons name="chevron-back" size={26} color={colors.navy} /></Pressable><Text style={s.title}>{title}</Text><Pressable accessibilityRole="button" onPress={() => navigate('createAuction')} style={s.create}><Text style={s.createText}>+ Create Auction</Text></Pressable></View>;
+  return <View style={s.header}><Pressable accessibilityRole="button" accessibilityLabel="Back to seller dashboard" hitSlop={10} onPress={() => navigate('sellerDashboard')}><Ionicons name="chevron-back" size={26} color={colors.navy} /></Pressable><Text style={s.title}>{title}</Text><View style={s.create} /></View>;
 }
 export function SellerBottomNav() {
   const navigate = useAppStore(s => s.navigate);

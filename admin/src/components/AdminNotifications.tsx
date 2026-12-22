@@ -9,19 +9,22 @@ export function AdminNotifications() {
   const client = useQueryClient();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Notice | null>(null);
+  const [locallyRead, setLocallyRead] = useState<Set<string>>(() => new Set());
   const query = useQuery({ queryKey: ['admin-notifications'], queryFn: () => api<Notice[]>('/admin/notifications?unread_only=true'), refetchInterval: 2000, refetchIntervalInBackground: true });
-  const unreadNotices = query.data?.filter(notice => !notice.read_at) ?? [];
+  const unreadNotices = query.data?.filter(notice => !notice.read_at && !locallyRead.has(notice.id)) ?? [];
   const unreadCount = unreadNotices.length;
   async function openNotice(notice: Notice) {
     setSelected(notice);
     if (notice.read_at) return;
     const readAt = new Date().toISOString();
     setSelected({ ...notice, read_at: readAt });
+    setLocallyRead(current => new Set(current).add(notice.id));
     client.setQueryData<Notice[]>(['admin-notifications'], current => current?.map(item => item.id === notice.id ? { ...item, read_at: readAt } : item));
     try {
       await api(`/me/notifications/${notice.id}/read`, { method: 'POST', body: '{}' });
       await query.refetch();
     } catch {
+      setLocallyRead(current => { const next = new Set(current); next.delete(notice.id); return next; });
       client.setQueryData<Notice[]>(['admin-notifications'], current => current?.map(item => item.id === notice.id ? { ...item, read_at: null } : item));
       setSelected(current => current?.id === notice.id ? notice : current);
     }

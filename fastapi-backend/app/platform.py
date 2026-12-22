@@ -436,12 +436,21 @@ def report(conn, sid=None):
     active=conn.execute("SELECT count(*) AS active_auctions FROM marketplace.auctions WHERE status='published' AND starts_at<=clock_timestamp() AND ends_at>clock_timestamp()"+(' AND seller_id=%s' if sid else ''),(sid,) if sid else ()).fetchone()
     order_counts=conn.execute("SELECT count(*) FILTER (WHERE payment_status='paid') AS paid_orders, count(*) FILTER (WHERE status='shipped') AS shipped_orders FROM marketplace.orders"+(' WHERE EXISTS (SELECT 1 FROM marketplace.order_sellers os WHERE os.order_id=orders.id AND os.seller_id=%s)' if sid else ''),(sid,) if sid else ()).fetchone()
     dispute_count=conn.execute("SELECT count(*) AS open_disputes FROM marketplace.disputes WHERE status IN ('open','responded')"+(' AND seller_id=%s' if sid else ''),(sid,) if sid else ()).fetchone()
-    return {**{k: str(v) for k, v in row.items()},**counts,**active,**{k: str(v) for k,v in order_counts.items()},**{k: str(v) for k,v in dispute_count.items()}, **{k: format(v, '.2f') for k, v in paid.items()}, 'payouts': '0.00', 'payments_integrated': False}
+    payouts = conn.execute("SELECT COALESCE(sum(amount) FILTER (WHERE status='completed'),0) AS completed_payouts FROM marketplace.monime_payouts").fetchone()
+    return {**{k: str(v) for k, v in row.items()},**counts,**active,**{k: str(v) for k,v in order_counts.items()},**{k: str(v) for k,v in dispute_count.items()}, **{k: format(v, '.2f') for k, v in paid.items()}, 'payouts': format(payouts['completed_payouts'], '.2f'), 'payments_integrated': True}
 
 
 @router.get('/seller/reports')
 def seller_report(user=Depends(seller), conn=Depends(connection, scope='function')):
-    return report(conn, user['user_id'])
+    result = report(conn, user['user_id'])
+    paid_groups = conn.execute("""select count(*) as count from marketplace.order_sellers os
+        join marketplace.orders o on o.id=os.order_id
+        where os.seller_id=%s and o.payment_status='paid' and o.status!='cancelled' and os.status!='cancelled'""", (user['user_id'],)).fetchone()['count']
+    result['order_groups'] = str(paid_groups)
+    result['unpaid_product_total'] = '0.00'
+    result['pending_commission'] = '0.00'
+    result['pending_earnings'] = '0.00'
+    return result
 
 
 @router.get('/admin/reports')
