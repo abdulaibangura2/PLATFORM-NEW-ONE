@@ -22,7 +22,7 @@ export function useProducts(q = '', category = 'All') {
     queryKey: ['products', q, category], initialPageParam: 0,
     queryFn: ({pageParam}) => getProductPage(pageParam, q, category),
     getNextPageParam: page => page.offset + page.items.length < page.total ? page.offset + page.limit : undefined,
-    placeholderData: keepPreviousData, staleTime: 30000, refetchOnMount: true, enabled: !!apiUrl,
+    placeholderData: keepPreviousData, staleTime: 30000, refetchOnMount: 'always', refetchInterval: 15000, enabled: !!apiUrl,
     // Keep the visible catalog steady on focus/network changes. Returning to
     // this screen still refreshes stale data, and explicit invalidations still work.
     refetchOnWindowFocus: true, refetchOnReconnect: true

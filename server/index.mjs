@@ -165,7 +165,9 @@ const server=http.createServer(async(req,res)=>{
   await pool.query('UPDATE marketplace.profiles SET photo=$1 WHERE user_id=$2',[body.key,user.user_id]);return send(200,{url:await imageUrl(body.key)});
  }
  if((path==='/media/verify'||path==='/media/resolve') && req.method==='POST') {
-  const user=await auth(req),body=await json(req);
+  // Product images are public catalog assets; verification remains protected,
+  // while resolving URLs must also work for a freshly opened customer app.
+  const user=path==='/media/verify' ? await auth(req) : null,body=await json(req);
   if(!Array.isArray(body.keys)||body.keys.length>500||body.keys.some(k=>typeof k!=='string'||k.length>500||!/^users\/[^/]+\/[a-f0-9-]+$/.test(k))) throw fail(422,'Invalid image keys.');
   if(path==='/media/verify') {
    await requireApprovedSeller(user);
@@ -180,7 +182,7 @@ const server=http.createServer(async(req,res)=>{
    }
    return send(200,{ok:true});
   }
-  const {rows}=await pool.query(MEDIA_ACCESS_SQL,[user.user_id,body.keys]);
+  const {rows}=await pool.query(MEDIA_ACCESS_SQL,[user?.user_id ?? null,body.keys]);
   const allowed=new Set(rows.map(r=>r.key));
   if(body.keys.some(k=>!allowed.has(k)))throw fail(403,'Image access denied.');
   return send(200,Object.fromEntries(await Promise.all(body.keys.map(async key=>[key,await loginPhotoUrl(s3,bucket,key)]))));

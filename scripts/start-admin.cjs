@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const net = require('node:net');
 const { pathToFileURL } = require('node:url');
 
 const adminRoot = path.resolve(__dirname, '..', 'admin');
@@ -14,6 +15,17 @@ async function healthy(url) {
     const response = await fetch(`${url}/health`, { signal: AbortSignal.timeout(4000) });
     return response.ok && (await response.json()).ok === true;
   } catch { return false; }
+}
+
+function portOpen(url) {
+  return new Promise(resolve => {
+    const target = new URL(url);
+    const socket = net.createConnection({ host: target.hostname, port: Number(target.port) }, () => {
+      socket.destroy(); resolve(true);
+    });
+    socket.setTimeout(1000, () => { socket.destroy(); resolve(false); });
+    socket.on('error', () => resolve(false));
+  });
 }
 
 async function ensureBackend() {
@@ -32,6 +44,9 @@ async function ensureBackend() {
   const python = path.join(backend, '.venv', 'Scripts', 'python.exe');
   async function ensure(url, command, commandArgs, cwd, env = process.env) {
     if (await healthy(url)) return;
+    // The auth/media service may return a non-OK health response while still
+    // owning the port. Never launch a second copy into an occupied port.
+    if (new URL(url).port === '3001' && await portOpen(url)) return;
     console.log(`Starting backend service at ${url}...`);
     const service = spawn(command, commandArgs, { cwd, env, stdio: 'inherit', windowsHide: true });
     services.push(service);

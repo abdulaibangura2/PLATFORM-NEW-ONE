@@ -343,12 +343,15 @@ def admin_wallet_summary(conn):
 @router.get('/admin/wallet')
 def admin_wallet(user=Depends(admin), conn=Depends(connection, scope='function')):
     rows = conn.execute('''SELECT id,provider_id,phone,amount,status,monime_payout_id,reference,failure_code,actual_fee,created_at
-        FROM marketplace.admin_wallet_withdrawals ORDER BY created_at DESC LIMIT 100''').fetchall()
+        FROM marketplace.admin_wallet_withdrawals WHERE status!='cancelled'
+        ORDER BY created_at DESC LIMIT 100''').fetchall()
     return {'summary': admin_wallet_summary(conn), 'withdrawals': rows}
 
 
 @router.post('/admin/wallet/withdraw')
 def admin_wallet_withdraw(values: AdminWithdrawal, request: Request, user=Depends(admin), conn=Depends(connection, scope='function')):
+    if not request.app.state.settings.monime_financial_account_id:
+        raise HTTPException(503, 'Withdrawals are temporarily unavailable because the Monime source account is not configured.')
     phone = normalize_phone(values.phone)
     summary = admin_wallet_summary(conn)
     if values.amount > Decimal(summary['available']):
@@ -366,8 +369,14 @@ def admin_wallet_withdraw(values: AdminWithdrawal, request: Request, user=Depend
     try:
         remote = Monime(request.app.state.settings).call('POST', 'payouts', payload, wid)
         remote_destination = remote.get('destination') or {}
-        valid = (remote.get('id') and remote.get('amount') == payload['amount'] and
-                 all(remote_destination.get(key) == value for key, value in payload['destination'].items()))
+        # Monime may omit destination details in the create response and return
+        # them only when the payout is retrieved. Do not turn a valid payout into
+        # `review` merely because those optional fields are absent.
+        destination_matches = not remote_destination or all(
+            remote_destination.get(key) in (None, value)
+            for key, value in payload['destination'].items()
+        )
+        valid = remote.get('id') and remote.get('amount') == payload['amount'] and destination_matches
         status = remote.get('status') if valid else 'review'
         if status not in ('pending', 'processing', 'completed', 'failed', 'review'):
             status = 'review'

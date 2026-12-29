@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Image, type ImageStyle, type StyleProp } from 'react-native';
+import { Image, View, type ImageStyle, type StyleProp } from 'react-native';
 
 // Keep successful image URLs across screen remounts, without retaining bytes or
 // stripping credentials from actual requests. Failed/expired URLs use the latest URL.
@@ -25,6 +25,7 @@ export function CartProductImage({ uri, style }: { uri: string; style: StyleProp
   const cached = loadedImages.get(identity);
   const reusableUri = loadedUri || (cached && Date.now() - cached.at < 10 * 60_000 ? cached.uri : null);
   const displayedUri = reusableUri && cartImageIdentity(reusableUri) === identity ? reusableUri : uri;
+  if (!displayedUri) return <View style={[style, { backgroundColor: '#EEF4F0' }]} />;
   const source = useMemo(() => ({ uri: displayedUri }), [displayedUri]);
   return <Image source={source} style={style} fadeDuration={0}
     onLoad={() => {

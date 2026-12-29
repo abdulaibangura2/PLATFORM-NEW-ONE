@@ -17,10 +17,10 @@ export function SplashScreen({ onContinue }: { onContinue: () => void }) {
   return <View style={s.root} accessibilityLabel="Online Auction Platform splash screen">
     <LinearGradient colors={['#16824E', '#0B4F35', '#08442E']} style={s.green}>
       <SafeAreaView style={s.content}>
-        <View accessible accessibilityLabel="Online Auction Platform. Buy, Sell, Bid, Win." style={s.brand}>
+        <View accessible accessibilityLabel="Online Auction Platform. Buy. Sell. Grow." style={s.brand}>
           <MaterialCommunityIcons name="cart-outline" size={106} color="#ffffff" />
           <Text style={s.title}>{'Online\nAuction\nPlatform'}</Text>
-          <Text style={s.tagline}>Buy · Sell · Bid · Win</Text>
+          <Text style={s.tagline}>Buy. Sell. Grow.</Text>
         </View>
       </SafeAreaView>
     </LinearGradient>

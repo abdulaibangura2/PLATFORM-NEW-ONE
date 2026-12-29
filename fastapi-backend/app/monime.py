@@ -98,8 +98,21 @@ class Monime:
                 if body.get('success') is not True or not isinstance(body.get('result'), (dict, list)):
                     raise ValueError('Invalid response')
                 return body['result']
+        except httpx.HTTPStatusError as exc:
+            # Keep provider failures actionable without exposing credentials or raw
+            # response bodies. Monime commonly returns a structured error code.
+            code = None
+            try:
+                body = exc.response.json()
+                error = body.get('error') or body.get('result') or body
+                if isinstance(error, dict):
+                    code = error.get('code') or error.get('type')
+            except (ValueError, TypeError):
+                pass
+            detail = f' ({code})' if isinstance(code, str) and code else ''
+            raise HTTPException(502, f'Monime rejected this request{detail}. The withdrawal reference was saved; check its status before retrying.') from None
         except (httpx.HTTPError, ValueError, TypeError):
-            raise HTTPException(502, 'Monime could not confirm this request. Your payment reference is saved; please retry.') from None
+            raise HTTPException(502, 'Monime could not be reached or returned an invalid response. The withdrawal reference was saved; check its status before retrying.') from None
 
 
 def checkout_url(value):

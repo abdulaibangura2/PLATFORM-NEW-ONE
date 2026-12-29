@@ -45,7 +45,10 @@ export function BuyerOrders() {
   const [selected, setSelected] = useState(''), [receipt, setReceipt] = useState(false), [confirmCancel, setConfirmCancel] = useState(false);
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [success, setSuccess] = useState('');
   const detail = useQuery<Order>({ queryKey: ['order-detail', 'customer', email, selected], enabled: !!selected, queryFn: () => cloudRequest(`/orders/${selected}`), staleTime: 15000, refetchInterval: selected ? 15000 : false });
-  const rows: Order[] = orders.data?.pages.flatMap(page => page.items) ?? [];
+  // Customer order history shows only confirmed purchases. Unpaid checkout
+  // records remain in storage for reconciliation but are not presented here.
+  const rows: Order[] = (orders.data?.pages.flatMap(page => page.items) ?? [])
+    .filter(item => item.payment_status === 'paid');
   const order = detail.data;
   function close() { if (!busy) { setSelected(''); setConfirmCancel(false); setError(''); setSuccess(''); } }
   async function cancel() {

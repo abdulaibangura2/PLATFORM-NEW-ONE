@@ -10,12 +10,14 @@ type CatalogState = {
   products: Product[];
   cachedAt: number;
   saveCatalog: (products: Product[]) => void;
+  clearCatalog: () => void;
 };
 
 export const useCatalogStore = create<CatalogState>()(persist(set => ({
   products: [],
   cachedAt: 0,
-  saveCatalog: products => set({ products, cachedAt: Date.now() })
+  saveCatalog: products => set({ products, cachedAt: Date.now() }),
+  clearCatalog: () => set({ products: [], cachedAt: 0 })
 }), {
   name: 'marketplace-catalog-v1',
   storage: createJSONStorage(() => inventoryStorage),

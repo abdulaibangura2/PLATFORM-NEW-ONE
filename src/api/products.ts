@@ -63,16 +63,22 @@ export function customerProducts(inventory: SellerProduct[]): Product[] {
 export type ProductPage = {items: Product[]; total: number; limit: number; offset: number};
 export function normalizeProduct(p: any): Product {
  const amount=Number(p.amount ?? p.price);
- return {...p, amount, originalPrice:p.originalPrice == null ? undefined : Number(p.originalPrice), discountPercent:Number(p.discountPercent ?? 0), price:`NLE ${amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`, deliveryFee:Number(p.deliveryFee)};
+ const images=Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+ return {...p, images, image: images[0] || p.image || '', amount, originalPrice:p.originalPrice == null ? undefined : Number(p.originalPrice), discountPercent:Number(p.discountPercent ?? 0), price:`NLE ${amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`, deliveryFee:Number(p.deliveryFee)};
 }
 export function isBuyerAvailable(product: Product, requireListingType = false): boolean {
- return product.status === 'published' && Number(product.stock) > 0 &&
+ return product.status !== 'archived' &&
   (requireListingType ? product.listing_type === 'sale' : product.listing_type !== 'auction');
 }
 export async function getProductPage(offset=0, q='', category='All'): Promise<ProductPage> {
  if(!apiUrl) throw new Error('Configure EXPO_PUBLIC_API_URL to connect to the marketplace.');
  const page=await cloudRequest(`/products?limit=24&offset=${offset}&q=${encodeURIComponent(q)}&category=${encodeURIComponent(category==='All'?'':category)}`);
- const result={...page,items:page.items.map(normalizeProduct).filter((product: Product) => isBuyerAvailable(product, true))};
+ // The customer endpoint already applies the catalog visibility rules
+ // (non-archived sale listings). Do not apply a second client-side listing
+ // type filter here: older/API-normalized rows may not carry that field and
+ // would otherwise disappear from the customer dashboard while still being
+ // counted by the admin dashboard.
+ const result={...page,items:page.items.map(normalizeProduct)};
  if(offset===0&&q.trim()===''&&category==='All') useCatalogStore.getState().saveCatalog(result.items);
  return result;
 }

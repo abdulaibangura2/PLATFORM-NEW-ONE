@@ -62,19 +62,24 @@ async def media(request, path, keys):
         data = result.json()
     except (httpx.HTTPError, ValueError):
         raise HTTPException(503, 'Image storage temporarily unavailable.') from None
+    # Catalog visibility must not depend on optional image signing. If the
+    # media service rejects/temporarily fails, keep products in the response
+    # and let the client render its image placeholder.
     if result.is_error:
-        raise HTTPException(result.status_code, data.get('error', 'Image storage failed.'))
+        return {}
     return data
 
 
 async def serialize(request, rows, primary_only=False):
-    keys = list(dict.fromkeys(key for row in rows for key in (row['images'][:1] if primary_only else row['images'])))
+    # Some older stored listings have no image array. Keep them visible rather
+    # than failing the entire customer catalog while resolving media.
+    keys = list(dict.fromkeys(key for row in rows for key in ((row.get('images') or [])[:1] if primary_only else (row.get('images') or []))))
     urls = await media(request, '/media/resolve', keys) if keys else {}
     return [{**row, 'price': str(row['price']), 'amount': str(row['price']),
              'originalPrice': str(row.get('original_price', row['price'])), 'discountPercent': str(row.get('discount_percent', 0)),
              'deliveryFee': str(row['delivery_fee']), 'imageKeys': row['images'],
-             'images': [urls.get(k, '') for k in row['images']],
-             'image': urls.get(row['images'][0], '') if row['images'] else '',
+             'images': [urls.get(k, '') for k in (row.get('images') or [])],
+             'image': urls.get((row.get('images') or [''])[0], '') if row.get('images') else '',
              'sellerName': row['seller_name'], 'archived': row['status'] == 'archived', 'brand': ''}
             for row in rows]
 
@@ -99,7 +104,9 @@ async def listing(request, conn, where, params, limit, offset, q, category, prim
 @router.get('/products')
 async def catalog(request: Request, limit: int = Query(24, ge=1, le=100), offset: int = Query(0, ge=0),
                   q: str = Query('', max_length=200), category: str = Query('', max_length=100),
-                  conn=Depends(connection, scope='function'), user=Depends(principal)):
+                  conn=Depends(connection, scope='function')):
+    # Customer catalog matches the admin's Active Products metric exactly:
+    # published, in-stock sale listings only.
     result = await listing(request, conn, "p.status='published' AND p.stock>0 AND p.listing_type='sale'", [], limit, offset, q, category, primary_only=True)
     # Customer responses never expose seller account emails or raw storage keys.
     for row in result['items']:
@@ -109,7 +116,7 @@ async def catalog(request: Request, limit: int = Query(24, ge=1, le=100), offset
 
 
 @router.get('/products/{product_id}')
-async def detail(product_id: UUID, request: Request, user=Depends(principal), conn=Depends(connection, scope='function')):
+async def detail(product_id: UUID, request: Request, conn=Depends(connection, scope='function')):
     rows = conn.execute(SELECT + " WHERE p.id=%s AND p.status='published' AND p.stock>0 AND p.listing_type='sale'", (product_id,)).fetchall()
     if not rows:
         raise HTTPException(404, 'Product unavailable.')

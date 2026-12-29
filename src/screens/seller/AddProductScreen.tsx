@@ -14,6 +14,7 @@ import { GradientButton } from '../../components/GradientButton';
 import { ProductDraft, useSellerStore } from '../../store/useSellerStore';
 import { useAppStore } from '../../store/useAppStore';
 import { productDiscountPercent } from '../../api/products';
+import { useCatalogStore } from '../../store/useCatalogStore';
 export function AddProductScreen() {
   const editing = useProductEditor(s=>s.product);
   const queryClient = useQueryClient();
@@ -122,7 +123,9 @@ export function AddProductScreen() {
           else await cloudRequest('/products',payload);
           useProductEditor.setState({product:null,notice:editing ? 'Product changes saved.' : 'Product published successfully.'});
           setProductDraft({name:'',category:'',price:'',stock:'',deliveryFee:'0',condition:'',description:'',location:'',images:[]});
-          void queryClient.invalidateQueries({queryKey:['products']});
+          useCatalogStore.getState().clearCatalog();
+          await queryClient.removeQueries({queryKey:['products']});
+          await queryClient.invalidateQueries({queryKey:['products'], refetchType:'all'});
           void queryClient.invalidateQueries({queryKey:['seller-products']});
           void syncSellerInventory(true);
           navigate('sellerProducts');
